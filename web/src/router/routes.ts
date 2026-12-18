@@ -10,6 +10,8 @@ export const ROUTES = {
   CALENDAR: "/calendar",
   MAP: "/map",
   VIEWS: "/views",
+  INSIGHTS: "/insights",
+  REVIEW: "/review",
   SETTING: "/setting",
   EXPLORE: "/explore",
   USER_PROFILE: "/u/:username",

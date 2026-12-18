@@ -22,6 +22,8 @@ const (
 	AIService_Transcribe_FullMethodName              = "/memos.api.AIService/Transcribe"
 	AIService_SuggestTags_FullMethodName             = "/memos.api.AIService/SuggestTags"
 	AIService_SuggestTagStyles_FullMethodName        = "/memos.api.AIService/SuggestTagStyles"
+	AIService_GenerateInsights_FullMethodName        = "/memos.api.AIService/GenerateInsights"
+	AIService_AskMemos_FullMethodName                = "/memos.api.AIService/AskMemos"
 	AIService_ListAIProviderTypes_FullMethodName     = "/memos.api.AIService/ListAIProviderTypes"
 	AIService_ListAIProviderModels_FullMethodName    = "/memos.api.AIService/ListAIProviderModels"
 	AIService_GetEmbeddingIndexStatus_FullMethodName = "/memos.api.AIService/GetEmbeddingIndexStatus"
@@ -40,6 +42,10 @@ type AIServiceClient interface {
 	SuggestTags(ctx context.Context, in *SuggestTagsRequest, opts ...grpc.CallOption) (*SuggestTagsResponse, error)
 	// SuggestTagStyles recommends a tag color and emoji for each tag the caller lists.
 	SuggestTagStyles(ctx context.Context, in *SuggestTagStylesRequest, opts ...grpc.CallOption) (*SuggestTagStylesResponse, error)
+	// GenerateInsights writes a themed insights report from the caller's memos.
+	GenerateInsights(ctx context.Context, in *GenerateInsightsRequest, opts ...grpc.CallOption) (*GenerateInsightsResponse, error)
+	// AskMemos answers a question grounded in the caller's memos.
+	AskMemos(ctx context.Context, in *AskMemosRequest, opts ...grpc.CallOption) (*AskMemosResponse, error)
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(ctx context.Context, in *ListAIProviderTypesRequest, opts ...grpc.CallOption) (*ListAIProviderTypesResponse, error)
@@ -89,6 +95,26 @@ func (c *aIServiceClient) SuggestTagStyles(ctx context.Context, in *SuggestTagSt
 	return out, nil
 }
 
+func (c *aIServiceClient) GenerateInsights(ctx context.Context, in *GenerateInsightsRequest, opts ...grpc.CallOption) (*GenerateInsightsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GenerateInsightsResponse)
+	err := c.cc.Invoke(ctx, AIService_GenerateInsights_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aIServiceClient) AskMemos(ctx context.Context, in *AskMemosRequest, opts ...grpc.CallOption) (*AskMemosResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AskMemosResponse)
+	err := c.cc.Invoke(ctx, AIService_AskMemos_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *aIServiceClient) ListAIProviderTypes(ctx context.Context, in *ListAIProviderTypesRequest, opts ...grpc.CallOption) (*ListAIProviderTypesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListAIProviderTypesResponse)
@@ -132,6 +158,10 @@ type AIServiceServer interface {
 	SuggestTags(context.Context, *SuggestTagsRequest) (*SuggestTagsResponse, error)
 	// SuggestTagStyles recommends a tag color and emoji for each tag the caller lists.
 	SuggestTagStyles(context.Context, *SuggestTagStylesRequest) (*SuggestTagStylesResponse, error)
+	// GenerateInsights writes a themed insights report from the caller's memos.
+	GenerateInsights(context.Context, *GenerateInsightsRequest) (*GenerateInsightsResponse, error)
+	// AskMemos answers a question grounded in the caller's memos.
+	AskMemos(context.Context, *AskMemosRequest) (*AskMemosResponse, error)
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(context.Context, *ListAIProviderTypesRequest) (*ListAIProviderTypesResponse, error)
@@ -159,6 +189,12 @@ func (UnimplementedAIServiceServer) SuggestTags(context.Context, *SuggestTagsReq
 }
 func (UnimplementedAIServiceServer) SuggestTagStyles(context.Context, *SuggestTagStylesRequest) (*SuggestTagStylesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SuggestTagStyles not implemented")
+}
+func (UnimplementedAIServiceServer) GenerateInsights(context.Context, *GenerateInsightsRequest) (*GenerateInsightsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GenerateInsights not implemented")
+}
+func (UnimplementedAIServiceServer) AskMemos(context.Context, *AskMemosRequest) (*AskMemosResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AskMemos not implemented")
 }
 func (UnimplementedAIServiceServer) ListAIProviderTypes(context.Context, *ListAIProviderTypesRequest) (*ListAIProviderTypesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAIProviderTypes not implemented")
@@ -244,6 +280,42 @@ func _AIService_SuggestTagStyles_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AIService_GenerateInsights_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GenerateInsightsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AIServiceServer).GenerateInsights(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AIService_GenerateInsights_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AIServiceServer).GenerateInsights(ctx, req.(*GenerateInsightsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AIService_AskMemos_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AskMemosRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AIServiceServer).AskMemos(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AIService_AskMemos_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AIServiceServer).AskMemos(ctx, req.(*AskMemosRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AIService_ListAIProviderTypes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListAIProviderTypesRequest)
 	if err := dec(in); err != nil {
@@ -316,6 +388,14 @@ var AIService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SuggestTagStyles",
 			Handler:    _AIService_SuggestTagStyles_Handler,
+		},
+		{
+			MethodName: "GenerateInsights",
+			Handler:    _AIService_GenerateInsights_Handler,
+		},
+		{
+			MethodName: "AskMemos",
+			Handler:    _AIService_AskMemos_Handler,
 		},
 		{
 			MethodName: "ListAIProviderTypes",

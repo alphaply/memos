@@ -756,6 +756,22 @@ func (s *ConnectServiceHandler) SuggestTagStyles(ctx context.Context, req *conne
 	return connect.NewResponse(resp), nil
 }
 
+func (s *ConnectServiceHandler) GenerateInsights(ctx context.Context, req *connect.Request[apipb.GenerateInsightsRequest]) (*connect.Response[apipb.GenerateInsightsResponse], error) {
+	resp, err := s.APIService.GenerateInsights(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) AskMemos(ctx context.Context, req *connect.Request[apipb.AskMemosRequest]) (*connect.Response[apipb.AskMemosResponse], error) {
+	resp, err := s.APIService.AskMemos(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
 func (s *ConnectServiceHandler) ListAIProviderTypes(ctx context.Context, req *connect.Request[apipb.ListAIProviderTypesRequest]) (*connect.Response[apipb.ListAIProviderTypesResponse], error) {
 	resp, err := s.APIService.ListAIProviderTypes(ctx, req.Msg)
 	if err != nil {

@@ -38,6 +38,22 @@ service AIService {
     };
     option (google.api.method_signature) = "tags";
   }
+  // GenerateInsights writes a themed insights report from the caller's memos.
+  rpc GenerateInsights(GenerateInsightsRequest) returns (GenerateInsightsResponse) {
+    option (google.api.http) = {
+      post: "/api/ai:generateInsights"
+      body: "*"
+    };
+    option (google.api.method_signature) = "time_range,tag,custom_prompt";
+  }
+  // AskMemos answers a question grounded in the caller's memos.
+  rpc AskMemos(AskMemosRequest) returns (AskMemosResponse) {
+    option (google.api.http) = {
+      post: "/api/ai:askMemos"
+      body: "*"
+    };
+    option (google.api.method_signature) = "question,tag,time_range";
+  }
   // ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
   // key rules and capabilities. The caller must be an administrator.
   rpc ListAIProviderTypes(ListAIProviderTypesRequest) returns (ListAIProviderTypesResponse) {
@@ -174,6 +190,56 @@ message TagStyleSuggestion {
 message SuggestTagStylesResponse {
   // Suggested styles, one per recognized tag.
   repeated TagStyleSuggestion styles = 1;
+}
+
+// Request message for AIService.GenerateInsights.
+message GenerateInsightsRequest {
+  // Optional. The period to analyze: "week", "month", "quarter", or "all". Defaults to "month".
+  string time_range = 1 [(google.api.field_behavior) = OPTIONAL];
+  // Optional. A tag to filter memos by, without the leading hash.
+  string tag = 2 [(google.api.field_behavior) = OPTIONAL];
+  // Optional. A focus or angle for the report, at most 500 characters.
+  string custom_prompt = 3 [(google.api.field_behavior) = OPTIONAL];
+}
+
+// InsightTopic is one theme in an insights report.
+message InsightTopic {
+  // The theme's short title.
+  string title = 1;
+  // A short summary of what the memos say about the theme.
+  string summary = 2;
+  // Resource names of the memos that support the theme, like "memos/xxx".
+  repeated string related_memo_names = 3;
+}
+
+// Response message for AIService.GenerateInsights.
+message GenerateInsightsResponse {
+  // A short overview of the analyzed period.
+  string overview = 1;
+  // The themes found in the memos.
+  repeated InsightTopic topics = 2;
+  // Thoughtful questions for the caller to reflect on.
+  repeated string reflection_questions = 3;
+  // The number of memos analyzed.
+  int32 analyzed_memo_count = 4;
+}
+
+// Request message for AIService.AskMemos.
+message AskMemosRequest {
+  // Required. The question to answer from the caller's memos, at most 2000 characters.
+  string question = 1 [(google.api.field_behavior) = REQUIRED];
+  // Optional. A tag to filter memos by, without the leading hash.
+  string tag = 2 [(google.api.field_behavior) = OPTIONAL];
+  // Optional. The period to search: "week", "month", "quarter", or "all". Defaults to "all".
+  string time_range = 3 [(google.api.field_behavior) = OPTIONAL];
+}
+
+// Response message for AIService.AskMemos.
+message AskMemosResponse {
+  // A concise Markdown answer grounded in the caller's memos.
+  string answer = 1;
+  // Resource names of the memos cited, like "memos/xxx".
+  repeated string referenced_memo_names = 2;
 }
 
 // Request message for AIService.Transcribe.

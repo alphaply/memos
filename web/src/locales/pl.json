@@ -143,7 +143,9 @@
     "selected-location": "Wybrana lokalizacja",
     "choose-location": "Wybierz lokalizację",
     "unknown-error": "Nieznany błąd",
-    "error-occurred": "Wystąpił błąd"
+    "error-occurred": "Wystąpił błąd",
+    "insights": "AI Insights",
+    "review": "Daily Review"
   },
   "locale-picker": {
     "search-language": "Szukaj języka",
@@ -1601,5 +1603,81 @@
     "back": "Do tyłu o {{seconds}} s",
     "forward": "Do przodu o {{seconds}} s",
     "speed": "Prędkość odtwarzania {{rate}}x"
+  },
+  "insights": {
+    "title": "AI Insights",
+    "tabs": {
+      "label": "AI tools",
+      "insights": "AI Insights",
+      "ask": "Ask My Memos"
+    },
+    "time-range": {
+      "label": "Time range",
+      "week": "Past week",
+      "month": "Past month",
+      "quarter": "Past quarter",
+      "all": "All time"
+    },
+    "tag": {
+      "label": "Tag",
+      "all": "All tags"
+    },
+    "focus": {
+      "label": "Focus (optional)",
+      "placeholder": "What should the report focus on?"
+    },
+    "generate": "Generate insights",
+    "generating": "Generating insights…",
+    "analyzed-count": "Analyzed memos: {{count}}",
+    "overview": "Overview",
+    "topics": "Themes",
+    "related-memos": "Related memos",
+    "reflection": "Questions to reflect on",
+    "ask-this": "Ask this",
+    "empty": "Generate a report to see what themes show up in your memos.",
+    "generate-error": "Could not generate insights",
+    "ask-error": "Could not answer your question",
+    "ask": {
+      "question-label": "Question",
+      "placeholder": "Ask a question about your memos",
+      "submit": "Ask",
+      "asking": "Thinking…",
+      "you": "You",
+      "ai": "Memos AI",
+      "empty": "Ask a question to get answers grounded in your memos.",
+      "starters": {
+        "recent": "What themes have I been writing about recently?",
+        "takeaways": "What are my key takeaways from recent memos?",
+        "actions": "What action items or next steps appear in my memos?"
+      },
+      "referenced": "Referenced memos"
+    }
+  },
+  "review": {
+    "title": "Daily Review",
+    "tabs": {
+      "label": "Review modes",
+      "review": "Daily Review",
+      "walk": "Random Walk"
+    },
+    "review-description": "A few memos chosen for today.",
+    "refresh": "Refresh batch",
+    "on-this-day": "On this day",
+    "open-memo": "Open memo",
+    "empty": "No memos to review yet.",
+    "load-error": "Could not load memos",
+    "walk": {
+      "tag-label": "Tag",
+      "all-tags": "All tags",
+      "previous": "Previous",
+      "next": "Next random",
+      "reflect": "AI Reflect",
+      "reflecting": "Reflecting…",
+      "reflection-title": "AI reflection",
+      "empty": "No memos match this tag.",
+      "hint": "Use the left and right arrow keys to move between memos."
+    },
+    "reflect-prompt": "Reflect on this memo and give me one thoughtful follow-up question:\n\n{{content}}",
+    "reflect-error": "Could not reflect on this memo"
   }
 }

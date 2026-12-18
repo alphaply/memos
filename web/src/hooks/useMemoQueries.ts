@@ -17,7 +17,7 @@ import { memoServiceClient } from "@/connect";
 import { attachmentKeys } from "@/hooks/useAttachmentQueries";
 import { memoShareKeys } from "@/hooks/useMemoShareQueries";
 import { userKeys } from "@/hooks/useUserQueries";
-import { buildMemoCommentsFilter, buildMemoNamesFilter } from "@/lib/cel-filter";
+import { buildMemoCommentsFilter, buildMemoNamesFilter, combineCELFilters, TOP_LEVEL_MEMO_FILTER } from "@/lib/cel-filter";
 import { DEFAULT_LIST_MEMOS_PAGE_SIZE } from "@/lib/constants";
 import { extractMemoTags } from "@/lib/memo-ast";
 import { isMemo, mapMemoCollection, memosInQueryData } from "@/lib/memo-collection";
@@ -26,6 +26,7 @@ import { requestOutboxDrain } from "@/lib/offline/outbox-drain";
 import { getReachability, onReachable } from "@/lib/offline/reachability";
 import { forgetUnavailableMemo } from "@/lib/offline/reading-copy";
 import { shouldRetry } from "@/lib/query-client";
+import { buildMemoCreatorFilter } from "@/lib/resource-names";
 import { State } from "@/types/proto/api/common_pb";
 import type { ListMemosRequest, Memo, Reaction, SemanticSearchMemosRequest } from "@/types/proto/api/memo_service_pb";
 import {
@@ -713,6 +714,26 @@ export function useMemoComments(name: string, options?: { enabled?: boolean; pag
     },
     enabled: options?.enabled ?? true,
     staleTime: 1000 * 60, // 1 minute
+  });
+}
+
+/** The signed-in user's normal top-level memos for Daily Review and Random Walk: up to 200 newest. */
+export function useReviewMemos(username?: string, options?: { enabled?: boolean }) {
+  return useQuery({
+    queryKey: [...memoKeys.lists(), "review", username],
+    queryFn: async () => {
+      if (!username) return [];
+      const response = await memoServiceClient.listMemos(
+        create(ListMemosRequestSchema, {
+          state: State.NORMAL,
+          filter: combineCELFilters(buildMemoCreatorFilter(username), TOP_LEVEL_MEMO_FILTER),
+          pageSize: 200,
+        }),
+      );
+      return response.memos;
+    },
+    enabled: !!username && (options?.enabled ?? true),
+    staleTime: 1000 * 60,
   });
 }
 

@@ -13,6 +13,7 @@ import { CALENDAR_ROUTE_PATTERN, getCollectionCreator, ROUTES, SPACE_ROUTE_PATTE
 import { SpaceRoute } from "./SpaceRoute";
 
 const About = lazyWithReload(() => import("@/pages/About"));
+const AIInsights = lazyWithReload(() => import("@/pages/AIInsights"));
 const Archived = lazyWithReload(() => import("@/pages/Archived"));
 const AuthCallback = lazyWithReload(() => import("@/pages/AuthCallback"));
 const MemoMap = lazyWithReload(() => import("@/pages/Map"));
@@ -28,6 +29,7 @@ const PermissionDenied = lazyWithReload(() => import("@/pages/PermissionDenied")
 const Attachments = lazyWithReload(() => import("@/pages/Attachments"));
 const Setting = lazyWithReload(() => import("@/pages/Setting"));
 const MemoViews = lazyWithReload(() => import("@/pages/MemoViews"));
+const Review = lazyWithReload(() => import("@/pages/Review"));
 const SignIn = lazyWithReload(() => import("@/pages/SignIn"));
 const SignUp = lazyWithReload(() => import("@/pages/SignUp"));
 
@@ -109,6 +111,8 @@ export const routeConfig: RouteObject[] = [
                 element: <RequireAuthRoute />,
                 children: [
                   { path: Routes.ARCHIVED, element: <Archived /> },
+                  { path: Routes.INSIGHTS, element: <AIInsights /> },
+                  { path: Routes.REVIEW, element: <Review /> },
                   {
                     element: <RequireFullInitializationRoute />,
                     children: [{ path: Routes.VIEWS, element: <MemoViews /> }],

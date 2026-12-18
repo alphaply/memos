@@ -40,6 +40,11 @@ const (
 	// AIServiceSuggestTagStylesProcedure is the fully-qualified name of the AIService's
 	// SuggestTagStyles RPC.
 	AIServiceSuggestTagStylesProcedure = "/memos.api.AIService/SuggestTagStyles"
+	// AIServiceGenerateInsightsProcedure is the fully-qualified name of the AIService's
+	// GenerateInsights RPC.
+	AIServiceGenerateInsightsProcedure = "/memos.api.AIService/GenerateInsights"
+	// AIServiceAskMemosProcedure is the fully-qualified name of the AIService's AskMemos RPC.
+	AIServiceAskMemosProcedure = "/memos.api.AIService/AskMemos"
 	// AIServiceListAIProviderTypesProcedure is the fully-qualified name of the AIService's
 	// ListAIProviderTypes RPC.
 	AIServiceListAIProviderTypesProcedure = "/memos.api.AIService/ListAIProviderTypes"
@@ -60,6 +65,10 @@ type AIServiceClient interface {
 	SuggestTags(context.Context, *connect.Request[api.SuggestTagsRequest]) (*connect.Response[api.SuggestTagsResponse], error)
 	// SuggestTagStyles recommends a tag color and emoji for each tag the caller lists.
 	SuggestTagStyles(context.Context, *connect.Request[api.SuggestTagStylesRequest]) (*connect.Response[api.SuggestTagStylesResponse], error)
+	// GenerateInsights writes a themed insights report from the caller's memos.
+	GenerateInsights(context.Context, *connect.Request[api.GenerateInsightsRequest]) (*connect.Response[api.GenerateInsightsResponse], error)
+	// AskMemos answers a question grounded in the caller's memos.
+	AskMemos(context.Context, *connect.Request[api.AskMemosRequest]) (*connect.Response[api.AskMemosResponse], error)
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(context.Context, *connect.Request[api.ListAIProviderTypesRequest]) (*connect.Response[api.ListAIProviderTypesResponse], error)
@@ -100,6 +109,18 @@ func NewAIServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...c
 			connect.WithSchema(aIServiceMethods.ByName("SuggestTagStyles")),
 			connect.WithClientOptions(opts...),
 		),
+		generateInsights: connect.NewClient[api.GenerateInsightsRequest, api.GenerateInsightsResponse](
+			httpClient,
+			baseURL+AIServiceGenerateInsightsProcedure,
+			connect.WithSchema(aIServiceMethods.ByName("GenerateInsights")),
+			connect.WithClientOptions(opts...),
+		),
+		askMemos: connect.NewClient[api.AskMemosRequest, api.AskMemosResponse](
+			httpClient,
+			baseURL+AIServiceAskMemosProcedure,
+			connect.WithSchema(aIServiceMethods.ByName("AskMemos")),
+			connect.WithClientOptions(opts...),
+		),
 		listAIProviderTypes: connect.NewClient[api.ListAIProviderTypesRequest, api.ListAIProviderTypesResponse](
 			httpClient,
 			baseURL+AIServiceListAIProviderTypesProcedure,
@@ -126,6 +147,8 @@ type aIServiceClient struct {
 	transcribe              *connect.Client[api.TranscribeRequest, api.TranscribeResponse]
 	suggestTags             *connect.Client[api.SuggestTagsRequest, api.SuggestTagsResponse]
 	suggestTagStyles        *connect.Client[api.SuggestTagStylesRequest, api.SuggestTagStylesResponse]
+	generateInsights        *connect.Client[api.GenerateInsightsRequest, api.GenerateInsightsResponse]
+	askMemos                *connect.Client[api.AskMemosRequest, api.AskMemosResponse]
 	listAIProviderTypes     *connect.Client[api.ListAIProviderTypesRequest, api.ListAIProviderTypesResponse]
 	listAIProviderModels    *connect.Client[api.ListAIProviderModelsRequest, api.ListAIProviderModelsResponse]
 	getEmbeddingIndexStatus *connect.Client[api.GetEmbeddingIndexStatusRequest, api.EmbeddingIndexStatus]
@@ -144,6 +167,16 @@ func (c *aIServiceClient) SuggestTags(ctx context.Context, req *connect.Request[
 // SuggestTagStyles calls memos.api.AIService.SuggestTagStyles.
 func (c *aIServiceClient) SuggestTagStyles(ctx context.Context, req *connect.Request[api.SuggestTagStylesRequest]) (*connect.Response[api.SuggestTagStylesResponse], error) {
 	return c.suggestTagStyles.CallUnary(ctx, req)
+}
+
+// GenerateInsights calls memos.api.AIService.GenerateInsights.
+func (c *aIServiceClient) GenerateInsights(ctx context.Context, req *connect.Request[api.GenerateInsightsRequest]) (*connect.Response[api.GenerateInsightsResponse], error) {
+	return c.generateInsights.CallUnary(ctx, req)
+}
+
+// AskMemos calls memos.api.AIService.AskMemos.
+func (c *aIServiceClient) AskMemos(ctx context.Context, req *connect.Request[api.AskMemosRequest]) (*connect.Response[api.AskMemosResponse], error) {
+	return c.askMemos.CallUnary(ctx, req)
 }
 
 // ListAIProviderTypes calls memos.api.AIService.ListAIProviderTypes.
@@ -170,6 +203,10 @@ type AIServiceHandler interface {
 	SuggestTags(context.Context, *connect.Request[api.SuggestTagsRequest]) (*connect.Response[api.SuggestTagsResponse], error)
 	// SuggestTagStyles recommends a tag color and emoji for each tag the caller lists.
 	SuggestTagStyles(context.Context, *connect.Request[api.SuggestTagStylesRequest]) (*connect.Response[api.SuggestTagStylesResponse], error)
+	// GenerateInsights writes a themed insights report from the caller's memos.
+	GenerateInsights(context.Context, *connect.Request[api.GenerateInsightsRequest]) (*connect.Response[api.GenerateInsightsResponse], error)
+	// AskMemos answers a question grounded in the caller's memos.
+	AskMemos(context.Context, *connect.Request[api.AskMemosRequest]) (*connect.Response[api.AskMemosResponse], error)
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(context.Context, *connect.Request[api.ListAIProviderTypesRequest]) (*connect.Response[api.ListAIProviderTypesResponse], error)
@@ -206,6 +243,18 @@ func NewAIServiceHandler(svc AIServiceHandler, opts ...connect.HandlerOption) (s
 		connect.WithSchema(aIServiceMethods.ByName("SuggestTagStyles")),
 		connect.WithHandlerOptions(opts...),
 	)
+	aIServiceGenerateInsightsHandler := connect.NewUnaryHandler(
+		AIServiceGenerateInsightsProcedure,
+		svc.GenerateInsights,
+		connect.WithSchema(aIServiceMethods.ByName("GenerateInsights")),
+		connect.WithHandlerOptions(opts...),
+	)
+	aIServiceAskMemosHandler := connect.NewUnaryHandler(
+		AIServiceAskMemosProcedure,
+		svc.AskMemos,
+		connect.WithSchema(aIServiceMethods.ByName("AskMemos")),
+		connect.WithHandlerOptions(opts...),
+	)
 	aIServiceListAIProviderTypesHandler := connect.NewUnaryHandler(
 		AIServiceListAIProviderTypesProcedure,
 		svc.ListAIProviderTypes,
@@ -232,6 +281,10 @@ func NewAIServiceHandler(svc AIServiceHandler, opts ...connect.HandlerOption) (s
 			aIServiceSuggestTagsHandler.ServeHTTP(w, r)
 		case AIServiceSuggestTagStylesProcedure:
 			aIServiceSuggestTagStylesHandler.ServeHTTP(w, r)
+		case AIServiceGenerateInsightsProcedure:
+			aIServiceGenerateInsightsHandler.ServeHTTP(w, r)
+		case AIServiceAskMemosProcedure:
+			aIServiceAskMemosHandler.ServeHTTP(w, r)
 		case AIServiceListAIProviderTypesProcedure:
 			aIServiceListAIProviderTypesHandler.ServeHTTP(w, r)
 		case AIServiceListAIProviderModelsProcedure:
@@ -257,6 +310,14 @@ func (UnimplementedAIServiceHandler) SuggestTags(context.Context, *connect.Reque
 
 func (UnimplementedAIServiceHandler) SuggestTagStyles(context.Context, *connect.Request[api.SuggestTagStylesRequest]) (*connect.Response[api.SuggestTagStylesResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.AIService.SuggestTagStyles is not implemented"))
+}
+
+func (UnimplementedAIServiceHandler) GenerateInsights(context.Context, *connect.Request[api.GenerateInsightsRequest]) (*connect.Response[api.GenerateInsightsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.AIService.GenerateInsights is not implemented"))
+}
+
+func (UnimplementedAIServiceHandler) AskMemos(context.Context, *connect.Request[api.AskMemosRequest]) (*connect.Response[api.AskMemosResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.AIService.AskMemos is not implemented"))
 }
 
 func (UnimplementedAIServiceHandler) ListAIProviderTypes(context.Context, *connect.Request[api.ListAIProviderTypesRequest]) (*connect.Response[api.ListAIProviderTypesResponse], error) {

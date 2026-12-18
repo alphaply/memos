@@ -222,7 +222,9 @@
     "selected-location": "已選取的位置",
     "choose-location": "選擇位置",
     "unknown-error": "未知錯誤",
-    "error-occurred": "發生錯誤"
+    "error-occurred": "發生錯誤",
+    "insights": "AI 洞察",
+    "review": "每日回顧"
   },
   "locale-picker": {
     "search-language": "搜尋語言",
@@ -1593,5 +1595,81 @@
     "back": "倒退 {{seconds}} 秒",
     "forward": "快轉 {{seconds}} 秒",
     "speed": "播放速度 {{rate}}x"
+  },
+  "insights": {
+    "title": "AI 洞察",
+    "tabs": {
+      "label": "AI 功能",
+      "insights": "AI 洞察",
+      "ask": "問問筆記"
+    },
+    "time-range": {
+      "label": "時間範圍",
+      "week": "最近一週",
+      "month": "最近一個月",
+      "quarter": "最近三個月",
+      "all": "全部時間"
+    },
+    "tag": {
+      "label": "標籤",
+      "all": "全部標籤"
+    },
+    "focus": {
+      "label": "關注方向（選填）",
+      "placeholder": "希望報告關注什麼？"
+    },
+    "generate": "產生洞察",
+    "generating": "正在產生洞察…",
+    "analyzed-count": "已分析 {{count}} 則筆記",
+    "overview": "概覽",
+    "topics": "主題",
+    "related-memos": "相關筆記",
+    "reflection": "反思問題",
+    "ask-this": "提問這個問題",
+    "empty": "產生一份報告，看看你的筆記裡出現了哪些主題。",
+    "generate-error": "無法產生洞察",
+    "ask-error": "無法回答這個問題",
+    "ask": {
+      "question-label": "問題",
+      "placeholder": "問問你的筆記",
+      "submit": "提問",
+      "asking": "正在思考…",
+      "you": "你",
+      "ai": "Memos AI",
+      "empty": "提一個問題，讓 AI 從你的筆記中尋找答案。",
+      "starters": {
+        "recent": "我最近都在記些什麼主題？",
+        "takeaways": "最近的筆記有哪些關鍵收穫？",
+        "actions": "我的筆記裡有哪些待辦或下一步行動？"
+      },
+      "referenced": "引用筆記"
+    }
+  },
+  "review": {
+    "title": "每日回顧",
+    "tabs": {
+      "label": "回顧方式",
+      "review": "每日回顧",
+      "walk": "隨機漫步"
+    },
+    "review-description": "為今天挑選的幾則筆記。",
+    "refresh": "換一批",
+    "on-this-day": "那年今日",
+    "open-memo": "查看原文",
+    "empty": "還沒有可以回顧的筆記。",
+    "load-error": "無法載入筆記",
+    "walk": {
+      "tag-label": "標籤",
+      "all-tags": "全部標籤",
+      "previous": "上一則",
+      "next": "隨機下一則",
+      "reflect": "AI 點評",
+      "reflecting": "正在點評…",
+      "reflection-title": "AI 點評",
+      "empty": "沒有符合這個標籤的筆記。",
+      "hint": "使用鍵盤左右方向鍵瀏覽筆記。"
+    },
+    "reflect-prompt": "請點評這則筆記，並給我一個值得繼續思考的問題：\n\n{{content}}",
+    "reflect-error": "無法點評這則筆記"
   }
 }

@@ -17,7 +17,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file api/ai_service.proto.
  */
 export const file_api_ai_service: GenFile = /*@__PURE__*/
-  fileDesc("ChRhcGkvYWlfc2VydmljZS5wcm90bxIJbWVtb3MuYXBpIhwKGkxpc3RBSVByb3ZpZGVyVHlwZXNSZXF1ZXN0IlQKG0xpc3RBSVByb3ZpZGVyVHlwZXNSZXNwb25zZRI1Cg5wcm92aWRlcl90eXBlcxgBIAMoCzIdLm1lbW9zLmFwaS5BSVByb3ZpZGVyVHlwZUluZm8i1AEKEkFJUHJvdmlkZXJUeXBlSW5mbxI3CgR0eXBlGAEgASgOMikubWVtb3MuYXBpLkluc3RhbmNlU2V0dGluZy5BSVByb3ZpZGVyVHlwZRIYChBkZWZhdWx0X2VuZHBvaW50GAIgASgJEhgKEGFwaV9rZXlfcmVxdWlyZWQYAyABKAgSEwoLYXBpX2tleV91cmwYBCABKAkSDQoFbG9jYWwYBSABKAgSLQoMY2FwYWJpbGl0aWVzGAYgAygLMhcubWVtb3MuYXBpLkFJQ2FwYWJpbGl0eSJSCgxBSUNhcGFiaWxpdHkSKQoEa2luZBgBIAEoDjIbLm1lbW9zLmFwaS5BSUNhcGFiaWxpdHlLaW5kEhcKD3N1Z2dlc3RlZF9tb2RlbBgCIAEoCSI3ChtMaXN0QUlQcm92aWRlck1vZGVsc1JlcXVlc3QSGAoLcHJvdmlkZXJfaWQYASABKAlCA+BBAiIuChxMaXN0QUlQcm92aWRlck1vZGVsc1Jlc3BvbnNlEg4KBm1vZGVscxgBIAMoCSIgCh5HZXRFbWJlZGRpbmdJbmRleFN0YXR1c1JlcXVlc3QilQEKFEVtYmVkZGluZ0luZGV4U3RhdHVzEhIKCm1lbW9fY291bnQYASABKAUSFQoNaW5kZXhlZF9jb3VudBgCIAEoBRIbChNsYXN0X2ZhaWx1cmVfcmVhc29uGAMgASgJEjUKEWxhc3RfZmFpbHVyZV90aW1lGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJHChJTdWdnZXN0VGFnc1JlcXVlc3QSFAoHY29udGVudBgBIAEoCUID4EECEhsKDmNhbmRpZGF0ZV90YWdzGAIgAygJQgPgQQEiIwoTU3VnZ2VzdFRhZ3NSZXNwb25zZRIMCgR0YWdzGAEgAygJIiwKF1N1Z2dlc3RUYWdTdHlsZXNSZXF1ZXN0EhEKBHRhZ3MYASADKAlCA+BBAiI/ChJUYWdTdHlsZVN1Z2dlc3Rpb24SCwoDdGFnGAEgASgJEg0KBWNvbG9yGAIgASgJEg0KBWVtb2ppGAMgASgJIkkKGFN1Z2dlc3RUYWdTdHlsZXNSZXNwb25zZRItCgZzdHlsZXMYASADKAsyHS5tZW1vcy5hcGkuVGFnU3R5bGVTdWdnZXN0aW9uIkYKEVRyYW5zY3JpYmVSZXF1ZXN0EjEKBWF1ZGlvGAEgASgLMh0ubWVtb3MuYXBpLlRyYW5zY3JpcHRpb25BdWRpb0ID4EECIiIKElRyYW5zY3JpYmVSZXNwb25zZRIMCgR0ZXh0GAEgASgJIncKElRyYW5zY3JpcHRpb25BdWRpbxIWCgdjb250ZW50GAEgASgMQgPgQQRIABINCgN1cmkYAiABKAlIABIVCghmaWxlbmFtZRgDIAEoCUID4EEBEhkKDGNvbnRlbnRfdHlwZRgEIAEoCUID4EEBQggKBnNvdXJjZSptChBBSUNhcGFiaWxpdHlLaW5kEiIKHkFJX0NBUEFCSUxJVFlfS0lORF9VTlNQRUNJRklFRBAAEhMKD1RFWFRfR0VORVJBVElPThABEhEKDVRSQU5TQ1JJUFRJT04QAhINCglFTUJFRERJTkcQAzLVBgoJQUlTZXJ2aWNlEnAKClRyYW5zY3JpYmUSHC5tZW1vcy5hcGkuVHJhbnNjcmliZVJlcXVlc3QaHS5tZW1vcy5hcGkuVHJhbnNjcmliZVJlc3BvbnNlIiXaQQVhdWRpb4LT5JMCFzoBKiISL2FwaS9haTp0cmFuc2NyaWJlEo8BCgtTdWdnZXN0VGFncxIdLm1lbW9zLmFwaS5TdWdnZXN0VGFnc1JlcXVlc3QaHi5tZW1vcy5hcGkuU3VnZ2VzdFRhZ3NSZXNwb25zZSJB2kEWY29udGVudCxjYW5kaWRhdGVfdGFnc9pBB2NvbnRlbnSC0+STAhg6ASoiEy9hcGkvYWk6c3VnZ2VzdFRhZ3MShwEKEFN1Z2dlc3RUYWdTdHlsZXMSIi5tZW1vcy5hcGkuU3VnZ2VzdFRhZ1N0eWxlc1JlcXVlc3QaIy5tZW1vcy5hcGkuU3VnZ2VzdFRhZ1N0eWxlc1Jlc3BvbnNlIiraQQR0YWdzgtPkkwIdOgEqIhgvYXBpL2FpOnN1Z2dlc3RUYWdTdHlsZXMSgwEKE0xpc3RBSVByb3ZpZGVyVHlwZXMSJS5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJUeXBlc1JlcXVlc3QaJi5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJUeXBlc1Jlc3BvbnNlIh2C0+STAhcSFS9hcGkvYWkvcHJvdmlkZXJUeXBlcxKlAQoUTGlzdEFJUHJvdmlkZXJNb2RlbHMSJi5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJNb2RlbHNSZXF1ZXN0GicubWVtb3MuYXBpLkxpc3RBSVByb3ZpZGVyTW9kZWxzUmVzcG9uc2UiPNpBC3Byb3ZpZGVyX2lkgtPkkwIoEiYvYXBpL2FpL3Byb3ZpZGVycy97cHJvdmlkZXJfaWR9L21vZGVscxKLAQoXR2V0RW1iZWRkaW5nSW5kZXhTdGF0dXMSKS5tZW1vcy5hcGkuR2V0RW1iZWRkaW5nSW5kZXhTdGF0dXNSZXF1ZXN0Gh8ubWVtb3MuYXBpLkVtYmVkZGluZ0luZGV4U3RhdHVzIiSC0+STAh4SHC9hcGkvYWkvZW1iZWRkaW5nSW5kZXhTdGF0dXNCjQEKDWNvbS5tZW1vcy5hcGlCDkFpU2VydmljZVByb3RvUAFaJ2dpdGh1Yi5jb20vdXNlbWVtb3MvbWVtb3MvcHJvdG8vZ2VuL2FwaaICA01BWKoCCU1lbW9zLkFwacoCCU1lbW9zXEFwaeICFU1lbW9zXEFwaVxHUEJNZXRhZGF0YeoCCk1lbW9zOjpBcGliBnByb3RvMw", [file_api_instance_service, file_google_api_annotations, file_google_api_client, file_google_api_field_behavior, file_google_protobuf_timestamp]);
+  fileDesc("ChRhcGkvYWlfc2VydmljZS5wcm90bxIJbWVtb3MuYXBpIhwKGkxpc3RBSVByb3ZpZGVyVHlwZXNSZXF1ZXN0IlQKG0xpc3RBSVByb3ZpZGVyVHlwZXNSZXNwb25zZRI1Cg5wcm92aWRlcl90eXBlcxgBIAMoCzIdLm1lbW9zLmFwaS5BSVByb3ZpZGVyVHlwZUluZm8i1AEKEkFJUHJvdmlkZXJUeXBlSW5mbxI3CgR0eXBlGAEgASgOMikubWVtb3MuYXBpLkluc3RhbmNlU2V0dGluZy5BSVByb3ZpZGVyVHlwZRIYChBkZWZhdWx0X2VuZHBvaW50GAIgASgJEhgKEGFwaV9rZXlfcmVxdWlyZWQYAyABKAgSEwoLYXBpX2tleV91cmwYBCABKAkSDQoFbG9jYWwYBSABKAgSLQoMY2FwYWJpbGl0aWVzGAYgAygLMhcubWVtb3MuYXBpLkFJQ2FwYWJpbGl0eSJSCgxBSUNhcGFiaWxpdHkSKQoEa2luZBgBIAEoDjIbLm1lbW9zLmFwaS5BSUNhcGFiaWxpdHlLaW5kEhcKD3N1Z2dlc3RlZF9tb2RlbBgCIAEoCSI3ChtMaXN0QUlQcm92aWRlck1vZGVsc1JlcXVlc3QSGAoLcHJvdmlkZXJfaWQYASABKAlCA+BBAiIuChxMaXN0QUlQcm92aWRlck1vZGVsc1Jlc3BvbnNlEg4KBm1vZGVscxgBIAMoCSIgCh5HZXRFbWJlZGRpbmdJbmRleFN0YXR1c1JlcXVlc3QilQEKFEVtYmVkZGluZ0luZGV4U3RhdHVzEhIKCm1lbW9fY291bnQYASABKAUSFQoNaW5kZXhlZF9jb3VudBgCIAEoBRIbChNsYXN0X2ZhaWx1cmVfcmVhc29uGAMgASgJEjUKEWxhc3RfZmFpbHVyZV90aW1lGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJHChJTdWdnZXN0VGFnc1JlcXVlc3QSFAoHY29udGVudBgBIAEoCUID4EECEhsKDmNhbmRpZGF0ZV90YWdzGAIgAygJQgPgQQEiIwoTU3VnZ2VzdFRhZ3NSZXNwb25zZRIMCgR0YWdzGAEgAygJIiwKF1N1Z2dlc3RUYWdTdHlsZXNSZXF1ZXN0EhEKBHRhZ3MYASADKAlCA+BBAiI/ChJUYWdTdHlsZVN1Z2dlc3Rpb24SCwoDdGFnGAEgASgJEg0KBWNvbG9yGAIgASgJEg0KBWVtb2ppGAMgASgJIkkKGFN1Z2dlc3RUYWdTdHlsZXNSZXNwb25zZRItCgZzdHlsZXMYASADKAsyHS5tZW1vcy5hcGkuVGFnU3R5bGVTdWdnZXN0aW9uImAKF0dlbmVyYXRlSW5zaWdodHNSZXF1ZXN0EhcKCnRpbWVfcmFuZ2UYASABKAlCA+BBARIQCgN0YWcYAiABKAlCA+BBARIaCg1jdXN0b21fcHJvbXB0GAMgASgJQgPgQQEiSgoMSW5zaWdodFRvcGljEg0KBXRpdGxlGAEgASgJEg8KB3N1bW1hcnkYAiABKAkSGgoScmVsYXRlZF9tZW1vX25hbWVzGAMgAygJIpABChhHZW5lcmF0ZUluc2lnaHRzUmVzcG9uc2USEAoIb3ZlcnZpZXcYASABKAkSJwoGdG9waWNzGAIgAygLMhcubWVtb3MuYXBpLkluc2lnaHRUb3BpYxIcChRyZWZsZWN0aW9uX3F1ZXN0aW9ucxgDIAMoCRIbChNhbmFseXplZF9tZW1vX2NvdW50GAQgASgFIlMKD0Fza01lbW9zUmVxdWVzdBIVCghxdWVzdGlvbhgBIAEoCUID4EECEhAKA3RhZxgCIAEoCUID4EEBEhcKCnRpbWVfcmFuZ2UYAyABKAlCA+BBASJBChBBc2tNZW1vc1Jlc3BvbnNlEg4KBmFuc3dlchgBIAEoCRIdChVyZWZlcmVuY2VkX21lbW9fbmFtZXMYAiADKAkiRgoRVHJhbnNjcmliZVJlcXVlc3QSMQoFYXVkaW8YASABKAsyHS5tZW1vcy5hcGkuVHJhbnNjcmlwdGlvbkF1ZGlvQgPgQQIiIgoSVHJhbnNjcmliZVJlc3BvbnNlEgwKBHRleHQYASABKAkidwoSVHJhbnNjcmlwdGlvbkF1ZGlvEhYKB2NvbnRlbnQYASABKAxCA+BBBEgAEg0KA3VyaRgCIAEoCUgAEhUKCGZpbGVuYW1lGAMgASgJQgPgQQESGQoMY29udGVudF90eXBlGAQgASgJQgPgQQFCCAoGc291cmNlKm0KEEFJQ2FwYWJpbGl0eUtpbmQSIgoeQUlfQ0FQQUJJTElUWV9LSU5EX1VOU1BFQ0lGSUVEEAASEwoPVEVYVF9HRU5FUkFUSU9OEAESEQoNVFJBTlNDUklQVElPThACEg0KCUVNQkVERElORxADMvMICglBSVNlcnZpY2UScAoKVHJhbnNjcmliZRIcLm1lbW9zLmFwaS5UcmFuc2NyaWJlUmVxdWVzdBodLm1lbW9zLmFwaS5UcmFuc2NyaWJlUmVzcG9uc2UiJdpBBWF1ZGlvgtPkkwIXOgEqIhIvYXBpL2FpOnRyYW5zY3JpYmUSjwEKC1N1Z2dlc3RUYWdzEh0ubWVtb3MuYXBpLlN1Z2dlc3RUYWdzUmVxdWVzdBoeLm1lbW9zLmFwaS5TdWdnZXN0VGFnc1Jlc3BvbnNlIkHaQRZjb250ZW50LGNhbmRpZGF0ZV90YWdz2kEHY29udGVudILT5JMCGDoBKiITL2FwaS9haTpzdWdnZXN0VGFncxKHAQoQU3VnZ2VzdFRhZ1N0eWxlcxIiLm1lbW9zLmFwaS5TdWdnZXN0VGFnU3R5bGVzUmVxdWVzdBojLm1lbW9zLmFwaS5TdWdnZXN0VGFnU3R5bGVzUmVzcG9uc2UiKtpBBHRhZ3OC0+STAh06ASoiGC9hcGkvYWk6c3VnZ2VzdFRhZ1N0eWxlcxKfAQoQR2VuZXJhdGVJbnNpZ2h0cxIiLm1lbW9zLmFwaS5HZW5lcmF0ZUluc2lnaHRzUmVxdWVzdBojLm1lbW9zLmFwaS5HZW5lcmF0ZUluc2lnaHRzUmVzcG9uc2UiQtpBHHRpbWVfcmFuZ2UsdGFnLGN1c3RvbV9wcm9tcHSC0+STAh06ASoiGC9hcGkvYWk6Z2VuZXJhdGVJbnNpZ2h0cxJ6CghBc2tNZW1vcxIaLm1lbW9zLmFwaS5Bc2tNZW1vc1JlcXVlc3QaGy5tZW1vcy5hcGkuQXNrTWVtb3NSZXNwb25zZSI12kEXcXVlc3Rpb24sdGFnLHRpbWVfcmFuZ2WC0+STAhU6ASoiEC9hcGkvYWk6YXNrTWVtb3MSgwEKE0xpc3RBSVByb3ZpZGVyVHlwZXMSJS5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJUeXBlc1JlcXVlc3QaJi5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJUeXBlc1Jlc3BvbnNlIh2C0+STAhcSFS9hcGkvYWkvcHJvdmlkZXJUeXBlcxKlAQoUTGlzdEFJUHJvdmlkZXJNb2RlbHMSJi5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJNb2RlbHNSZXF1ZXN0GicubWVtb3MuYXBpLkxpc3RBSVByb3ZpZGVyTW9kZWxzUmVzcG9uc2UiPNpBC3Byb3ZpZGVyX2lkgtPkkwIoEiYvYXBpL2FpL3Byb3ZpZGVycy97cHJvdmlkZXJfaWR9L21vZGVscxKLAQoXR2V0RW1iZWRkaW5nSW5kZXhTdGF0dXMSKS5tZW1vcy5hcGkuR2V0RW1iZWRkaW5nSW5kZXhTdGF0dXNSZXF1ZXN0Gh8ubWVtb3MuYXBpLkVtYmVkZGluZ0luZGV4U3RhdHVzIiSC0+STAh4SHC9hcGkvYWkvZW1iZWRkaW5nSW5kZXhTdGF0dXNCjQEKDWNvbS5tZW1vcy5hcGlCDkFpU2VydmljZVByb3RvUAFaJ2dpdGh1Yi5jb20vdXNlbWVtb3MvbWVtb3MvcHJvdG8vZ2VuL2FwaaICA01BWKoCCU1lbW9zLkFwacoCCU1lbW9zXEFwaeICFU1lbW9zXEFwaVxHUEJNZXRhZGF0YeoCCk1lbW9zOjpBcGliBnByb3RvMw", [file_api_instance_service, file_google_api_annotations, file_google_api_client, file_google_api_field_behavior, file_google_protobuf_timestamp]);
 
 /**
  * Request message for AIService.ListAIProviderTypes.
@@ -369,6 +369,181 @@ export const SuggestTagStylesResponseSchema: GenMessage<SuggestTagStylesResponse
   messageDesc(file_api_ai_service, 12);
 
 /**
+ * Request message for AIService.GenerateInsights.
+ *
+ * @generated from message memos.api.GenerateInsightsRequest
+ */
+export type GenerateInsightsRequest = Message<"memos.api.GenerateInsightsRequest"> & {
+  /**
+   * Optional. The period to analyze: "week", "month", "quarter", or "all". Defaults to "month".
+   *
+   * @generated from field: string time_range = 1;
+   */
+  timeRange: string;
+
+  /**
+   * Optional. A tag to filter memos by, without the leading hash.
+   *
+   * @generated from field: string tag = 2;
+   */
+  tag: string;
+
+  /**
+   * Optional. A focus or angle for the report, at most 500 characters.
+   *
+   * @generated from field: string custom_prompt = 3;
+   */
+  customPrompt: string;
+};
+
+/**
+ * Describes the message memos.api.GenerateInsightsRequest.
+ * Use `create(GenerateInsightsRequestSchema)` to create a new message.
+ */
+export const GenerateInsightsRequestSchema: GenMessage<GenerateInsightsRequest> = /*@__PURE__*/
+  messageDesc(file_api_ai_service, 13);
+
+/**
+ * InsightTopic is one theme in an insights report.
+ *
+ * @generated from message memos.api.InsightTopic
+ */
+export type InsightTopic = Message<"memos.api.InsightTopic"> & {
+  /**
+   * The theme's short title.
+   *
+   * @generated from field: string title = 1;
+   */
+  title: string;
+
+  /**
+   * A short summary of what the memos say about the theme.
+   *
+   * @generated from field: string summary = 2;
+   */
+  summary: string;
+
+  /**
+   * Resource names of the memos that support the theme, like "memos/xxx".
+   *
+   * @generated from field: repeated string related_memo_names = 3;
+   */
+  relatedMemoNames: string[];
+};
+
+/**
+ * Describes the message memos.api.InsightTopic.
+ * Use `create(InsightTopicSchema)` to create a new message.
+ */
+export const InsightTopicSchema: GenMessage<InsightTopic> = /*@__PURE__*/
+  messageDesc(file_api_ai_service, 14);
+
+/**
+ * Response message for AIService.GenerateInsights.
+ *
+ * @generated from message memos.api.GenerateInsightsResponse
+ */
+export type GenerateInsightsResponse = Message<"memos.api.GenerateInsightsResponse"> & {
+  /**
+   * A short overview of the analyzed period.
+   *
+   * @generated from field: string overview = 1;
+   */
+  overview: string;
+
+  /**
+   * The themes found in the memos.
+   *
+   * @generated from field: repeated memos.api.InsightTopic topics = 2;
+   */
+  topics: InsightTopic[];
+
+  /**
+   * Thoughtful questions for the caller to reflect on.
+   *
+   * @generated from field: repeated string reflection_questions = 3;
+   */
+  reflectionQuestions: string[];
+
+  /**
+   * The number of memos analyzed.
+   *
+   * @generated from field: int32 analyzed_memo_count = 4;
+   */
+  analyzedMemoCount: number;
+};
+
+/**
+ * Describes the message memos.api.GenerateInsightsResponse.
+ * Use `create(GenerateInsightsResponseSchema)` to create a new message.
+ */
+export const GenerateInsightsResponseSchema: GenMessage<GenerateInsightsResponse> = /*@__PURE__*/
+  messageDesc(file_api_ai_service, 15);
+
+/**
+ * Request message for AIService.AskMemos.
+ *
+ * @generated from message memos.api.AskMemosRequest
+ */
+export type AskMemosRequest = Message<"memos.api.AskMemosRequest"> & {
+  /**
+   * Required. The question to answer from the caller's memos, at most 2000 characters.
+   *
+   * @generated from field: string question = 1;
+   */
+  question: string;
+
+  /**
+   * Optional. A tag to filter memos by, without the leading hash.
+   *
+   * @generated from field: string tag = 2;
+   */
+  tag: string;
+
+  /**
+   * Optional. The period to search: "week", "month", "quarter", or "all". Defaults to "all".
+   *
+   * @generated from field: string time_range = 3;
+   */
+  timeRange: string;
+};
+
+/**
+ * Describes the message memos.api.AskMemosRequest.
+ * Use `create(AskMemosRequestSchema)` to create a new message.
+ */
+export const AskMemosRequestSchema: GenMessage<AskMemosRequest> = /*@__PURE__*/
+  messageDesc(file_api_ai_service, 16);
+
+/**
+ * Response message for AIService.AskMemos.
+ *
+ * @generated from message memos.api.AskMemosResponse
+ */
+export type AskMemosResponse = Message<"memos.api.AskMemosResponse"> & {
+  /**
+   * A concise Markdown answer grounded in the caller's memos.
+   *
+   * @generated from field: string answer = 1;
+   */
+  answer: string;
+
+  /**
+   * Resource names of the memos cited, like "memos/xxx".
+   *
+   * @generated from field: repeated string referenced_memo_names = 2;
+   */
+  referencedMemoNames: string[];
+};
+
+/**
+ * Describes the message memos.api.AskMemosResponse.
+ * Use `create(AskMemosResponseSchema)` to create a new message.
+ */
+export const AskMemosResponseSchema: GenMessage<AskMemosResponse> = /*@__PURE__*/
+  messageDesc(file_api_ai_service, 17);
+
+/**
  * Request message for AIService.Transcribe.
  *
  * @generated from message memos.api.TranscribeRequest
@@ -387,7 +562,7 @@ export type TranscribeRequest = Message<"memos.api.TranscribeRequest"> & {
  * Use `create(TranscribeRequestSchema)` to create a new message.
  */
 export const TranscribeRequestSchema: GenMessage<TranscribeRequest> = /*@__PURE__*/
-  messageDesc(file_api_ai_service, 13);
+  messageDesc(file_api_ai_service, 18);
 
 /**
  * Response message for AIService.Transcribe.
@@ -408,7 +583,7 @@ export type TranscribeResponse = Message<"memos.api.TranscribeResponse"> & {
  * Use `create(TranscribeResponseSchema)` to create a new message.
  */
 export const TranscribeResponseSchema: GenMessage<TranscribeResponse> = /*@__PURE__*/
-  messageDesc(file_api_ai_service, 14);
+  messageDesc(file_api_ai_service, 19);
 
 /**
  * TranscriptionAudio is the audio input for a transcription.
@@ -459,7 +634,7 @@ export type TranscriptionAudio = Message<"memos.api.TranscriptionAudio"> & {
  * Use `create(TranscriptionAudioSchema)` to create a new message.
  */
 export const TranscriptionAudioSchema: GenMessage<TranscriptionAudio> = /*@__PURE__*/
-  messageDesc(file_api_ai_service, 15);
+  messageDesc(file_api_ai_service, 20);
 
 /**
  * AICapabilityKind is a task the instance can hand to an AI provider.
@@ -536,6 +711,26 @@ export const AIService: GenService<{
     methodKind: "unary";
     input: typeof SuggestTagStylesRequestSchema;
     output: typeof SuggestTagStylesResponseSchema;
+  },
+  /**
+   * GenerateInsights writes a themed insights report from the caller's memos.
+   *
+   * @generated from rpc memos.api.AIService.GenerateInsights
+   */
+  generateInsights: {
+    methodKind: "unary";
+    input: typeof GenerateInsightsRequestSchema;
+    output: typeof GenerateInsightsResponseSchema;
+  },
+  /**
+   * AskMemos answers a question grounded in the caller's memos.
+   *
+   * @generated from rpc memos.api.AIService.AskMemos
+   */
+  askMemos: {
+    methodKind: "unary";
+    input: typeof AskMemosRequestSchema;
+    output: typeof AskMemosResponseSchema;
   },
   /**
    * ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,

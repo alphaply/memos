@@ -183,7 +183,9 @@
     "selected-location": "已选位置",
     "choose-location": "选择位置",
     "unknown-error": "未知错误",
-    "error-occurred": "发生错误"
+    "error-occurred": "发生错误",
+    "insights": "AI 洞察",
+    "review": "每日回顾"
   },
   "locale-picker": {
     "search-language": "搜索语言",
@@ -1593,5 +1595,81 @@
     "back": "后退 {{seconds}} 秒",
     "forward": "前进 {{seconds}} 秒",
     "speed": "播放速度 {{rate}}x"
+  },
+  "insights": {
+    "title": "AI 洞察",
+    "tabs": {
+      "label": "AI 功能",
+      "insights": "AI 洞察",
+      "ask": "问问笔记"
+    },
+    "time-range": {
+      "label": "时间范围",
+      "week": "最近一周",
+      "month": "最近一个月",
+      "quarter": "最近三个月",
+      "all": "全部时间"
+    },
+    "tag": {
+      "label": "标签",
+      "all": "全部标签"
+    },
+    "focus": {
+      "label": "关注方向（可选）",
+      "placeholder": "希望报告关注什么？"
+    },
+    "generate": "生成洞察",
+    "generating": "正在生成洞察…",
+    "analyzed-count": "已分析 {{count}} 条笔记",
+    "overview": "概览",
+    "topics": "主题",
+    "related-memos": "相关笔记",
+    "reflection": "反思问题",
+    "ask-this": "提问这个问题",
+    "empty": "生成一份报告，看看你的笔记里出现了哪些主题。",
+    "generate-error": "无法生成洞察",
+    "ask-error": "无法回答这个问题",
+    "ask": {
+      "question-label": "问题",
+      "placeholder": "问问你的笔记",
+      "submit": "提问",
+      "asking": "正在思考…",
+      "you": "你",
+      "ai": "Memos AI",
+      "empty": "提一个问题，让 AI 从你的笔记中寻找答案。",
+      "starters": {
+        "recent": "我最近都在记些什么主题？",
+        "takeaways": "最近的笔记有哪些关键收获？",
+        "actions": "我的笔记里有哪些待办或下一步行动？"
+      },
+      "referenced": "引用笔记"
+    }
+  },
+  "review": {
+    "title": "每日回顾",
+    "tabs": {
+      "label": "回顾方式",
+      "review": "每日回顾",
+      "walk": "随机漫步"
+    },
+    "review-description": "为今天挑选的几条笔记。",
+    "refresh": "换一批",
+    "on-this-day": "那年今日",
+    "open-memo": "查看原文",
+    "empty": "还没有可以回顾的笔记。",
+    "load-error": "无法加载笔记",
+    "walk": {
+      "tag-label": "标签",
+      "all-tags": "全部标签",
+      "previous": "上一条",
+      "next": "随机下一条",
+      "reflect": "AI 点评",
+      "reflecting": "正在点评…",
+      "reflection-title": "AI 点评",
+      "empty": "没有符合这个标签的笔记。",
+      "hint": "使用键盘左右方向键浏览笔记。"
+    },
+    "reflect-prompt": "请点评这条笔记，并给我一个值得继续思考的问题：\n\n{{content}}",
+    "reflect-error": "无法点评这条笔记"
   }
 }

@@ -3,6 +3,7 @@ import {
   ArchiveIcon,
   BellIcon,
   CalendarDaysIcon,
+  CompassIcon,
   FileAudioIcon,
   FileTextIcon,
   ImageIcon,
@@ -13,6 +14,7 @@ import {
   MenuIcon,
   PaperclipIcon,
   SearchIcon,
+  SparklesIcon,
   SquarePenIcon,
   Trash2Icon,
 } from "lucide-react";
@@ -256,13 +258,13 @@ const RouteSidebarContent = () => {
     return <CollectionSidebarContent context={kind} />;
   }
   if (kind === "views") return <ViewsSection manageActive />;
+  if (kind === "insights" || kind === "review" || kind === "common") return <CommonSidebarContent />;
   if (kind === "calendar") return <CollectionSidebarContent context="home" showStatistics={false} />;
   if (kind === "map") return <CollectionSidebarContent context="home" showStatistics={false} scopeFilter={MAP_MEMO_FILTER} />;
   if (kind === "attachments") return <AttachmentsSidebarContent />;
   if (kind === "inbox") return <InboxSidebarContent />;
   if (kind === "settings") return <SettingsSidebarContent />;
   if (kind === "memo") return <MemoDetailSidebarContent />;
-  if (kind === "common") return <CommonSidebarContent />;
   return null;
 };
 
@@ -271,6 +273,8 @@ const NAV_DESTINATIONS = [
   { kind: "calendar", labelKey: "common.calendar", pathname: ROUTES.CALENDAR, icon: CalendarDaysIcon, signedInOnly: false },
   { kind: "map", labelKey: "common.map", pathname: ROUTES.MAP, icon: MapIcon, signedInOnly: false },
   { kind: "attachments", labelKey: "common.attachments", pathname: ROUTES.ATTACHMENTS, icon: PaperclipIcon, signedInOnly: true },
+  { kind: "insights", labelKey: "common.insights", pathname: ROUTES.INSIGHTS, icon: SparklesIcon, signedInOnly: true },
+  { kind: "review", labelKey: "common.review", pathname: ROUTES.REVIEW, icon: CompassIcon, signedInOnly: true },
 ] as const;
 
 interface NavPillProps {
@@ -350,7 +354,11 @@ const GlobalNavigation = () => {
   const destinations = NAV_DESTINATIONS.filter((destination) => currentUser || !destination.signedInOnly);
   // The current page shows its label; anywhere else, Timeline does.
   const expandedKind = destinations.find((destination) => destination.kind === routeKind)?.kind ?? "timeline";
-  const navigationPath = (pathname: string) => collectionNavigationPath(pathname, location, currentUser?.username);
+  // Insights and Review are personal pages, not collection views, so they keep their own path.
+  const navigationPath = (pathname: string) =>
+    pathname === ROUTES.INSIGHTS || pathname === ROUTES.REVIEW
+      ? pathname
+      : collectionNavigationPath(pathname, location, currentUser?.username);
 
   return (
     <Tooltip.Provider>
