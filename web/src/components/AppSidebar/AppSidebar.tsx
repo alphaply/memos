@@ -273,8 +273,12 @@ const NAV_DESTINATIONS = [
   { kind: "calendar", labelKey: "common.calendar", pathname: ROUTES.CALENDAR, icon: CalendarDaysIcon, signedInOnly: false },
   { kind: "map", labelKey: "common.map", pathname: ROUTES.MAP, icon: MapIcon, signedInOnly: false },
   { kind: "attachments", labelKey: "common.attachments", pathname: ROUTES.ATTACHMENTS, icon: PaperclipIcon, signedInOnly: true },
-  { kind: "insights", labelKey: "common.insights", pathname: ROUTES.INSIGHTS, icon: SparklesIcon, signedInOnly: true },
-  { kind: "review", labelKey: "common.review", pathname: ROUTES.REVIEW, icon: CompassIcon, signedInOnly: true },
+] as const;
+
+/** Personal reflection & AI views rendered as full rows so the compact top bar never overflows at narrow widths. */
+const PERSONAL_DESTINATIONS = [
+  { kind: "insights", labelKey: "common.insights", pathname: ROUTES.INSIGHTS, icon: SparklesIcon },
+  { kind: "review", labelKey: "common.review", pathname: ROUTES.REVIEW, icon: CompassIcon },
 ] as const;
 
 interface NavPillProps {
@@ -354,11 +358,7 @@ const GlobalNavigation = () => {
   const destinations = NAV_DESTINATIONS.filter((destination) => currentUser || !destination.signedInOnly);
   // The current page shows its label; anywhere else, Timeline does.
   const expandedKind = destinations.find((destination) => destination.kind === routeKind)?.kind ?? "timeline";
-  // Insights and Review are personal pages, not collection views, so they keep their own path.
-  const navigationPath = (pathname: string) =>
-    pathname === ROUTES.INSIGHTS || pathname === ROUTES.REVIEW
-      ? pathname
-      : collectionNavigationPath(pathname, location, currentUser?.username);
+  const navigationPath = (pathname: string) => collectionNavigationPath(pathname, location, currentUser?.username);
 
   return (
     <Tooltip.Provider>
@@ -396,6 +396,35 @@ const GlobalNavigation = () => {
   );
 };
 
+const PersonalNavigation = () => {
+  const t = useTranslate();
+  const location = useLocation();
+  const currentUser = useCurrentUser();
+  const { setMobileOpen } = useAppSidebar();
+  if (!currentUser) return null;
+  const routeKind = getSidebarRouteKind(location.pathname);
+
+  return (
+    <div className={cn("mt-1 flex flex-col gap-0.5", SIDEBAR_RAIL_CLASSES)}>
+      {PERSONAL_DESTINATIONS.map((destination) => {
+        const state = destination.kind === routeKind ? "current" : "idle";
+        return (
+          <Link
+            key={destination.kind}
+            to={destination.pathname}
+            onClick={() => setMobileOpen(false)}
+            {...sidebarRowStateAttributes(state)}
+            className={cn(SIDEBAR_ROW_CLASSES, sidebarRowStateClasses(state))}
+          >
+            <SidebarRowIconSlot icon={destination.icon} />
+            <span className="truncate">{t(destination.labelKey)}</span>
+          </Link>
+        );
+      })}
+    </div>
+  );
+};
+
 const AppSidebar = ({ className }: { className?: string }) => {
   const { canOpen: canCompose, openEditor } = useGlobalMemoEditor();
   return (
@@ -405,6 +434,7 @@ const AppSidebar = ({ className }: { className?: string }) => {
         {canCompose && <NewMemoAction onClick={openEditor} />}
       </div>
       <GlobalNavigation />
+      <PersonalNavigation />
       <div className="mx-3 mt-2 border-t border-mu-line/70" />
       {/* The account row is the scroller's own sticky foot, not a layer over it: the scrollbar stays
           above it and a wheel or drag on the row still scrolls the list. The scroll padding keeps a
