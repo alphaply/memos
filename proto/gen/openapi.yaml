@@ -3194,6 +3194,11 @@ components:
                     items:
                         type: string
                     description: Resource names of the memos cited, like "memos/xxx".
+                referencedMemos:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ReferencedMemo'
+                    description: Human-readable references for every memo cited, in order.
             description: Response message for AIService.AskMemos.
         Attachment:
             required:
@@ -3659,6 +3664,11 @@ components:
                     type: integer
                     description: The number of memos analyzed.
                     format: int32
+                referencedMemos:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ReferencedMemo'
+                    description: Human-readable references for every memo cited across all topics, in order.
             description: Response message for AIService.GenerateInsights.
         GetCurrentUserResponse:
             type: object
@@ -4987,6 +4997,19 @@ components:
                     description: Output only. The creation time.
                     format: date-time
             description: Reaction is a reaction a user leaves on a memo.
+        ReferencedMemo:
+            type: object
+            properties:
+                name:
+                    type: string
+                    description: Resource name of the memo, like "memos/xxx".
+                snippet:
+                    type: string
+                    description: A short plain-text snippet of the memo content.
+                createTime:
+                    type: string
+                    description: The memo's creation date, formatted as YYYY-MM-DD.
+            description: ReferencedMemo is a human-readable reference to a memo cited by an AI answer.
         RefreshTokenRequest:
             type: object
             properties: {}

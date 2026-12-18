@@ -246,6 +246,21 @@ func (*AuthInterceptor) WrapStreamingClient(next connect.StreamingClientFunc) co
 	return next
 }
 
-func (*AuthInterceptor) WrapStreamingHandler(next connect.StreamingHandlerFunc) connect.StreamingHandlerFunc {
-	return next
+func (in *AuthInterceptor) WrapStreamingHandler(next connect.StreamingHandlerFunc) connect.StreamingHandlerFunc {
+	return func(ctx context.Context, conn connect.StreamingHandlerConn) error {
+		header := conn.RequestHeader()
+		authHeader := header.Get("Authorization")
+
+		result := in.authorizer.Authenticate(ctx, authHeader)
+		if err := in.authorizer.CheckAccess(ctx, conn.Spec().Procedure, result); err != nil {
+			return newAuthorizationConnectError(err)
+		}
+		if err := in.authorizer.Throttle(ctx, conn.Spec().Procedure, result); err != nil {
+			return convertGRPCError(err)
+		}
+
+		ctx = auth.ApplyToContext(ctx, result)
+
+		return next(ctx, conn)
+	}
 }

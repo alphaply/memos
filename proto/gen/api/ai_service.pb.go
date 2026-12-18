@@ -899,6 +899,70 @@ func (x *InsightTopic) GetRelatedMemoNames() []string {
 	return nil
 }
 
+// ReferencedMemo is a human-readable reference to a memo cited by an AI answer.
+type ReferencedMemo struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Resource name of the memo, like "memos/xxx".
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// A short plain-text snippet of the memo content.
+	Snippet string `protobuf:"bytes,2,opt,name=snippet,proto3" json:"snippet,omitempty"`
+	// The memo's creation date, formatted as YYYY-MM-DD.
+	CreateTime    string `protobuf:"bytes,3,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReferencedMemo) Reset() {
+	*x = ReferencedMemo{}
+	mi := &file_api_ai_service_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReferencedMemo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReferencedMemo) ProtoMessage() {}
+
+func (x *ReferencedMemo) ProtoReflect() protoreflect.Message {
+	mi := &file_api_ai_service_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReferencedMemo.ProtoReflect.Descriptor instead.
+func (*ReferencedMemo) Descriptor() ([]byte, []int) {
+	return file_api_ai_service_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ReferencedMemo) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ReferencedMemo) GetSnippet() string {
+	if x != nil {
+		return x.Snippet
+	}
+	return ""
+}
+
+func (x *ReferencedMemo) GetCreateTime() string {
+	if x != nil {
+		return x.CreateTime
+	}
+	return ""
+}
+
 // Response message for AIService.GenerateInsights.
 type GenerateInsightsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -910,13 +974,15 @@ type GenerateInsightsResponse struct {
 	ReflectionQuestions []string `protobuf:"bytes,3,rep,name=reflection_questions,json=reflectionQuestions,proto3" json:"reflection_questions,omitempty"`
 	// The number of memos analyzed.
 	AnalyzedMemoCount int32 `protobuf:"varint,4,opt,name=analyzed_memo_count,json=analyzedMemoCount,proto3" json:"analyzed_memo_count,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// Human-readable references for every memo cited across all topics, in order.
+	ReferencedMemos []*ReferencedMemo `protobuf:"bytes,5,rep,name=referenced_memos,json=referencedMemos,proto3" json:"referenced_memos,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *GenerateInsightsResponse) Reset() {
 	*x = GenerateInsightsResponse{}
-	mi := &file_api_ai_service_proto_msgTypes[15]
+	mi := &file_api_ai_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -928,7 +994,7 @@ func (x *GenerateInsightsResponse) String() string {
 func (*GenerateInsightsResponse) ProtoMessage() {}
 
 func (x *GenerateInsightsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ai_service_proto_msgTypes[15]
+	mi := &file_api_ai_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -941,7 +1007,7 @@ func (x *GenerateInsightsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateInsightsResponse.ProtoReflect.Descriptor instead.
 func (*GenerateInsightsResponse) Descriptor() ([]byte, []int) {
-	return file_api_ai_service_proto_rawDescGZIP(), []int{15}
+	return file_api_ai_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GenerateInsightsResponse) GetOverview() string {
@@ -972,6 +1038,13 @@ func (x *GenerateInsightsResponse) GetAnalyzedMemoCount() int32 {
 	return 0
 }
 
+func (x *GenerateInsightsResponse) GetReferencedMemos() []*ReferencedMemo {
+	if x != nil {
+		return x.ReferencedMemos
+	}
+	return nil
+}
+
 // Request message for AIService.AskMemos.
 type AskMemosRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -987,7 +1060,7 @@ type AskMemosRequest struct {
 
 func (x *AskMemosRequest) Reset() {
 	*x = AskMemosRequest{}
-	mi := &file_api_ai_service_proto_msgTypes[16]
+	mi := &file_api_ai_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -999,7 +1072,7 @@ func (x *AskMemosRequest) String() string {
 func (*AskMemosRequest) ProtoMessage() {}
 
 func (x *AskMemosRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ai_service_proto_msgTypes[16]
+	mi := &file_api_ai_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1012,7 +1085,7 @@ func (x *AskMemosRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AskMemosRequest.ProtoReflect.Descriptor instead.
 func (*AskMemosRequest) Descriptor() ([]byte, []int) {
-	return file_api_ai_service_proto_rawDescGZIP(), []int{16}
+	return file_api_ai_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *AskMemosRequest) GetQuestion() string {
@@ -1043,13 +1116,15 @@ type AskMemosResponse struct {
 	Answer string `protobuf:"bytes,1,opt,name=answer,proto3" json:"answer,omitempty"`
 	// Resource names of the memos cited, like "memos/xxx".
 	ReferencedMemoNames []string `protobuf:"bytes,2,rep,name=referenced_memo_names,json=referencedMemoNames,proto3" json:"referenced_memo_names,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Human-readable references for every memo cited, in order.
+	ReferencedMemos []*ReferencedMemo `protobuf:"bytes,3,rep,name=referenced_memos,json=referencedMemos,proto3" json:"referenced_memos,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *AskMemosResponse) Reset() {
 	*x = AskMemosResponse{}
-	mi := &file_api_ai_service_proto_msgTypes[17]
+	mi := &file_api_ai_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1061,7 +1136,7 @@ func (x *AskMemosResponse) String() string {
 func (*AskMemosResponse) ProtoMessage() {}
 
 func (x *AskMemosResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ai_service_proto_msgTypes[17]
+	mi := &file_api_ai_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1074,7 +1149,7 @@ func (x *AskMemosResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AskMemosResponse.ProtoReflect.Descriptor instead.
 func (*AskMemosResponse) Descriptor() ([]byte, []int) {
-	return file_api_ai_service_proto_rawDescGZIP(), []int{17}
+	return file_api_ai_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *AskMemosResponse) GetAnswer() string {
@@ -1091,6 +1166,159 @@ func (x *AskMemosResponse) GetReferencedMemoNames() []string {
 	return nil
 }
 
+func (x *AskMemosResponse) GetReferencedMemos() []*ReferencedMemo {
+	if x != nil {
+		return x.ReferencedMemos
+	}
+	return nil
+}
+
+// Response message for AIService.StreamAskMemos.
+type StreamAskMemosResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The current stage: "searching", "thinking", "answering", or "done".
+	Stage string `protobuf:"bytes,1,opt,name=stage,proto3" json:"stage,omitempty"`
+	// The number of memos matched for the question, filled from "thinking" onward.
+	MatchedMemoCount int32 `protobuf:"varint,2,opt,name=matched_memo_count,json=matchedMemoCount,proto3" json:"matched_memo_count,omitempty"`
+	// A chunk of the Markdown answer, set while "answering".
+	Delta string `protobuf:"bytes,3,opt,name=delta,proto3" json:"delta,omitempty"`
+	// Human-readable references for the memos cited, set on "done".
+	ReferencedMemos []*ReferencedMemo `protobuf:"bytes,4,rep,name=referenced_memos,json=referencedMemos,proto3" json:"referenced_memos,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *StreamAskMemosResponse) Reset() {
+	*x = StreamAskMemosResponse{}
+	mi := &file_api_ai_service_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StreamAskMemosResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StreamAskMemosResponse) ProtoMessage() {}
+
+func (x *StreamAskMemosResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_ai_service_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StreamAskMemosResponse.ProtoReflect.Descriptor instead.
+func (*StreamAskMemosResponse) Descriptor() ([]byte, []int) {
+	return file_api_ai_service_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *StreamAskMemosResponse) GetStage() string {
+	if x != nil {
+		return x.Stage
+	}
+	return ""
+}
+
+func (x *StreamAskMemosResponse) GetMatchedMemoCount() int32 {
+	if x != nil {
+		return x.MatchedMemoCount
+	}
+	return 0
+}
+
+func (x *StreamAskMemosResponse) GetDelta() string {
+	if x != nil {
+		return x.Delta
+	}
+	return ""
+}
+
+func (x *StreamAskMemosResponse) GetReferencedMemos() []*ReferencedMemo {
+	if x != nil {
+		return x.ReferencedMemos
+	}
+	return nil
+}
+
+// Response message for AIService.StreamGenerateInsights.
+type StreamGenerateInsightsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The current stage: "loading", "analyzing", "generating", or "done".
+	Stage string `protobuf:"bytes,1,opt,name=stage,proto3" json:"stage,omitempty"`
+	// The number of memos to analyze, filled from "analyzing" onward.
+	AnalyzedMemoCount int32 `protobuf:"varint,2,opt,name=analyzed_memo_count,json=analyzedMemoCount,proto3" json:"analyzed_memo_count,omitempty"`
+	// The number of characters received from the model so far, set while "generating".
+	ReceivedChars int32 `protobuf:"varint,3,opt,name=received_chars,json=receivedChars,proto3" json:"received_chars,omitempty"`
+	// The completed report, set on "done".
+	Report        *GenerateInsightsResponse `protobuf:"bytes,4,opt,name=report,proto3" json:"report,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StreamGenerateInsightsResponse) Reset() {
+	*x = StreamGenerateInsightsResponse{}
+	mi := &file_api_ai_service_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StreamGenerateInsightsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StreamGenerateInsightsResponse) ProtoMessage() {}
+
+func (x *StreamGenerateInsightsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_ai_service_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StreamGenerateInsightsResponse.ProtoReflect.Descriptor instead.
+func (*StreamGenerateInsightsResponse) Descriptor() ([]byte, []int) {
+	return file_api_ai_service_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *StreamGenerateInsightsResponse) GetStage() string {
+	if x != nil {
+		return x.Stage
+	}
+	return ""
+}
+
+func (x *StreamGenerateInsightsResponse) GetAnalyzedMemoCount() int32 {
+	if x != nil {
+		return x.AnalyzedMemoCount
+	}
+	return 0
+}
+
+func (x *StreamGenerateInsightsResponse) GetReceivedChars() int32 {
+	if x != nil {
+		return x.ReceivedChars
+	}
+	return 0
+}
+
+func (x *StreamGenerateInsightsResponse) GetReport() *GenerateInsightsResponse {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
 // Request message for AIService.Transcribe.
 type TranscribeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1102,7 +1330,7 @@ type TranscribeRequest struct {
 
 func (x *TranscribeRequest) Reset() {
 	*x = TranscribeRequest{}
-	mi := &file_api_ai_service_proto_msgTypes[18]
+	mi := &file_api_ai_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1114,7 +1342,7 @@ func (x *TranscribeRequest) String() string {
 func (*TranscribeRequest) ProtoMessage() {}
 
 func (x *TranscribeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ai_service_proto_msgTypes[18]
+	mi := &file_api_ai_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1127,7 +1355,7 @@ func (x *TranscribeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TranscribeRequest.ProtoReflect.Descriptor instead.
 func (*TranscribeRequest) Descriptor() ([]byte, []int) {
-	return file_api_ai_service_proto_rawDescGZIP(), []int{18}
+	return file_api_ai_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *TranscribeRequest) GetAudio() *TranscriptionAudio {
@@ -1148,7 +1376,7 @@ type TranscribeResponse struct {
 
 func (x *TranscribeResponse) Reset() {
 	*x = TranscribeResponse{}
-	mi := &file_api_ai_service_proto_msgTypes[19]
+	mi := &file_api_ai_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1160,7 +1388,7 @@ func (x *TranscribeResponse) String() string {
 func (*TranscribeResponse) ProtoMessage() {}
 
 func (x *TranscribeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ai_service_proto_msgTypes[19]
+	mi := &file_api_ai_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1173,7 +1401,7 @@ func (x *TranscribeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TranscribeResponse.ProtoReflect.Descriptor instead.
 func (*TranscribeResponse) Descriptor() ([]byte, []int) {
-	return file_api_ai_service_proto_rawDescGZIP(), []int{19}
+	return file_api_ai_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *TranscribeResponse) GetText() string {
@@ -1203,7 +1431,7 @@ type TranscriptionAudio struct {
 
 func (x *TranscriptionAudio) Reset() {
 	*x = TranscriptionAudio{}
-	mi := &file_api_ai_service_proto_msgTypes[20]
+	mi := &file_api_ai_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1215,7 +1443,7 @@ func (x *TranscriptionAudio) String() string {
 func (*TranscriptionAudio) ProtoMessage() {}
 
 func (x *TranscriptionAudio) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ai_service_proto_msgTypes[20]
+	mi := &file_api_ai_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1228,7 +1456,7 @@ func (x *TranscriptionAudio) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TranscriptionAudio.ProtoReflect.Descriptor instead.
 func (*TranscriptionAudio) Descriptor() ([]byte, []int) {
-	return file_api_ai_service_proto_rawDescGZIP(), []int{20}
+	return file_api_ai_service_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *TranscriptionAudio) GetSource() isTranscriptionAudio_Source {
@@ -1339,20 +1567,37 @@ const file_api_ai_service_proto_rawDesc = "" +
 	"\fInsightTopic\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12\x18\n" +
 	"\asummary\x18\x02 \x01(\tR\asummary\x12,\n" +
-	"\x12related_memo_names\x18\x03 \x03(\tR\x10relatedMemoNames\"\xca\x01\n" +
+	"\x12related_memo_names\x18\x03 \x03(\tR\x10relatedMemoNames\"_\n" +
+	"\x0eReferencedMemo\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
+	"\asnippet\x18\x02 \x01(\tR\asnippet\x12\x1f\n" +
+	"\vcreate_time\x18\x03 \x01(\tR\n" +
+	"createTime\"\x90\x02\n" +
 	"\x18GenerateInsightsResponse\x12\x1a\n" +
 	"\boverview\x18\x01 \x01(\tR\boverview\x12/\n" +
 	"\x06topics\x18\x02 \x03(\v2\x17.memos.api.InsightTopicR\x06topics\x121\n" +
 	"\x14reflection_questions\x18\x03 \x03(\tR\x13reflectionQuestions\x12.\n" +
-	"\x13analyzed_memo_count\x18\x04 \x01(\x05R\x11analyzedMemoCount\"m\n" +
+	"\x13analyzed_memo_count\x18\x04 \x01(\x05R\x11analyzedMemoCount\x12D\n" +
+	"\x10referenced_memos\x18\x05 \x03(\v2\x19.memos.api.ReferencedMemoR\x0freferencedMemos\"m\n" +
 	"\x0fAskMemosRequest\x12\x1f\n" +
 	"\bquestion\x18\x01 \x01(\tB\x03\xe0A\x02R\bquestion\x12\x15\n" +
 	"\x03tag\x18\x02 \x01(\tB\x03\xe0A\x01R\x03tag\x12\"\n" +
 	"\n" +
-	"time_range\x18\x03 \x01(\tB\x03\xe0A\x01R\ttimeRange\"^\n" +
+	"time_range\x18\x03 \x01(\tB\x03\xe0A\x01R\ttimeRange\"\xa4\x01\n" +
 	"\x10AskMemosResponse\x12\x16\n" +
 	"\x06answer\x18\x01 \x01(\tR\x06answer\x122\n" +
-	"\x15referenced_memo_names\x18\x02 \x03(\tR\x13referencedMemoNames\"M\n" +
+	"\x15referenced_memo_names\x18\x02 \x03(\tR\x13referencedMemoNames\x12D\n" +
+	"\x10referenced_memos\x18\x03 \x03(\v2\x19.memos.api.ReferencedMemoR\x0freferencedMemos\"\xb8\x01\n" +
+	"\x16StreamAskMemosResponse\x12\x14\n" +
+	"\x05stage\x18\x01 \x01(\tR\x05stage\x12,\n" +
+	"\x12matched_memo_count\x18\x02 \x01(\x05R\x10matchedMemoCount\x12\x14\n" +
+	"\x05delta\x18\x03 \x01(\tR\x05delta\x12D\n" +
+	"\x10referenced_memos\x18\x04 \x03(\v2\x19.memos.api.ReferencedMemoR\x0freferencedMemos\"\xca\x01\n" +
+	"\x1eStreamGenerateInsightsResponse\x12\x14\n" +
+	"\x05stage\x18\x01 \x01(\tR\x05stage\x12.\n" +
+	"\x13analyzed_memo_count\x18\x02 \x01(\x05R\x11analyzedMemoCount\x12%\n" +
+	"\x0ereceived_chars\x18\x03 \x01(\x05R\rreceivedChars\x12;\n" +
+	"\x06report\x18\x04 \x01(\v2#.memos.api.GenerateInsightsResponseR\x06report\"M\n" +
 	"\x11TranscribeRequest\x128\n" +
 	"\x05audio\x18\x01 \x01(\v2\x1d.memos.api.TranscriptionAudioB\x03\xe0A\x02R\x05audio\"(\n" +
 	"\x12TranscribeResponse\x12\x12\n" +
@@ -1367,14 +1612,17 @@ const file_api_ai_service_proto_rawDesc = "" +
 	"\x1eAI_CAPABILITY_KIND_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fTEXT_GENERATION\x10\x01\x12\x11\n" +
 	"\rTRANSCRIPTION\x10\x02\x12\r\n" +
-	"\tEMBEDDING\x10\x032\xf3\b\n" +
+	"\tEMBEDDING\x10\x032\xb1\n" +
+	"\n" +
 	"\tAIService\x12p\n" +
 	"\n" +
 	"Transcribe\x12\x1c.memos.api.TranscribeRequest\x1a\x1d.memos.api.TranscribeResponse\"%\xdaA\x05audio\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/api/ai:transcribe\x12\x8f\x01\n" +
 	"\vSuggestTags\x12\x1d.memos.api.SuggestTagsRequest\x1a\x1e.memos.api.SuggestTagsResponse\"A\xdaA\x16content,candidate_tags\xdaA\acontent\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/ai:suggestTags\x12\x87\x01\n" +
 	"\x10SuggestTagStyles\x12\".memos.api.SuggestTagStylesRequest\x1a#.memos.api.SuggestTagStylesResponse\"*\xdaA\x04tags\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/ai:suggestTagStyles\x12\x9f\x01\n" +
 	"\x10GenerateInsights\x12\".memos.api.GenerateInsightsRequest\x1a#.memos.api.GenerateInsightsResponse\"B\xdaA\x1ctime_range,tag,custom_prompt\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/ai:generateInsights\x12z\n" +
-	"\bAskMemos\x12\x1a.memos.api.AskMemosRequest\x1a\x1b.memos.api.AskMemosResponse\"5\xdaA\x17question,tag,time_range\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/api/ai:askMemos\x12\x83\x01\n" +
+	"\bAskMemos\x12\x1a.memos.api.AskMemosRequest\x1a\x1b.memos.api.AskMemosResponse\"5\xdaA\x17question,tag,time_range\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/api/ai:askMemos\x12Q\n" +
+	"\x0eStreamAskMemos\x12\x1a.memos.api.AskMemosRequest\x1a!.memos.api.StreamAskMemosResponse0\x01\x12i\n" +
+	"\x16StreamGenerateInsights\x12\".memos.api.GenerateInsightsRequest\x1a).memos.api.StreamGenerateInsightsResponse0\x01\x12\x83\x01\n" +
 	"\x13ListAIProviderTypes\x12%.memos.api.ListAIProviderTypesRequest\x1a&.memos.api.ListAIProviderTypesResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/api/ai/providerTypes\x12\xa5\x01\n" +
 	"\x14ListAIProviderModels\x12&.memos.api.ListAIProviderModelsRequest\x1a'.memos.api.ListAIProviderModelsResponse\"<\xdaA\vprovider_id\x82\xd3\xe4\x93\x02(\x12&/api/ai/providers/{provider_id}/models\x12\x8b\x01\n" +
 	"\x17GetEmbeddingIndexStatus\x12).memos.api.GetEmbeddingIndexStatusRequest\x1a\x1f.memos.api.EmbeddingIndexStatus\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/ai/embeddingIndexStatusB\x8d\x01\n" +
@@ -1394,7 +1642,7 @@ func file_api_ai_service_proto_rawDescGZIP() []byte {
 }
 
 var file_api_ai_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_api_ai_service_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_api_ai_service_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
 var file_api_ai_service_proto_goTypes = []any{
 	(AICapabilityKind)(0),                  // 0: memos.api.AICapabilityKind
 	(*ListAIProviderTypesRequest)(nil),     // 1: memos.api.ListAIProviderTypesRequest
@@ -1412,45 +1660,56 @@ var file_api_ai_service_proto_goTypes = []any{
 	(*SuggestTagStylesResponse)(nil),       // 13: memos.api.SuggestTagStylesResponse
 	(*GenerateInsightsRequest)(nil),        // 14: memos.api.GenerateInsightsRequest
 	(*InsightTopic)(nil),                   // 15: memos.api.InsightTopic
-	(*GenerateInsightsResponse)(nil),       // 16: memos.api.GenerateInsightsResponse
-	(*AskMemosRequest)(nil),                // 17: memos.api.AskMemosRequest
-	(*AskMemosResponse)(nil),               // 18: memos.api.AskMemosResponse
-	(*TranscribeRequest)(nil),              // 19: memos.api.TranscribeRequest
-	(*TranscribeResponse)(nil),             // 20: memos.api.TranscribeResponse
-	(*TranscriptionAudio)(nil),             // 21: memos.api.TranscriptionAudio
-	(InstanceSetting_AIProviderType)(0),    // 22: memos.api.InstanceSetting.AIProviderType
-	(*timestamppb.Timestamp)(nil),          // 23: google.protobuf.Timestamp
+	(*ReferencedMemo)(nil),                 // 16: memos.api.ReferencedMemo
+	(*GenerateInsightsResponse)(nil),       // 17: memos.api.GenerateInsightsResponse
+	(*AskMemosRequest)(nil),                // 18: memos.api.AskMemosRequest
+	(*AskMemosResponse)(nil),               // 19: memos.api.AskMemosResponse
+	(*StreamAskMemosResponse)(nil),         // 20: memos.api.StreamAskMemosResponse
+	(*StreamGenerateInsightsResponse)(nil), // 21: memos.api.StreamGenerateInsightsResponse
+	(*TranscribeRequest)(nil),              // 22: memos.api.TranscribeRequest
+	(*TranscribeResponse)(nil),             // 23: memos.api.TranscribeResponse
+	(*TranscriptionAudio)(nil),             // 24: memos.api.TranscriptionAudio
+	(InstanceSetting_AIProviderType)(0),    // 25: memos.api.InstanceSetting.AIProviderType
+	(*timestamppb.Timestamp)(nil),          // 26: google.protobuf.Timestamp
 }
 var file_api_ai_service_proto_depIdxs = []int32{
 	3,  // 0: memos.api.ListAIProviderTypesResponse.provider_types:type_name -> memos.api.AIProviderTypeInfo
-	22, // 1: memos.api.AIProviderTypeInfo.type:type_name -> memos.api.InstanceSetting.AIProviderType
+	25, // 1: memos.api.AIProviderTypeInfo.type:type_name -> memos.api.InstanceSetting.AIProviderType
 	4,  // 2: memos.api.AIProviderTypeInfo.capabilities:type_name -> memos.api.AICapability
 	0,  // 3: memos.api.AICapability.kind:type_name -> memos.api.AICapabilityKind
-	23, // 4: memos.api.EmbeddingIndexStatus.last_failure_time:type_name -> google.protobuf.Timestamp
+	26, // 4: memos.api.EmbeddingIndexStatus.last_failure_time:type_name -> google.protobuf.Timestamp
 	12, // 5: memos.api.SuggestTagStylesResponse.styles:type_name -> memos.api.TagStyleSuggestion
 	15, // 6: memos.api.GenerateInsightsResponse.topics:type_name -> memos.api.InsightTopic
-	21, // 7: memos.api.TranscribeRequest.audio:type_name -> memos.api.TranscriptionAudio
-	19, // 8: memos.api.AIService.Transcribe:input_type -> memos.api.TranscribeRequest
-	9,  // 9: memos.api.AIService.SuggestTags:input_type -> memos.api.SuggestTagsRequest
-	11, // 10: memos.api.AIService.SuggestTagStyles:input_type -> memos.api.SuggestTagStylesRequest
-	14, // 11: memos.api.AIService.GenerateInsights:input_type -> memos.api.GenerateInsightsRequest
-	17, // 12: memos.api.AIService.AskMemos:input_type -> memos.api.AskMemosRequest
-	1,  // 13: memos.api.AIService.ListAIProviderTypes:input_type -> memos.api.ListAIProviderTypesRequest
-	5,  // 14: memos.api.AIService.ListAIProviderModels:input_type -> memos.api.ListAIProviderModelsRequest
-	7,  // 15: memos.api.AIService.GetEmbeddingIndexStatus:input_type -> memos.api.GetEmbeddingIndexStatusRequest
-	20, // 16: memos.api.AIService.Transcribe:output_type -> memos.api.TranscribeResponse
-	10, // 17: memos.api.AIService.SuggestTags:output_type -> memos.api.SuggestTagsResponse
-	13, // 18: memos.api.AIService.SuggestTagStyles:output_type -> memos.api.SuggestTagStylesResponse
-	16, // 19: memos.api.AIService.GenerateInsights:output_type -> memos.api.GenerateInsightsResponse
-	18, // 20: memos.api.AIService.AskMemos:output_type -> memos.api.AskMemosResponse
-	2,  // 21: memos.api.AIService.ListAIProviderTypes:output_type -> memos.api.ListAIProviderTypesResponse
-	6,  // 22: memos.api.AIService.ListAIProviderModels:output_type -> memos.api.ListAIProviderModelsResponse
-	8,  // 23: memos.api.AIService.GetEmbeddingIndexStatus:output_type -> memos.api.EmbeddingIndexStatus
-	16, // [16:24] is the sub-list for method output_type
-	8,  // [8:16] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	16, // 7: memos.api.GenerateInsightsResponse.referenced_memos:type_name -> memos.api.ReferencedMemo
+	16, // 8: memos.api.AskMemosResponse.referenced_memos:type_name -> memos.api.ReferencedMemo
+	16, // 9: memos.api.StreamAskMemosResponse.referenced_memos:type_name -> memos.api.ReferencedMemo
+	17, // 10: memos.api.StreamGenerateInsightsResponse.report:type_name -> memos.api.GenerateInsightsResponse
+	24, // 11: memos.api.TranscribeRequest.audio:type_name -> memos.api.TranscriptionAudio
+	22, // 12: memos.api.AIService.Transcribe:input_type -> memos.api.TranscribeRequest
+	9,  // 13: memos.api.AIService.SuggestTags:input_type -> memos.api.SuggestTagsRequest
+	11, // 14: memos.api.AIService.SuggestTagStyles:input_type -> memos.api.SuggestTagStylesRequest
+	14, // 15: memos.api.AIService.GenerateInsights:input_type -> memos.api.GenerateInsightsRequest
+	18, // 16: memos.api.AIService.AskMemos:input_type -> memos.api.AskMemosRequest
+	18, // 17: memos.api.AIService.StreamAskMemos:input_type -> memos.api.AskMemosRequest
+	14, // 18: memos.api.AIService.StreamGenerateInsights:input_type -> memos.api.GenerateInsightsRequest
+	1,  // 19: memos.api.AIService.ListAIProviderTypes:input_type -> memos.api.ListAIProviderTypesRequest
+	5,  // 20: memos.api.AIService.ListAIProviderModels:input_type -> memos.api.ListAIProviderModelsRequest
+	7,  // 21: memos.api.AIService.GetEmbeddingIndexStatus:input_type -> memos.api.GetEmbeddingIndexStatusRequest
+	23, // 22: memos.api.AIService.Transcribe:output_type -> memos.api.TranscribeResponse
+	10, // 23: memos.api.AIService.SuggestTags:output_type -> memos.api.SuggestTagsResponse
+	13, // 24: memos.api.AIService.SuggestTagStyles:output_type -> memos.api.SuggestTagStylesResponse
+	17, // 25: memos.api.AIService.GenerateInsights:output_type -> memos.api.GenerateInsightsResponse
+	19, // 26: memos.api.AIService.AskMemos:output_type -> memos.api.AskMemosResponse
+	20, // 27: memos.api.AIService.StreamAskMemos:output_type -> memos.api.StreamAskMemosResponse
+	21, // 28: memos.api.AIService.StreamGenerateInsights:output_type -> memos.api.StreamGenerateInsightsResponse
+	2,  // 29: memos.api.AIService.ListAIProviderTypes:output_type -> memos.api.ListAIProviderTypesResponse
+	6,  // 30: memos.api.AIService.ListAIProviderModels:output_type -> memos.api.ListAIProviderModelsResponse
+	8,  // 31: memos.api.AIService.GetEmbeddingIndexStatus:output_type -> memos.api.EmbeddingIndexStatus
+	22, // [22:32] is the sub-list for method output_type
+	12, // [12:22] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_api_ai_service_proto_init() }
@@ -1459,7 +1718,7 @@ func file_api_ai_service_proto_init() {
 		return
 	}
 	file_api_instance_service_proto_init()
-	file_api_ai_service_proto_msgTypes[20].OneofWrappers = []any{
+	file_api_ai_service_proto_msgTypes[23].OneofWrappers = []any{
 		(*TranscriptionAudio_Content)(nil),
 		(*TranscriptionAudio_Uri)(nil),
 	}
@@ -1469,7 +1728,7 @@ func file_api_ai_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_ai_service_proto_rawDesc), len(file_api_ai_service_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   21,
+			NumMessages:   24,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

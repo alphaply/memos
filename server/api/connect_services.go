@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"connectrpc.com/connect"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
 	apipb "github.com/usememos/memos/proto/gen/api"
@@ -770,6 +771,26 @@ func (s *ConnectServiceHandler) AskMemos(ctx context.Context, req *connect.Reque
 		return nil, convertGRPCError(err)
 	}
 	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) StreamAskMemos(ctx context.Context, req *connect.Request[apipb.AskMemosRequest], stream *connect.ServerStream[apipb.StreamAskMemosResponse]) error {
+	return convertStreamError(s.APIService.streamAskMemos(ctx, req.Msg, stream.Send))
+}
+
+func (s *ConnectServiceHandler) StreamGenerateInsights(ctx context.Context, req *connect.Request[apipb.GenerateInsightsRequest], stream *connect.ServerStream[apipb.StreamGenerateInsightsResponse]) error {
+	return convertStreamError(s.APIService.streamGenerateInsights(ctx, req.Msg, stream.Send))
+}
+
+// convertStreamError keeps connect errors such as a failed stream send as they
+// are, and converts gRPC status errors from the service handler.
+func convertStreamError(err error) error {
+	if err == nil {
+		return nil
+	}
+	if _, ok := status.FromError(err); ok {
+		return convertGRPCError(err)
+	}
+	return err
 }
 
 func (s *ConnectServiceHandler) ListAIProviderTypes(ctx context.Context, req *connect.Request[apipb.ListAIProviderTypesRequest]) (*connect.Response[apipb.ListAIProviderTypesResponse], error) {

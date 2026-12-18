@@ -24,6 +24,8 @@ const (
 	AIService_SuggestTagStyles_FullMethodName        = "/memos.api.AIService/SuggestTagStyles"
 	AIService_GenerateInsights_FullMethodName        = "/memos.api.AIService/GenerateInsights"
 	AIService_AskMemos_FullMethodName                = "/memos.api.AIService/AskMemos"
+	AIService_StreamAskMemos_FullMethodName          = "/memos.api.AIService/StreamAskMemos"
+	AIService_StreamGenerateInsights_FullMethodName  = "/memos.api.AIService/StreamGenerateInsights"
 	AIService_ListAIProviderTypes_FullMethodName     = "/memos.api.AIService/ListAIProviderTypes"
 	AIService_ListAIProviderModels_FullMethodName    = "/memos.api.AIService/ListAIProviderModels"
 	AIService_GetEmbeddingIndexStatus_FullMethodName = "/memos.api.AIService/GetEmbeddingIndexStatus"
@@ -46,6 +48,10 @@ type AIServiceClient interface {
 	GenerateInsights(ctx context.Context, in *GenerateInsightsRequest, opts ...grpc.CallOption) (*GenerateInsightsResponse, error)
 	// AskMemos answers a question grounded in the caller's memos.
 	AskMemos(ctx context.Context, in *AskMemosRequest, opts ...grpc.CallOption) (*AskMemosResponse, error)
+	// StreamAskMemos answers a question grounded in the caller's memos, streaming stages and answer chunks.
+	StreamAskMemos(ctx context.Context, in *AskMemosRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[StreamAskMemosResponse], error)
+	// StreamGenerateInsights writes a themed insights report from the caller's memos, streaming stages and progress.
+	StreamGenerateInsights(ctx context.Context, in *GenerateInsightsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[StreamGenerateInsightsResponse], error)
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(ctx context.Context, in *ListAIProviderTypesRequest, opts ...grpc.CallOption) (*ListAIProviderTypesResponse, error)
@@ -115,6 +121,44 @@ func (c *aIServiceClient) AskMemos(ctx context.Context, in *AskMemosRequest, opt
 	return out, nil
 }
 
+func (c *aIServiceClient) StreamAskMemos(ctx context.Context, in *AskMemosRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[StreamAskMemosResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &AIService_ServiceDesc.Streams[0], AIService_StreamAskMemos_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[AskMemosRequest, StreamAskMemosResponse]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type AIService_StreamAskMemosClient = grpc.ServerStreamingClient[StreamAskMemosResponse]
+
+func (c *aIServiceClient) StreamGenerateInsights(ctx context.Context, in *GenerateInsightsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[StreamGenerateInsightsResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &AIService_ServiceDesc.Streams[1], AIService_StreamGenerateInsights_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[GenerateInsightsRequest, StreamGenerateInsightsResponse]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type AIService_StreamGenerateInsightsClient = grpc.ServerStreamingClient[StreamGenerateInsightsResponse]
+
 func (c *aIServiceClient) ListAIProviderTypes(ctx context.Context, in *ListAIProviderTypesRequest, opts ...grpc.CallOption) (*ListAIProviderTypesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListAIProviderTypesResponse)
@@ -162,6 +206,10 @@ type AIServiceServer interface {
 	GenerateInsights(context.Context, *GenerateInsightsRequest) (*GenerateInsightsResponse, error)
 	// AskMemos answers a question grounded in the caller's memos.
 	AskMemos(context.Context, *AskMemosRequest) (*AskMemosResponse, error)
+	// StreamAskMemos answers a question grounded in the caller's memos, streaming stages and answer chunks.
+	StreamAskMemos(*AskMemosRequest, grpc.ServerStreamingServer[StreamAskMemosResponse]) error
+	// StreamGenerateInsights writes a themed insights report from the caller's memos, streaming stages and progress.
+	StreamGenerateInsights(*GenerateInsightsRequest, grpc.ServerStreamingServer[StreamGenerateInsightsResponse]) error
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(context.Context, *ListAIProviderTypesRequest) (*ListAIProviderTypesResponse, error)
@@ -195,6 +243,12 @@ func (UnimplementedAIServiceServer) GenerateInsights(context.Context, *GenerateI
 }
 func (UnimplementedAIServiceServer) AskMemos(context.Context, *AskMemosRequest) (*AskMemosResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method AskMemos not implemented")
+}
+func (UnimplementedAIServiceServer) StreamAskMemos(*AskMemosRequest, grpc.ServerStreamingServer[StreamAskMemosResponse]) error {
+	return status.Error(codes.Unimplemented, "method StreamAskMemos not implemented")
+}
+func (UnimplementedAIServiceServer) StreamGenerateInsights(*GenerateInsightsRequest, grpc.ServerStreamingServer[StreamGenerateInsightsResponse]) error {
+	return status.Error(codes.Unimplemented, "method StreamGenerateInsights not implemented")
 }
 func (UnimplementedAIServiceServer) ListAIProviderTypes(context.Context, *ListAIProviderTypesRequest) (*ListAIProviderTypesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAIProviderTypes not implemented")
@@ -316,6 +370,28 @@ func _AIService_AskMemos_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AIService_StreamAskMemos_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(AskMemosRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(AIServiceServer).StreamAskMemos(m, &grpc.GenericServerStream[AskMemosRequest, StreamAskMemosResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type AIService_StreamAskMemosServer = grpc.ServerStreamingServer[StreamAskMemosResponse]
+
+func _AIService_StreamGenerateInsights_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(GenerateInsightsRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(AIServiceServer).StreamGenerateInsights(m, &grpc.GenericServerStream[GenerateInsightsRequest, StreamGenerateInsightsResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type AIService_StreamGenerateInsightsServer = grpc.ServerStreamingServer[StreamGenerateInsightsResponse]
+
 func _AIService_ListAIProviderTypes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListAIProviderTypesRequest)
 	if err := dec(in); err != nil {
@@ -410,6 +486,17 @@ var AIService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AIService_GetEmbeddingIndexStatus_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "StreamAskMemos",
+			Handler:       _AIService_StreamAskMemos_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "StreamGenerateInsights",
+			Handler:       _AIService_StreamGenerateInsights_Handler,
+			ServerStreams: true,
+		},
+	},
 	Metadata: "api/ai_service.proto",
 }

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -96,7 +97,109 @@ func (s *APIService) GenerateInsights(ctx context.Context, req *apipb.GenerateIn
 		Topics:              topics,
 		ReflectionQuestions: report.ReflectionQuestions,
 		AnalyzedMemoCount:   int32(len(insightMemos)),
+		ReferencedMemos:     buildReferencedMemos(reportReferencedMemoNames(report), memos),
 	}, nil
+}
+
+// streamGenerateInsights streams staged progress and the completed insights report.
+func (s *APIService) streamGenerateInsights(ctx context.Context, req *apipb.GenerateInsightsRequest, send func(*apipb.StreamGenerateInsightsResponse) error) error {
+	user, err := s.fetchCurrentUser(ctx)
+	if err != nil {
+		return status.Errorf(codes.Internal, "failed to get current user")
+	}
+	if user == nil {
+		return status.Errorf(codes.Unauthenticated, "user not authenticated")
+	}
+	timeRange, ok := normalizeInsightsTimeRange(req.GetTimeRange(), "month")
+	if !ok {
+		return status.Errorf(codes.InvalidArgument, "time_range must be week, month, quarter, or all")
+	}
+	tag, ok := normalizeInsightsTag(req.GetTag())
+	if !ok {
+		return status.Errorf(codes.InvalidArgument, "tag must be at most %d characters", maxInsightsTagLength)
+	}
+	customPrompt := strings.TrimSpace(req.GetCustomPrompt())
+	if utf8.RuneCountInString(customPrompt) > maxInsightsCustomPrompt {
+		return status.Errorf(codes.InvalidArgument, "custom_prompt must be at most %d characters", maxInsightsCustomPrompt)
+	}
+	setting, err := s.Store.GetInstanceAISetting(ctx)
+	if err != nil {
+		return status.Errorf(codes.Internal, "failed to get AI settings")
+	}
+	cfg := setting.GetTextGeneration()
+	if cfg.GetProviderId() == "" || cfg.GetModel() == "" {
+		return status.Errorf(codes.FailedPrecondition, "text generation is not configured")
+	}
+	provider, err := s.resolveAIProvider(setting, cfg.ProviderId)
+	if err != nil {
+		return err
+	}
+	if err := send(&apipb.StreamGenerateInsightsResponse{Stage: "loading"}); err != nil {
+		return err
+	}
+	memos, err := s.listInsightsMemos(ctx, user.ID, timeRange, tag, maxInsightsMemoCount)
+	if err != nil {
+		return status.Errorf(codes.Internal, "failed to list memos")
+	}
+	insightMemos := buildInsightMemos(memos, maxInsightsMemoCount, maxInsightsPromptBytes)
+	if len(insightMemos) == 0 {
+		return status.Errorf(codes.FailedPrecondition, "no memos found for the selected filters")
+	}
+	// Charged last, so only a request that reaches the provider spends the budget.
+	if err := s.throttleAndCharge(ratelimit.ScopeSuggestTagsUser, userKey(user.ID), 1); err != nil {
+		return err
+	}
+	analyzed := int32(len(insightMemos))
+	if err := send(&apipb.StreamGenerateInsightsResponse{Stage: "analyzing", AnalyzedMemoCount: analyzed}); err != nil {
+		return err
+	}
+	var (
+		sendErr       error
+		receivedChars int32
+	)
+	report, err := ai.StreamGenerateInsights(ctx, provider, cfg.Model, insightMemos, customPrompt, func(received int) error {
+		receivedChars = int32(received)
+		err := send(&apipb.StreamGenerateInsightsResponse{
+			Stage:             "generating",
+			AnalyzedMemoCount: analyzed,
+			ReceivedChars:     receivedChars,
+		})
+		if err != nil {
+			sendErr = err
+		}
+		return err
+	})
+	if err != nil {
+		if sendErr != nil {
+			return sendErr
+		}
+		if ctx.Err() != nil {
+			return status.FromContextError(ctx.Err()).Err()
+		}
+		failure := ai.ClassifyFailure(err)
+		logAIFailure("stream_generate_insights", provider, cfg.Model, failure)
+		return newAIFailureError("failed to generate insights: ", provider, failure)
+	}
+	topics := make([]*apipb.InsightTopic, 0, len(report.Topics))
+	for _, topic := range report.Topics {
+		topics = append(topics, &apipb.InsightTopic{
+			Title:            topic.Title,
+			Summary:          topic.Summary,
+			RelatedMemoNames: topic.RelatedMemoNames,
+		})
+	}
+	return send(&apipb.StreamGenerateInsightsResponse{
+		Stage:             "done",
+		AnalyzedMemoCount: analyzed,
+		ReceivedChars:     receivedChars,
+		Report: &apipb.GenerateInsightsResponse{
+			Overview:            report.Overview,
+			Topics:              topics,
+			ReflectionQuestions: report.ReflectionQuestions,
+			AnalyzedMemoCount:   analyzed,
+			ReferencedMemos:     buildReferencedMemos(reportReferencedMemoNames(report), memos),
+		},
+	})
 }
 
 // AskMemos answers a question from the caller's memos.
@@ -157,7 +260,203 @@ func (s *APIService) AskMemos(ctx context.Context, req *apipb.AskMemosRequest) (
 	return &apipb.AskMemosResponse{
 		Answer:              result.Answer,
 		ReferencedMemoNames: result.ReferencedMemoNames,
+		ReferencedMemos:     buildReferencedMemos(result.ReferencedMemoNames, memos),
 	}, nil
+}
+
+// streamAskMemos streams the answer chunks and referenced memos for a question.
+func (s *APIService) streamAskMemos(ctx context.Context, req *apipb.AskMemosRequest, send func(*apipb.StreamAskMemosResponse) error) error {
+	user, err := s.fetchCurrentUser(ctx)
+	if err != nil {
+		return status.Errorf(codes.Internal, "failed to get current user")
+	}
+	if user == nil {
+		return status.Errorf(codes.Unauthenticated, "user not authenticated")
+	}
+	question := strings.TrimSpace(req.GetQuestion())
+	if question == "" || utf8.RuneCountInString(question) > maxAskMemosQuestionLength {
+		return status.Errorf(codes.InvalidArgument, "provide a nonempty question of at most %d characters", maxAskMemosQuestionLength)
+	}
+	timeRange, ok := normalizeInsightsTimeRange(req.GetTimeRange(), "all")
+	if !ok {
+		return status.Errorf(codes.InvalidArgument, "time_range must be week, month, quarter, or all")
+	}
+	tag, ok := normalizeInsightsTag(req.GetTag())
+	if !ok {
+		return status.Errorf(codes.InvalidArgument, "tag must be at most %d characters", maxInsightsTagLength)
+	}
+	setting, err := s.Store.GetInstanceAISetting(ctx)
+	if err != nil {
+		return status.Errorf(codes.Internal, "failed to get AI settings")
+	}
+	cfg := setting.GetTextGeneration()
+	if cfg.GetProviderId() == "" || cfg.GetModel() == "" {
+		return status.Errorf(codes.FailedPrecondition, "text generation is not configured")
+	}
+	provider, err := s.resolveAIProvider(setting, cfg.ProviderId)
+	if err != nil {
+		return err
+	}
+	if err := send(&apipb.StreamAskMemosResponse{Stage: "searching"}); err != nil {
+		return err
+	}
+	memos, err := s.listInsightsMemos(ctx, user.ID, timeRange, tag, maxAskMemosCandidates)
+	if err != nil {
+		return status.Errorf(codes.Internal, "failed to list memos")
+	}
+	ranked := rankAskMemos(question, memos)
+	askMemos := buildInsightMemos(ranked, maxAskMemosCount, maxInsightsPromptBytes)
+	if len(askMemos) == 0 {
+		return status.Errorf(codes.FailedPrecondition, "no memos found for the selected filters")
+	}
+	matched := int32(len(askMemos))
+	if err := send(&apipb.StreamAskMemosResponse{Stage: "thinking", MatchedMemoCount: matched}); err != nil {
+		return err
+	}
+	// Charged last, so only a request that reaches the provider spends the budget.
+	if err := s.throttleAndCharge(ratelimit.ScopeSuggestTagsUser, userKey(user.ID), 1); err != nil {
+		return err
+	}
+	var sendErr error
+	result, err := ai.StreamAskMemos(ctx, provider, cfg.Model, question, askMemos, func(delta string) error {
+		err := send(&apipb.StreamAskMemosResponse{Stage: "answering", MatchedMemoCount: matched, Delta: delta})
+		if err != nil {
+			sendErr = err
+		}
+		return err
+	})
+	if err != nil {
+		if sendErr != nil {
+			return sendErr
+		}
+		if ctx.Err() != nil {
+			return status.FromContextError(ctx.Err()).Err()
+		}
+		failure := ai.ClassifyFailure(err)
+		logAIFailure("stream_ask_memos", provider, cfg.Model, failure)
+		return newAIFailureError("failed to ask memos: ", provider, failure)
+	}
+	return send(&apipb.StreamAskMemosResponse{
+		Stage:            "done",
+		MatchedMemoCount: matched,
+		ReferencedMemos:  buildReferencedMemos(result.ReferencedMemoNames, memos),
+	})
+}
+
+const referencedMemoSnippetRunes = 48
+
+var (
+	markdownImagePattern = regexp.MustCompile(`!\[[^\]]*\]\([^)]*\)`)
+	markdownLinkPattern  = regexp.MustCompile(`\[([^\]]*)\]\([^)]*\)`)
+)
+
+// buildReferencedMemo turns a memo into a readable reference: a plain-text
+// snippet and the UTC date it was written.
+func buildReferencedMemo(memo *store.Memo) *apipb.ReferencedMemo {
+	if memo == nil {
+		return nil
+	}
+	return &apipb.ReferencedMemo{
+		Name:       buildMemoName(memo.UID),
+		Snippet:    plainMemoSnippet(memo.Content),
+		CreateTime: time.Unix(memo.CreatedTs, 0).UTC().Format("2006-01-02"),
+	}
+}
+
+// buildReferencedMemos returns the readable references for names, in order,
+// keeping only names that match a memo in memos.
+func buildReferencedMemos(names []string, memos []*store.Memo) []*apipb.ReferencedMemo {
+	byName := make(map[string]*store.Memo, len(memos))
+	for _, memo := range memos {
+		if memo != nil {
+			byName[buildMemoName(memo.UID)] = memo
+		}
+	}
+	refs := make([]*apipb.ReferencedMemo, 0, len(names))
+	seen := make(map[string]bool, len(names))
+	for _, name := range names {
+		if seen[name] {
+			continue
+		}
+		memo, ok := byName[name]
+		if !ok {
+			continue
+		}
+		seen[name] = true
+		if ref := buildReferencedMemo(memo); ref != nil {
+			refs = append(refs, ref)
+		}
+	}
+	return refs
+}
+
+// reportReferencedMemoNames lists every unique memo name cited by the report's
+// topics, in order.
+func reportReferencedMemoNames(report *ai.InsightReport) []string {
+	names := make([]string, 0, len(report.Topics))
+	seen := make(map[string]bool)
+	for _, topic := range report.Topics {
+		for _, name := range topic.RelatedMemoNames {
+			if seen[name] {
+				continue
+			}
+			seen[name] = true
+			names = append(names, name)
+		}
+	}
+	return names
+}
+
+// plainMemoSnippet strips Markdown syntax from memo content and returns one
+// clean line truncated to referencedMemoSnippetRunes runes.
+func plainMemoSnippet(content string) string {
+	text := markdownImagePattern.ReplaceAllString(content, "")
+	text = markdownLinkPattern.ReplaceAllString(text, "$1")
+	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+	parts := make([]string, 0, len(lines))
+	for _, raw := range lines {
+		line := strings.TrimSpace(raw)
+		if line == "" || strings.HasPrefix(line, "```") || strings.HasPrefix(line, "~~~") {
+			continue
+		}
+		for {
+			trimmed := strings.TrimLeft(line, "#")
+			if trimmed != line && (trimmed == "" || trimmed[0] == ' ' || trimmed[0] == '\t') {
+				line = strings.TrimSpace(trimmed)
+				continue
+			}
+			break
+		}
+		line = strings.TrimSpace(strings.TrimLeft(line, ">"))
+		line = trimListPrefix(line)
+		if line != "" {
+			parts = append(parts, line)
+		}
+	}
+	text = strings.Join(parts, " ")
+	for _, marker := range []string{"**", "__", "~~", "*", "_", "`"} {
+		text = strings.ReplaceAll(text, marker, "")
+	}
+	text = strings.Join(strings.Fields(text), " ")
+	runes := []rune(text)
+	if len(runes) <= referencedMemoSnippetRunes {
+		return text
+	}
+	return string(runes[:referencedMemoSnippetRunes-1]) + "…"
+}
+
+func trimListPrefix(line string) string {
+	if len(line) >= 2 && (line[0] == '-' || line[0] == '*' || line[0] == '+') && (line[1] == ' ' || line[1] == '\t') {
+		return strings.TrimSpace(line[2:])
+	}
+	index := 0
+	for index < len(line) && line[index] >= '0' && line[index] <= '9' {
+		index++
+	}
+	if index > 0 && index < len(line) && (line[index] == '.' || line[index] == ')') {
+		return strings.TrimSpace(line[index+1:])
+	}
+	return line
 }
 
 func (s *APIService) listInsightsMemos(ctx context.Context, userID int32, timeRange, tag string, limit int) ([]*store.Memo, error) {

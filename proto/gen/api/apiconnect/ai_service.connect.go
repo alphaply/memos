@@ -45,6 +45,12 @@ const (
 	AIServiceGenerateInsightsProcedure = "/memos.api.AIService/GenerateInsights"
 	// AIServiceAskMemosProcedure is the fully-qualified name of the AIService's AskMemos RPC.
 	AIServiceAskMemosProcedure = "/memos.api.AIService/AskMemos"
+	// AIServiceStreamAskMemosProcedure is the fully-qualified name of the AIService's StreamAskMemos
+	// RPC.
+	AIServiceStreamAskMemosProcedure = "/memos.api.AIService/StreamAskMemos"
+	// AIServiceStreamGenerateInsightsProcedure is the fully-qualified name of the AIService's
+	// StreamGenerateInsights RPC.
+	AIServiceStreamGenerateInsightsProcedure = "/memos.api.AIService/StreamGenerateInsights"
 	// AIServiceListAIProviderTypesProcedure is the fully-qualified name of the AIService's
 	// ListAIProviderTypes RPC.
 	AIServiceListAIProviderTypesProcedure = "/memos.api.AIService/ListAIProviderTypes"
@@ -69,6 +75,10 @@ type AIServiceClient interface {
 	GenerateInsights(context.Context, *connect.Request[api.GenerateInsightsRequest]) (*connect.Response[api.GenerateInsightsResponse], error)
 	// AskMemos answers a question grounded in the caller's memos.
 	AskMemos(context.Context, *connect.Request[api.AskMemosRequest]) (*connect.Response[api.AskMemosResponse], error)
+	// StreamAskMemos answers a question grounded in the caller's memos, streaming stages and answer chunks.
+	StreamAskMemos(context.Context, *connect.Request[api.AskMemosRequest]) (*connect.ServerStreamForClient[api.StreamAskMemosResponse], error)
+	// StreamGenerateInsights writes a themed insights report from the caller's memos, streaming stages and progress.
+	StreamGenerateInsights(context.Context, *connect.Request[api.GenerateInsightsRequest]) (*connect.ServerStreamForClient[api.StreamGenerateInsightsResponse], error)
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(context.Context, *connect.Request[api.ListAIProviderTypesRequest]) (*connect.Response[api.ListAIProviderTypesResponse], error)
@@ -121,6 +131,18 @@ func NewAIServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...c
 			connect.WithSchema(aIServiceMethods.ByName("AskMemos")),
 			connect.WithClientOptions(opts...),
 		),
+		streamAskMemos: connect.NewClient[api.AskMemosRequest, api.StreamAskMemosResponse](
+			httpClient,
+			baseURL+AIServiceStreamAskMemosProcedure,
+			connect.WithSchema(aIServiceMethods.ByName("StreamAskMemos")),
+			connect.WithClientOptions(opts...),
+		),
+		streamGenerateInsights: connect.NewClient[api.GenerateInsightsRequest, api.StreamGenerateInsightsResponse](
+			httpClient,
+			baseURL+AIServiceStreamGenerateInsightsProcedure,
+			connect.WithSchema(aIServiceMethods.ByName("StreamGenerateInsights")),
+			connect.WithClientOptions(opts...),
+		),
 		listAIProviderTypes: connect.NewClient[api.ListAIProviderTypesRequest, api.ListAIProviderTypesResponse](
 			httpClient,
 			baseURL+AIServiceListAIProviderTypesProcedure,
@@ -149,6 +171,8 @@ type aIServiceClient struct {
 	suggestTagStyles        *connect.Client[api.SuggestTagStylesRequest, api.SuggestTagStylesResponse]
 	generateInsights        *connect.Client[api.GenerateInsightsRequest, api.GenerateInsightsResponse]
 	askMemos                *connect.Client[api.AskMemosRequest, api.AskMemosResponse]
+	streamAskMemos          *connect.Client[api.AskMemosRequest, api.StreamAskMemosResponse]
+	streamGenerateInsights  *connect.Client[api.GenerateInsightsRequest, api.StreamGenerateInsightsResponse]
 	listAIProviderTypes     *connect.Client[api.ListAIProviderTypesRequest, api.ListAIProviderTypesResponse]
 	listAIProviderModels    *connect.Client[api.ListAIProviderModelsRequest, api.ListAIProviderModelsResponse]
 	getEmbeddingIndexStatus *connect.Client[api.GetEmbeddingIndexStatusRequest, api.EmbeddingIndexStatus]
@@ -179,6 +203,16 @@ func (c *aIServiceClient) AskMemos(ctx context.Context, req *connect.Request[api
 	return c.askMemos.CallUnary(ctx, req)
 }
 
+// StreamAskMemos calls memos.api.AIService.StreamAskMemos.
+func (c *aIServiceClient) StreamAskMemos(ctx context.Context, req *connect.Request[api.AskMemosRequest]) (*connect.ServerStreamForClient[api.StreamAskMemosResponse], error) {
+	return c.streamAskMemos.CallServerStream(ctx, req)
+}
+
+// StreamGenerateInsights calls memos.api.AIService.StreamGenerateInsights.
+func (c *aIServiceClient) StreamGenerateInsights(ctx context.Context, req *connect.Request[api.GenerateInsightsRequest]) (*connect.ServerStreamForClient[api.StreamGenerateInsightsResponse], error) {
+	return c.streamGenerateInsights.CallServerStream(ctx, req)
+}
+
 // ListAIProviderTypes calls memos.api.AIService.ListAIProviderTypes.
 func (c *aIServiceClient) ListAIProviderTypes(ctx context.Context, req *connect.Request[api.ListAIProviderTypesRequest]) (*connect.Response[api.ListAIProviderTypesResponse], error) {
 	return c.listAIProviderTypes.CallUnary(ctx, req)
@@ -207,6 +241,10 @@ type AIServiceHandler interface {
 	GenerateInsights(context.Context, *connect.Request[api.GenerateInsightsRequest]) (*connect.Response[api.GenerateInsightsResponse], error)
 	// AskMemos answers a question grounded in the caller's memos.
 	AskMemos(context.Context, *connect.Request[api.AskMemosRequest]) (*connect.Response[api.AskMemosResponse], error)
+	// StreamAskMemos answers a question grounded in the caller's memos, streaming stages and answer chunks.
+	StreamAskMemos(context.Context, *connect.Request[api.AskMemosRequest], *connect.ServerStream[api.StreamAskMemosResponse]) error
+	// StreamGenerateInsights writes a themed insights report from the caller's memos, streaming stages and progress.
+	StreamGenerateInsights(context.Context, *connect.Request[api.GenerateInsightsRequest], *connect.ServerStream[api.StreamGenerateInsightsResponse]) error
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(context.Context, *connect.Request[api.ListAIProviderTypesRequest]) (*connect.Response[api.ListAIProviderTypesResponse], error)
@@ -255,6 +293,18 @@ func NewAIServiceHandler(svc AIServiceHandler, opts ...connect.HandlerOption) (s
 		connect.WithSchema(aIServiceMethods.ByName("AskMemos")),
 		connect.WithHandlerOptions(opts...),
 	)
+	aIServiceStreamAskMemosHandler := connect.NewServerStreamHandler(
+		AIServiceStreamAskMemosProcedure,
+		svc.StreamAskMemos,
+		connect.WithSchema(aIServiceMethods.ByName("StreamAskMemos")),
+		connect.WithHandlerOptions(opts...),
+	)
+	aIServiceStreamGenerateInsightsHandler := connect.NewServerStreamHandler(
+		AIServiceStreamGenerateInsightsProcedure,
+		svc.StreamGenerateInsights,
+		connect.WithSchema(aIServiceMethods.ByName("StreamGenerateInsights")),
+		connect.WithHandlerOptions(opts...),
+	)
 	aIServiceListAIProviderTypesHandler := connect.NewUnaryHandler(
 		AIServiceListAIProviderTypesProcedure,
 		svc.ListAIProviderTypes,
@@ -285,6 +335,10 @@ func NewAIServiceHandler(svc AIServiceHandler, opts ...connect.HandlerOption) (s
 			aIServiceGenerateInsightsHandler.ServeHTTP(w, r)
 		case AIServiceAskMemosProcedure:
 			aIServiceAskMemosHandler.ServeHTTP(w, r)
+		case AIServiceStreamAskMemosProcedure:
+			aIServiceStreamAskMemosHandler.ServeHTTP(w, r)
+		case AIServiceStreamGenerateInsightsProcedure:
+			aIServiceStreamGenerateInsightsHandler.ServeHTTP(w, r)
 		case AIServiceListAIProviderTypesProcedure:
 			aIServiceListAIProviderTypesHandler.ServeHTTP(w, r)
 		case AIServiceListAIProviderModelsProcedure:
@@ -318,6 +372,14 @@ func (UnimplementedAIServiceHandler) GenerateInsights(context.Context, *connect.
 
 func (UnimplementedAIServiceHandler) AskMemos(context.Context, *connect.Request[api.AskMemosRequest]) (*connect.Response[api.AskMemosResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.AIService.AskMemos is not implemented"))
+}
+
+func (UnimplementedAIServiceHandler) StreamAskMemos(context.Context, *connect.Request[api.AskMemosRequest], *connect.ServerStream[api.StreamAskMemosResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.AIService.StreamAskMemos is not implemented"))
+}
+
+func (UnimplementedAIServiceHandler) StreamGenerateInsights(context.Context, *connect.Request[api.GenerateInsightsRequest], *connect.ServerStream[api.StreamGenerateInsightsResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.AIService.StreamGenerateInsights is not implemented"))
 }
 
 func (UnimplementedAIServiceHandler) ListAIProviderTypes(context.Context, *connect.Request[api.ListAIProviderTypesRequest]) (*connect.Response[api.ListAIProviderTypesResponse], error) {

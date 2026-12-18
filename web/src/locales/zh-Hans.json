@@ -1642,7 +1642,18 @@
         "takeaways": "最近的笔记有哪些关键收获？",
         "actions": "我的笔记里有哪些待办或下一步行动？"
       },
-      "referenced": "引用笔记"
+      "referenced": "引用笔记",
+      "stop": "停止",
+      "status-searching": "正在检索相关笔记…",
+      "status-thinking": "已匹配 {{count}} 条笔记，AI 思考中…",
+      "status-answering": "AI 正在回答…"
+    },
+    "progress": {
+      "title": "正在生成洞察",
+      "loading": "正在读取笔记",
+      "analyzing": "正在分析 {{count}} 条笔记",
+      "generating": "AI 生成中（已接收 {{count}} 字）",
+      "elapsed": "已用时 {{seconds}} 秒"
     }
   },
   "review": {
@@ -1667,7 +1678,12 @@
       "reflecting": "正在点评…",
       "reflection-title": "AI 点评",
       "empty": "没有符合这个标签的笔记。",
-      "hint": "使用键盘左右方向键浏览笔记。"
+      "hint": "使用键盘左右方向键浏览笔记。",
+      "reflect-stop": "停止",
+      "reflect-searching": "正在检索相关笔记…",
+      "reflect-thinking": "已匹配 {{count}} 条笔记，AI 思考中…",
+      "reflect-answering": "AI 正在回答…",
+      "reflect-referenced": "引用笔记"
     },
     "reflect-prompt": "请点评这条笔记，并给我一个值得继续思考的问题：\n\n{{content}}",
     "reflect-error": "无法点评这条笔记"

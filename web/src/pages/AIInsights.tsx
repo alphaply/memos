@@ -1,13 +1,12 @@
-import { Button, Field, Input, Select, Tabs, badgeClasses } from "@usememos/ui";
-import { HashIcon, MessageCircleIcon, SparklesIcon } from "lucide-react";
+import { Button, Field, Input, Select, Tabs } from "@usememos/ui";
+import { MessageCircleIcon, SparklesIcon, SquareIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { MemoContentView } from "@/components/MemoEditor/view/MemoContentView";
+import { parseReferencedMemos, ReferencedMemoChip, type ReferencedMemoMeta, toReferencedMemoMeta } from "@/components/ReferencedMemoChip";
 import { aiServiceClient } from "@/connect";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useTagCounts } from "@/hooks/useUserQueries";
 import { handleError } from "@/lib/error";
-import { extractMemoIdFromName } from "@/lib/resource-names";
 import { showErrorToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
@@ -26,6 +25,7 @@ interface CachedInsightsReport {
   topics: InsightsTopicEntry[];
   reflectionQuestions: string[];
   analyzedMemoCount: number;
+  referencedMemos: ReferencedMemoMeta[];
 }
 
 interface AskEntry {
@@ -33,15 +33,25 @@ interface AskEntry {
   question: string;
   answer: string;
   referencedMemoNames: string[];
+  referencedMemos: ReferencedMemoMeta[];
+}
+
+interface InsightsProgress {
+  stage: "loading" | "analyzing" | "generating";
+  analyzedMemoCount: number;
+  receivedChars: number;
+}
+
+interface StreamingAsk {
+  question: string;
+  stage: "searching" | "thinking" | "answering";
+  matchedMemoCount: number;
+  answer: string;
 }
 
 const INSIGHTS_CACHE_PREFIX = "memos-ai-insights-report";
 
-const STARTER_KEYS = [
-  "insights.ask.starters.recent",
-  "insights.ask.starters.takeaways",
-  "insights.ask.starters.actions",
-] as const;
+const STARTER_KEYS = ["insights.ask.starters.recent", "insights.ask.starters.takeaways", "insights.ask.starters.actions"] as const;
 
 const readCachedReport = (key: string): CachedInsightsReport | null => {
   if (typeof window === "undefined") return null;
@@ -60,6 +70,7 @@ const readCachedReport = (key: string): CachedInsightsReport | null => {
         ? parsed.reflectionQuestions.filter((question): question is string => typeof question === "string")
         : [],
       analyzedMemoCount: typeof parsed.analyzedMemoCount === "number" ? parsed.analyzedMemoCount : 0,
+      referencedMemos: parseReferencedMemos(parsed.referencedMemos),
     };
   } catch {
     return null;
@@ -75,32 +86,35 @@ const writeCachedReport = (key: string, report: CachedInsightsReport): void => {
   }
 };
 
-const MemoLink = ({ name }: { name: string }) => {
-  const uid = extractMemoIdFromName(name);
-  return (
-    <Link
-      to={`/memos/${uid}`}
-      title={name}
-      className={cn(badgeClasses({ tone: "neutral", size: "sm" }), "transition-colors hover:bg-mu-hover")}
-    >
-      <HashIcon aria-hidden="true" className="mu-icon-xs shrink-0" />
-      <span className="max-w-32 truncate">{uid.slice(0, 8)}</span>
-    </Link>
-  );
+const insightsProgressPercent = (progress: InsightsProgress): number => {
+  if (progress.stage === "loading") return 12;
+  if (progress.stage === "analyzing") return 28;
+  return Math.min(92, 30 + Math.round(progress.receivedChars / 4));
 };
 
-const MemoLinks = ({ names }: { names: string[] }) => {
+const MemoLinks = ({ names, referencedMemos, label }: { names: string[]; referencedMemos: ReferencedMemoMeta[]; label?: string }) => {
   const t = useTranslate();
   if (names.length === 0) return null;
+  const byName = new Map(referencedMemos.map((memo) => [memo.name, memo]));
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <span className="mu-caption text-mu-text-secondary">{t("insights.related-memos")}</span>
+      <span className="mu-caption text-mu-text-secondary">{label ?? t("insights.related-memos")}</span>
       {names.map((name) => (
-        <MemoLink key={name} name={name} />
+        <ReferencedMemoChip key={name} name={name} meta={byName.get(name)} />
       ))}
     </div>
   );
 };
+
+const ProgressStep = ({ label, active }: { label: string; active: boolean }) => (
+  <li className="mu-caption flex items-center gap-2">
+    <span
+      aria-hidden="true"
+      className={cn("size-1.5 shrink-0 rounded-full", active ? "bg-mu-primary motion-safe:animate-pulse" : "bg-mu-text-secondary/60")}
+    />
+    <span className={active ? "text-mu-text" : "text-mu-text-secondary"}>{label}</span>
+  </li>
+);
 
 const AIInsights = () => {
   const t = useTranslate();
@@ -111,17 +125,39 @@ const AIInsights = () => {
   const [tag, setTag] = useState("");
   const [customPrompt, setCustomPrompt] = useState("");
   const [generating, setGenerating] = useState(false);
+  const [progress, setProgress] = useState<InsightsProgress | null>(null);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [report, setReport] = useState<CachedInsightsReport | null>(null);
   const [question, setQuestion] = useState("");
   const [asking, setAsking] = useState(false);
+  const [streamingAsk, setStreamingAsk] = useState<StreamingAsk | null>(null);
   const [history, setHistory] = useState<AskEntry[]>([]);
   const nextEntryId = useRef(0);
+  const generateAbort = useRef<AbortController | null>(null);
+  const askAbort = useRef<AbortController | null>(null);
 
   const cacheKey = `${INSIGHTS_CACHE_PREFIX}:${currentUser?.name ?? "guest"}:${timeRange}:${tag}`;
 
   useEffect(() => {
     setReport(readCachedReport(cacheKey));
   }, [cacheKey]);
+
+  useEffect(() => {
+    if (!generating) return;
+    const startedAt = Date.now();
+    setElapsedSeconds(0);
+    const timer = window.setInterval(() => {
+      setElapsedSeconds(Math.floor((Date.now() - startedAt) / 1000));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [generating]);
+
+  useEffect(() => {
+    return () => {
+      generateAbort.current?.abort();
+      askAbort.current?.abort();
+    };
+  }, []);
 
   const timeRangeOptions = useMemo(
     () => [
@@ -144,46 +180,119 @@ const AIInsights = () => {
 
   const handleGenerate = async () => {
     if (generating) return;
+    const controller = new AbortController();
+    generateAbort.current = controller;
     setGenerating(true);
+    setProgress({ stage: "loading", analyzedMemoCount: 0, receivedChars: 0 });
     const requestKey = cacheKey;
+    const request = { timeRange, tag, customPrompt: customPrompt.trim() };
     try {
-      const response = await aiServiceClient.generateInsights({ timeRange, tag, customPrompt: customPrompt.trim() });
-      const nextReport: CachedInsightsReport = {
-        overview: response.overview,
-        topics: response.topics.map((topic) => ({
-          title: topic.title,
-          summary: topic.summary,
-          relatedMemoNames: [...topic.relatedMemoNames],
-        })),
-        reflectionQuestions: [...response.reflectionQuestions],
-        analyzedMemoCount: response.analyzedMemoCount,
-      };
-      writeCachedReport(requestKey, nextReport);
-      setReport(nextReport);
+      const stream = aiServiceClient.streamGenerateInsights(request, { signal: controller.signal });
+      let nextReport: CachedInsightsReport | null = null;
+      for await (const event of stream) {
+        if (controller.signal.aborted) break;
+        switch (event.stage) {
+          case "loading":
+            setProgress({ stage: "loading", analyzedMemoCount: event.analyzedMemoCount, receivedChars: event.receivedChars });
+            break;
+          case "analyzing":
+            setProgress({ stage: "analyzing", analyzedMemoCount: event.analyzedMemoCount, receivedChars: event.receivedChars });
+            break;
+          case "generating":
+            setProgress({ stage: "generating", analyzedMemoCount: event.analyzedMemoCount, receivedChars: event.receivedChars });
+            break;
+          case "done":
+            if (event.report) {
+              nextReport = {
+                overview: event.report.overview,
+                topics: event.report.topics.map((topic) => ({
+                  title: topic.title,
+                  summary: topic.summary,
+                  relatedMemoNames: [...topic.relatedMemoNames],
+                })),
+                reflectionQuestions: [...event.report.reflectionQuestions],
+                analyzedMemoCount: event.report.analyzedMemoCount,
+                referencedMemos: event.report.referencedMemos.map(toReferencedMemoMeta),
+              };
+            }
+            break;
+        }
+      }
+      if (nextReport) {
+        writeCachedReport(requestKey, nextReport);
+        setReport(nextReport);
+      }
     } catch (error) {
-      handleError(error, showErrorToast, { context: t("insights.generate-error") });
+      if (!controller.signal.aborted) {
+        handleError(error, showErrorToast, { context: t("insights.generate-error") });
+      }
     } finally {
+      if (generateAbort.current === controller) generateAbort.current = null;
       setGenerating(false);
+      setProgress(null);
     }
   };
 
   const handleAsk = async () => {
     const text = question.trim();
     if (!text || asking) return;
+    const controller = new AbortController();
+    askAbort.current = controller;
     setAsking(true);
+    setQuestion("");
+    setStreamingAsk({ question: text, stage: "searching", matchedMemoCount: 0, answer: "" });
+    let answer = "";
+    let matchedMemoCount = 0;
+    let referencedMemos: ReferencedMemoMeta[] = [];
     try {
-      const response = await aiServiceClient.askMemos({ question: text });
-      const entry: AskEntry = {
-        id: nextEntryId.current++,
-        question: text,
-        answer: response.answer,
-        referencedMemoNames: [...response.referencedMemoNames],
-      };
-      setHistory((previous) => [...previous, entry]);
-      setQuestion("");
+      const stream = aiServiceClient.streamAskMemos({ question: text }, { signal: controller.signal });
+      for await (const event of stream) {
+        if (controller.signal.aborted) break;
+        switch (event.stage) {
+          case "searching":
+            setStreamingAsk((previous) => previous && { ...previous, stage: "searching" });
+            break;
+          case "thinking":
+            matchedMemoCount = event.matchedMemoCount;
+            setStreamingAsk((previous) => previous && { ...previous, stage: "thinking", matchedMemoCount });
+            break;
+          case "answering":
+            answer += event.delta;
+            setStreamingAsk((previous) => previous && { ...previous, stage: "answering", matchedMemoCount, answer });
+            break;
+          case "done":
+            if (event.matchedMemoCount > 0) matchedMemoCount = event.matchedMemoCount;
+            referencedMemos = event.referencedMemos.map(toReferencedMemoMeta);
+            break;
+        }
+      }
+      if (answer.trim() !== "") {
+        const entry: AskEntry = {
+          id: nextEntryId.current++,
+          question: text,
+          answer: answer.trim(),
+          referencedMemoNames: referencedMemos.map((memo) => memo.name),
+          referencedMemos,
+        };
+        setHistory((previous) => [...previous, entry]);
+      }
     } catch (error) {
-      handleError(error, showErrorToast, { context: t("insights.ask-error") });
+      if (!controller.signal.aborted) {
+        handleError(error, showErrorToast, { context: t("insights.ask-error") });
+      }
+      if (answer.trim() !== "") {
+        const entry: AskEntry = {
+          id: nextEntryId.current++,
+          question: text,
+          answer: answer.trim(),
+          referencedMemoNames: referencedMemos.map((memo) => memo.name),
+          referencedMemos,
+        };
+        setHistory((previous) => [...previous, entry]);
+      }
     } finally {
+      if (askAbort.current === controller) askAbort.current = null;
+      setStreamingAsk(null);
       setAsking(false);
     }
   };
@@ -270,6 +379,50 @@ const AIInsights = () => {
               )}
             </div>
 
+            {generating && progress && (
+              <section className="flex flex-col gap-3 rounded-mu-lg border border-mu-line bg-mu-surface p-4" aria-live="polite">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-mu-primary motion-safe:animate-pulse" />
+                    <span className="mu-label text-mu-text">{t("insights.progress.title")}</span>
+                  </div>
+                  <span className="mu-caption tabular-nums text-mu-text-secondary">
+                    {t("insights.progress.elapsed", { seconds: elapsedSeconds })}
+                  </span>
+                </div>
+                <ul className="flex flex-col gap-1.5">
+                  <ProgressStep label={t("insights.progress.loading")} active={progress.stage === "loading"} />
+                  {progress.stage !== "loading" && (
+                    <ProgressStep
+                      label={t("insights.progress.analyzing", { count: progress.analyzedMemoCount })}
+                      active={progress.stage === "analyzing"}
+                    />
+                  )}
+                  {progress.stage === "generating" && (
+                    <ProgressStep label={t("insights.progress.generating", { count: progress.receivedChars })} active />
+                  )}
+                </ul>
+                <div
+                  role="progressbar"
+                  aria-label={t("insights.progress.title")}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={insightsProgressPercent(progress)}
+                  className="h-1.5 w-full overflow-hidden rounded-full bg-mu-well"
+                >
+                  <div
+                    className="h-full rounded-full bg-mu-primary transition-[width] duration-300 motion-reduce:transition-none"
+                    style={{ width: `${insightsProgressPercent(progress)}%` }}
+                  />
+                </div>
+                <div className="flex justify-end">
+                  <Button variant="neutral" size="sm" icon={<SquareIcon />} onClick={() => generateAbort.current?.abort()}>
+                    {t("common.cancel")}
+                  </Button>
+                </div>
+              </section>
+            )}
+
             {report ? (
               <div className="flex flex-col gap-4">
                 <section className="flex flex-col gap-2 rounded-mu-lg border border-mu-line bg-mu-surface p-4">
@@ -288,7 +441,7 @@ const AIInsights = () => {
                         >
                           <h3 className="mu-title text-mu-text">{topic.title}</h3>
                           <p className="mu-body text-mu-text-secondary">{topic.summary}</p>
-                          <MemoLinks names={topic.relatedMemoNames} />
+                          <MemoLinks names={topic.relatedMemoNames} referencedMemos={report.referencedMemos} />
                         </article>
                       ))}
                     </div>
@@ -323,9 +476,11 @@ const AIInsights = () => {
                 )}
               </div>
             ) : (
-              <div className="rounded-mu-lg border border-dashed border-mu-line p-6 text-center mu-body text-mu-text-secondary">
-                {t("insights.empty")}
-              </div>
+              !generating && (
+                <div className="rounded-mu-lg border border-dashed border-mu-line p-6 text-center mu-body text-mu-text-secondary">
+                  {t("insights.empty")}
+                </div>
+              )
             )}
           </Tabs.Panel>
 
@@ -366,17 +521,14 @@ const AIInsights = () => {
               </Button>
             </form>
 
-            {history.length === 0 ? (
+            {history.length === 0 && !streamingAsk ? (
               <div className="rounded-mu-lg border border-dashed border-mu-line p-6 text-center mu-body text-mu-text-secondary">
                 {t("insights.ask.empty")}
               </div>
             ) : (
               <div className="flex flex-col gap-4">
                 {history.map((entry) => (
-                  <article
-                    key={entry.id}
-                    className="flex flex-col gap-3 rounded-mu-lg border border-mu-line bg-mu-surface p-4"
-                  >
+                  <article key={entry.id} className="flex flex-col gap-3 rounded-mu-lg border border-mu-line bg-mu-surface p-4">
                     <div className="flex flex-col gap-1">
                       <span className="mu-caption text-mu-text-secondary">{t("insights.ask.you")}</span>
                       <p className="mu-body whitespace-pre-wrap text-mu-text">{entry.question}</p>
@@ -384,17 +536,42 @@ const AIInsights = () => {
                     <div className="flex flex-col gap-2">
                       <span className="mu-caption text-mu-text-secondary">{t("insights.ask.ai")}</span>
                       <MemoContentView content={entry.answer} attachments={[]} />
-                      {entry.referencedMemoNames.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="mu-caption text-mu-text-secondary">{t("insights.ask.referenced")}</span>
-                          {entry.referencedMemoNames.map((name) => (
-                            <MemoLink key={name} name={name} />
-                          ))}
-                        </div>
-                      )}
+                      <MemoLinks
+                        names={entry.referencedMemoNames}
+                        referencedMemos={entry.referencedMemos}
+                        label={t("insights.ask.referenced")}
+                      />
                     </div>
                   </article>
                 ))}
+
+                {streamingAsk && (
+                  <article className="flex flex-col gap-3 rounded-mu-lg border border-mu-line bg-mu-surface p-4">
+                    <div className="flex flex-col gap-1">
+                      <span className="mu-caption text-mu-text-secondary">{t("insights.ask.you")}</span>
+                      <p className="mu-body whitespace-pre-wrap text-mu-text">{streamingAsk.question}</p>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="mu-caption text-mu-text-secondary">{t("insights.ask.ai")}</span>
+                        <Button variant="neutral" size="sm" icon={<SquareIcon />} onClick={() => askAbort.current?.abort()}>
+                          {t("insights.ask.stop")}
+                        </Button>
+                      </div>
+                      <div className="flex items-center gap-2 mu-caption text-mu-text-secondary" aria-live="polite">
+                        <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-mu-primary motion-safe:animate-pulse" />
+                        <span>
+                          {streamingAsk.stage === "searching"
+                            ? t("insights.ask.status-searching")
+                            : streamingAsk.stage === "thinking"
+                              ? t("insights.ask.status-thinking", { count: streamingAsk.matchedMemoCount })
+                              : t("insights.ask.status-answering")}
+                        </span>
+                      </div>
+                      {streamingAsk.answer && <MemoContentView content={streamingAsk.answer} attachments={[]} />}
+                    </div>
+                  </article>
+                )}
               </div>
             )}
           </Tabs.Panel>

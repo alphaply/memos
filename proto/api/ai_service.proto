@@ -54,6 +54,10 @@ service AIService {
     };
     option (google.api.method_signature) = "question,tag,time_range";
   }
+  // StreamAskMemos answers a question grounded in the caller's memos, streaming stages and answer chunks.
+  rpc StreamAskMemos(AskMemosRequest) returns (stream StreamAskMemosResponse);
+  // StreamGenerateInsights writes a themed insights report from the caller's memos, streaming stages and progress.
+  rpc StreamGenerateInsights(GenerateInsightsRequest) returns (stream StreamGenerateInsightsResponse);
   // ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
   // key rules and capabilities. The caller must be an administrator.
   rpc ListAIProviderTypes(ListAIProviderTypesRequest) returns (ListAIProviderTypesResponse) {
@@ -212,6 +216,16 @@ message InsightTopic {
   repeated string related_memo_names = 3;
 }
 
+// ReferencedMemo is a human-readable reference to a memo cited by an AI answer.
+message ReferencedMemo {
+  // Resource name of the memo, like "memos/xxx".
+  string name = 1;
+  // A short plain-text snippet of the memo content.
+  string snippet = 2;
+  // The memo's creation date, formatted as YYYY-MM-DD.
+  string create_time = 3;
+}
+
 // Response message for AIService.GenerateInsights.
 message GenerateInsightsResponse {
   // A short overview of the analyzed period.
@@ -222,6 +236,8 @@ message GenerateInsightsResponse {
   repeated string reflection_questions = 3;
   // The number of memos analyzed.
   int32 analyzed_memo_count = 4;
+  // Human-readable references for every memo cited across all topics, in order.
+  repeated ReferencedMemo referenced_memos = 5;
 }
 
 // Request message for AIService.AskMemos.
@@ -240,6 +256,32 @@ message AskMemosResponse {
   string answer = 1;
   // Resource names of the memos cited, like "memos/xxx".
   repeated string referenced_memo_names = 2;
+  // Human-readable references for every memo cited, in order.
+  repeated ReferencedMemo referenced_memos = 3;
+}
+
+// Response message for AIService.StreamAskMemos.
+message StreamAskMemosResponse {
+  // The current stage: "searching", "thinking", "answering", or "done".
+  string stage = 1;
+  // The number of memos matched for the question, filled from "thinking" onward.
+  int32 matched_memo_count = 2;
+  // A chunk of the Markdown answer, set while "answering".
+  string delta = 3;
+  // Human-readable references for the memos cited, set on "done".
+  repeated ReferencedMemo referenced_memos = 4;
+}
+
+// Response message for AIService.StreamGenerateInsights.
+message StreamGenerateInsightsResponse {
+  // The current stage: "loading", "analyzing", "generating", or "done".
+  string stage = 1;
+  // The number of memos to analyze, filled from "analyzing" onward.
+  int32 analyzed_memo_count = 2;
+  // The number of characters received from the model so far, set while "generating".
+  int32 received_chars = 3;
+  // The completed report, set on "done".
+  GenerateInsightsResponse report = 4;
 }
 
 // Request message for AIService.Transcribe.

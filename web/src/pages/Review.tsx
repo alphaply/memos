@@ -1,28 +1,21 @@
 import { timestampDate } from "@bufbuild/protobuf/wkt";
-import { Badge, Button, Field, Select, Skeleton, Tabs, buttonClasses } from "@usememos/ui";
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  CompassIcon,
-  HashIcon,
-  PinIcon,
-  RefreshCwIcon,
-  SparklesIcon,
-} from "lucide-react";
-import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import { Badge, Button, buttonClasses, Field, Select, Skeleton, Tabs } from "@usememos/ui";
+import { ChevronLeftIcon, ChevronRightIcon, CompassIcon, HashIcon, PinIcon, RefreshCwIcon, SparklesIcon, SquareIcon } from "lucide-react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import ClampedSection from "@/components/ClampedSection";
 import { MemoContentView } from "@/components/MemoEditor/view/MemoContentView";
+import { ReferencedMemoChip, type ReferencedMemoMeta, toReferencedMemoMeta } from "@/components/ReferencedMemoChip";
 import { aiServiceClient } from "@/connect";
-import { useReviewMemos } from "@/hooks/useMemoQueries";
 import useCurrentUser from "@/hooks/useCurrentUser";
+import { useReviewMemos } from "@/hooks/useMemoQueries";
 import { useTagCounts } from "@/hooks/useUserQueries";
 import i18n from "@/i18n";
 import { handleError } from "@/lib/error";
 import { extractMemoIdFromName } from "@/lib/resource-names";
 import { showErrorToast } from "@/lib/toast";
-import { useTranslate } from "@/utils/i18n";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
+import { useTranslate } from "@/utils/i18n";
 
 type ReviewTab = "review" | "walk";
 
@@ -32,6 +25,14 @@ const REFLECT_CONTENT_LIMIT = 1500;
 interface DailyReviewItem {
   memo: Memo;
   onThisDay: boolean;
+}
+
+interface ReflectionState {
+  memoName: string;
+  answer: string;
+  stage: "searching" | "thinking" | "answering" | "done";
+  matchedMemoCount: number;
+  referencedMemos: ReferencedMemoMeta[];
 }
 
 const hashString = (value: string): number => {
@@ -84,9 +85,7 @@ const buildDailyReview = (memos: Memo[], dateKey: string, batch: number): DailyR
       return rightTime - leftTime;
     });
 
-  const selected: DailyReviewItem[] = onThisDay
-    .slice(0, DAILY_REVIEW_COUNT)
-    .map((memo) => ({ memo, onThisDay: true }));
+  const selected: DailyReviewItem[] = onThisDay.slice(0, DAILY_REVIEW_COUNT).map((memo) => ({ memo, onThisDay: true }));
   const chosen = new Set(selected.map((item) => item.memo.name));
 
   const older = memos.filter((memo) => {
@@ -157,14 +156,12 @@ const Review = () => {
   const [dateKey] = useState(() => getLocalDateKey(new Date()));
   const [walkTag, setWalkTag] = useState("");
   const [walk, setWalk] = useState<{ history: string[]; position: number }>({ history: [], position: -1 });
-  const [reflection, setReflection] = useState<{ memoName: string; answer: string } | null>(null);
+  const [reflection, setReflection] = useState<ReflectionState | null>(null);
   const [reflecting, setReflecting] = useState(false);
+  const reflectAbort = useRef<AbortController | null>(null);
 
   const dailyMemos = useMemo(() => buildDailyReview(memos, dateKey, batch), [memos, dateKey, batch]);
-  const walkMemos = useMemo(
-    () => (walkTag ? memos.filter((memo) => memo.tags.includes(walkTag)) : memos),
-    [memos, walkTag],
-  );
+  const walkMemos = useMemo(() => (walkTag ? memos.filter((memo) => memo.tags.includes(walkTag)) : memos), [memos, walkTag]);
   const memoByName = useMemo(() => new Map(memos.map((memo) => [memo.name, memo])), [memos]);
   const currentWalkName = walk.position >= 0 ? walk.history[walk.position] : undefined;
   const currentWalkMemo = currentWalkName ? memoByName.get(currentWalkName) : undefined;
@@ -185,14 +182,25 @@ const Review = () => {
     });
   }, [walkMemos]);
 
-  const goToPrevious = useCallback(() => {
+  const cancelReflection = useCallback(() => {
+    reflectAbort.current?.abort();
+    reflectAbort.current = null;
+    setReflecting(false);
     setReflection(null);
-    setWalk((previous) => (previous.position > 0 ? { ...previous, position: previous.position - 1 } : previous));
   }, []);
+
+  useEffect(() => {
+    return () => reflectAbort.current?.abort();
+  }, []);
+
+  const goToPrevious = useCallback(() => {
+    cancelReflection();
+    setWalk((previous) => (previous.position > 0 ? { ...previous, position: previous.position - 1 } : previous));
+  }, [cancelReflection]);
 
   const goToNextRandom = useCallback(() => {
     if (walkMemos.length === 0) return;
-    setReflection(null);
+    cancelReflection();
     setWalk((previous) => {
       const currentName = previous.position >= 0 ? previous.history[previous.position] : undefined;
       const next = pickRandomMemo(walkMemos, currentName);
@@ -202,7 +210,7 @@ const Review = () => {
         position: previous.position + 1,
       };
     });
-  }, [walkMemos]);
+  }, [walkMemos, cancelReflection]);
 
   useEffect(() => {
     if (tab !== "walk") return;
@@ -239,21 +247,66 @@ const Review = () => {
   const handleWalkTagChange = (value: string) => {
     setWalkTag(value);
     setWalk({ history: [], position: -1 });
-    setReflection(null);
+    cancelReflection();
   };
 
   const handleReflect = async () => {
     if (!currentWalkMemo || reflecting) return;
+    const controller = new AbortController();
+    reflectAbort.current = controller;
+    const memoName = currentWalkMemo.name;
     setReflecting(true);
+    setReflection({ memoName, answer: "", stage: "searching", matchedMemoCount: 0, referencedMemos: [] });
+    let answer = "";
     try {
       const content = Array.from(currentWalkMemo.content).slice(0, REFLECT_CONTENT_LIMIT).join("");
       const question = t("review.reflect-prompt", { content });
-      const response = await aiServiceClient.askMemos({ question });
-      setReflection({ memoName: currentWalkMemo.name, answer: response.answer });
+      const stream = aiServiceClient.streamAskMemos({ question }, { signal: controller.signal });
+      for await (const event of stream) {
+        if (controller.signal.aborted) break;
+        switch (event.stage) {
+          case "searching":
+            setReflection((previous) => (previous && previous.memoName === memoName ? { ...previous, stage: "searching" } : previous));
+            break;
+          case "thinking":
+            setReflection((previous) =>
+              previous && previous.memoName === memoName
+                ? { ...previous, stage: "thinking", matchedMemoCount: event.matchedMemoCount }
+                : previous,
+            );
+            break;
+          case "answering":
+            answer += event.delta;
+            setReflection((previous) =>
+              previous && previous.memoName === memoName ? { ...previous, stage: "answering", answer } : previous,
+            );
+            break;
+          case "done":
+            setReflection((previous) =>
+              previous && previous.memoName === memoName
+                ? {
+                    ...previous,
+                    stage: "done",
+                    matchedMemoCount: event.matchedMemoCount,
+                    referencedMemos: event.referencedMemos.map(toReferencedMemoMeta),
+                  }
+                : previous,
+            );
+            break;
+        }
+      }
     } catch (error) {
-      handleError(error, showErrorToast, { context: t("review.reflect-error") });
+      if (!controller.signal.aborted) {
+        handleError(error, showErrorToast, { context: t("review.reflect-error") });
+      }
     } finally {
-      setReflecting(false);
+      if (reflectAbort.current === controller) {
+        reflectAbort.current = null;
+        setReflecting(false);
+        if (answer.trim() === "") {
+          setReflection((previous) => (previous && previous.memoName === memoName ? null : previous));
+        }
+      }
     }
   };
 
@@ -300,12 +353,7 @@ const Review = () => {
           <Tabs.Panel value="review" tabIndex={-1} className="flex flex-col gap-4 pt-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="mu-body text-mu-text-secondary">{t("review.review-description")}</p>
-              <Button
-                variant="neutral"
-                size="sm"
-                icon={<RefreshCwIcon />}
-                onClick={() => setBatch((value) => value + 1)}
-              >
+              <Button variant="neutral" size="sm" icon={<RefreshCwIcon />} onClick={() => setBatch((value) => value + 1)}>
                 {t("review.refresh")}
               </Button>
             </div>
@@ -317,11 +365,7 @@ const Review = () => {
               ) : (
                 <div className="flex flex-col gap-3">
                   {dailyMemos.map(({ memo, onThisDay }) => (
-                    <ReviewMemoCard
-                      key={memo.name}
-                      memo={memo}
-                      badge={onThisDay ? t("review.on-this-day") : undefined}
-                    />
+                    <ReviewMemoCard key={memo.name} memo={memo} badge={onThisDay ? t("review.on-this-day") : undefined} />
                   ))}
                 </div>
               ),
@@ -331,11 +375,7 @@ const Review = () => {
           <Tabs.Panel value="walk" tabIndex={-1} className="flex flex-col gap-4 pt-4">
             <Field.Root className="w-48">
               <Field.Label>{t("review.walk.tag-label")}</Field.Label>
-              <Select.Root
-                items={walkTagOptions}
-                value={walkTag}
-                onValueChange={(value) => value !== null && handleWalkTagChange(value)}
-              >
+              <Select.Root items={walkTagOptions} value={walkTag} onValueChange={(value) => value !== null && handleWalkTagChange(value)}>
                 <Select.Trigger>
                   <Select.Value />
                 </Select.Trigger>
@@ -359,13 +399,7 @@ const Review = () => {
                   <ReviewMemoCard memo={currentWalkMemo} />
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Button
-                        variant="neutral"
-                        size="sm"
-                        icon={<ChevronLeftIcon />}
-                        disabled={!canGoPrevious}
-                        onClick={goToPrevious}
-                      >
+                      <Button variant="neutral" size="sm" icon={<ChevronLeftIcon />} disabled={!canGoPrevious} onClick={goToPrevious}>
                         {t("review.walk.previous")}
                       </Button>
                       <Button
@@ -400,8 +434,37 @@ const Review = () => {
                   <p className="mu-caption text-mu-text-secondary">{t("review.walk.hint")}</p>
                   {reflection && reflection.memoName === currentWalkMemo.name && (
                     <section className="flex flex-col gap-2 rounded-mu-lg border border-mu-line bg-mu-surface p-4">
-                      <h2 className="mu-label text-mu-text">{t("review.walk.reflection-title")}</h2>
-                      <MemoContentView content={reflection.answer} attachments={[]} />
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h2 className="mu-label text-mu-text">{t("review.walk.reflection-title")}</h2>
+                        {reflecting && (
+                          <Button variant="neutral" size="sm" icon={<SquareIcon />} onClick={() => reflectAbort.current?.abort()}>
+                            {t("review.walk.reflect-stop")}
+                          </Button>
+                        )}
+                      </div>
+                      {reflecting && (
+                        <div className="flex items-center gap-2 mu-caption text-mu-text-secondary" aria-live="polite">
+                          <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-mu-primary motion-safe:animate-pulse" />
+                          <span>
+                            {reflection.stage === "searching"
+                              ? t("review.walk.reflect-searching")
+                              : reflection.stage === "thinking"
+                                ? t("review.walk.reflect-thinking", { count: reflection.matchedMemoCount })
+                                : reflection.stage === "answering"
+                                  ? t("review.walk.reflect-answering")
+                                  : t("review.walk.reflect-answering")}
+                          </span>
+                        </div>
+                      )}
+                      {reflection.answer && <MemoContentView content={reflection.answer} attachments={[]} />}
+                      {reflection.referencedMemos.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="mu-caption text-mu-text-secondary">{t("review.walk.reflect-referenced")}</span>
+                          {reflection.referencedMemos.map((memo) => (
+                            <ReferencedMemoChip key={memo.name} name={memo.name} meta={memo} />
+                          ))}
+                        </div>
+                      )}
                     </section>
                   )}
                 </div>

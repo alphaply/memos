@@ -1642,7 +1642,18 @@
         "takeaways": "最近的筆記有哪些關鍵收穫？",
         "actions": "我的筆記裡有哪些待辦或下一步行動？"
       },
-      "referenced": "引用筆記"
+      "referenced": "引用筆記",
+      "stop": "停止",
+      "status-searching": "正在檢索相關筆記…",
+      "status-thinking": "已配對 {{count}} 則筆記，AI 思考中…",
+      "status-answering": "AI 正在回答…"
+    },
+    "progress": {
+      "title": "正在產生洞察",
+      "loading": "正在讀取筆記",
+      "analyzing": "正在分析 {{count}} 則筆記",
+      "generating": "AI 產生中（已接收 {{count}} 字）",
+      "elapsed": "已花費 {{seconds}} 秒"
     }
   },
   "review": {
@@ -1667,7 +1678,12 @@
       "reflecting": "正在點評…",
       "reflection-title": "AI 點評",
       "empty": "沒有符合這個標籤的筆記。",
-      "hint": "使用鍵盤左右方向鍵瀏覽筆記。"
+      "hint": "使用鍵盤左右方向鍵瀏覽筆記。",
+      "reflect-stop": "停止",
+      "reflect-searching": "正在檢索相關筆記…",
+      "reflect-thinking": "已配對 {{count}} 則筆記，AI 思考中…",
+      "reflect-answering": "AI 正在回答…",
+      "reflect-referenced": "引用筆記"
     },
     "reflect-prompt": "請點評這則筆記，並給我一個值得繼續思考的問題：\n\n{{content}}",
     "reflect-error": "無法點評這則筆記"
