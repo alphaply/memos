@@ -948,7 +948,9 @@
       "disallow-change-username-description": "منع المستخدمين من تغيير اسم المستخدم الخاص بتسجيل الدخول.",
       "disallow-password-auth-description": "إلزام المستخدمين بتسجيل الدخول عبر موفر هوية بدلاً من تسجيل الدخول بكلمة المرور.",
       "disallow-user-registration-description": "منع المستخدمين الجدد من إنشاء حسابات من صفحة التسجيل.",
-      "week-start-day-description": "التحكم في اليوم الأول المعروض في العروض التي تشبه التقويم."
+      "week-start-day-description": "التحكم في اليوم الأول المعروض في العروض التي تشبه التقويم.",
+      "amap-api-key": "مفتاح API الخاص بـ AMap",
+      "amap-api-key-description": "استخدم AMap لخرائط الأساس والبحث عن الأماكن وتحديد الموقع عبر IP والترميز الجغرافي العكسي بالصينية. اتركه فارغًا لاستخدام OpenStreetMap."
     },
     "webhook": {
       "create-dialog": {
@@ -1404,7 +1406,10 @@
     "location-description": "حدد موقعًا على الخريطة أو أدخل الإحداثيات يدويًا",
     "latitude": "خط العرض",
     "longitude": "خط الطول",
-    "place-placeholder": "اختر موضعًا أولًا."
+    "place-placeholder": "اختر موضعًا أولًا.",
+    "open-in-amap": "فتح في AMap",
+    "locate-me": "حدد موقعي",
+    "search-places": "ابحث عن أماكن"
   },
   "calendar": {
     "more-memos": "+{{count}} أخرى",

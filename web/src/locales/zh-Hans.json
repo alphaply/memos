@@ -21,7 +21,10 @@
     "location-description": "在地图上选择位置或手动输入坐标",
     "latitude": "纬度",
     "longitude": "经度",
-    "place-placeholder": "请先选择一个位置。"
+    "place-placeholder": "请先选择一个位置。",
+    "open-in-amap": "在高德地图中打开",
+    "locate-me": "定位当前位置",
+    "search-places": "搜索地点"
   },
   "about": {
     "api-docs": "API 文档",
@@ -1068,7 +1071,9 @@
       "week-start-day-description": "控制日历类视图显示的每周第一天。",
       "week-start-day": "周开始日",
       "allow-public-access-description": "允许未登录的访客浏览公开 Memo。即使禁用此功能，共享 Memo 的链接仍然可用。",
-      "allow-public-access": "允许公开访问"
+      "allow-public-access": "允许公开访问",
+      "amap-api-key": "高德地图 API Key",
+      "amap-api-key-description": "使用高德地图提供地图瓦片、地点搜索、IP 定位和中文逆地理编码。留空则使用 OpenStreetMap。"
     },
     "webhook": {
       "create-dialog": {

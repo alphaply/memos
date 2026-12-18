@@ -765,7 +765,9 @@
       "week-start-day-description": "Контролише први дан приказан у приказима у стилу календара.",
       "week-start-day": "Дан почетка недеље",
       "allow-public-access-description": "Дозволите одјављеним посетиоцима да прегледају јавне Memo. Линкови дељених Memo остају доступни када је ово онемогућено.",
-      "allow-public-access": "Дозволите јавни приступ"
+      "allow-public-access": "Дозволите јавни приступ",
+      "amap-api-key": "AMap API кључ",
+      "amap-api-key-description": "Користите AMap за плочице мапе, претрагу места, геолокацију преко IP-а и обрнуто геокодирање на кинеском. Оставите празно за коришћење OpenStreetMap-а."
     },
     "member": {
       "active": "Ацтиве",
@@ -1432,7 +1434,10 @@
     "location-description": "Изаберите локацију на мапи или ручно унесите координате",
     "latitude": "Географска ширина",
     "longitude": "Географска дужина",
-    "place-placeholder": "Прво изаберите положај."
+    "place-placeholder": "Прво изаберите положај.",
+    "open-in-amap": "Отвори у AMap",
+    "locate-me": "Пронађи моју локацију",
+    "search-places": "Претражи места"
   },
   "calendar": {
     "more-memos": "још {{count}}",

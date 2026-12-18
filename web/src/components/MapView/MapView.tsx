@@ -7,6 +7,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { getLocationCoordinatesText } from "@/components/MemoMetadata/Location/locationHelpers";
 import { MEMO_PANEL_INSET, MEMO_PANEL_WIDTH_CSS, MemoPanel, MemoPanelList, type MemoPanelSize } from "@/components/MemoPanel";
 import { createMemoNavigationState } from "@/components/MemoView/navigation";
+import { useAmapApiKey } from "@/components/map/useAmapApiKey";
 import { useMemoFilterContext } from "@/contexts/MemoFilterContext";
 import { useSpaceContext } from "@/contexts/SpaceContext";
 import useCurrentUser from "@/hooks/useCurrentUser";
@@ -34,6 +35,7 @@ export function MapView() {
   const user = useCurrentUser();
   const { filters, removeFilter } = useMemoFilterContext();
   const query = useMapMemos();
+  const amap = useAmapApiKey().length > 0;
   const allLocationsHidden = query.loadedCount > 0 && query.memos.length === 0;
   const pins = useMapPins(query.memos, !creatorUsername);
   const mapRef = useRef<L.Map | null>(null);
@@ -235,7 +237,7 @@ export function MapView() {
             title={t("map.fit-all")}
             disabled={query.memos.length === 0}
             onClick={() => {
-              if (mapRef.current) fitMemos(mapRef.current, query.memos);
+              if (mapRef.current) fitMemos(mapRef.current, query.memos, amap);
             }}
           >
             <CrosshairIcon className="mu-icon" />

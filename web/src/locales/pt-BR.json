@@ -942,7 +942,9 @@
       "disallow-change-username-description": "Impedir que os usuários alterem seu nome de usuário de login.",
       "disallow-password-auth-description": "Exigir que os usuários façam login por meio de um provedor de identidade em vez de login com senha.",
       "disallow-user-registration-description": "Impedir que novos usuários criem contas na página de cadastro.",
-      "week-start-day-description": "Controla o primeiro dia exibido nas visualizações em estilo de calendário."
+      "week-start-day-description": "Controla o primeiro dia exibido nas visualizações em estilo de calendário.",
+      "amap-api-key": "Chave de API do AMap",
+      "amap-api-key-description": "Use o AMap para os blocos do mapa, busca de lugares, geolocalização por IP e geocodificação reversa em chinês. Deixe em branco para usar o OpenStreetMap."
     },
     "webhook": {
       "create-dialog": {
@@ -1395,7 +1397,10 @@
     "location-description": "Selecione um local no mapa ou insira as coordenadas manualmente",
     "latitude": "Latitude",
     "longitude": "Longitude",
-    "place-placeholder": "Escolha uma posição primeiro."
+    "place-placeholder": "Escolha uma posição primeiro.",
+    "open-in-amap": "Abrir no AMap",
+    "locate-me": "Localizar-me",
+    "search-places": "Buscar lugares"
   },
   "calendar": {
     "more-memos": "mais {{count}}",

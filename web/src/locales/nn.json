@@ -498,7 +498,10 @@
     "location-description": "Vel ein stad på kartet eller skriv inn koordinatar manuelt",
     "latitude": "Breiddegrad",
     "longitude": "Lengdegrad",
-    "place-placeholder": "Vel eit punkt først."
+    "place-placeholder": "Vel eit punkt først.",
+    "open-in-amap": "Opne i AMap",
+    "locate-me": "Finn posisjonen min",
+    "search-places": "Søk etter stader"
   },
   "memo": {
     "batch": {
@@ -859,7 +862,9 @@
       "saturday": "Laurdag",
       "sunday": "Sundag",
       "week-start-day": "Fyrste vekedag",
-      "week-start-day-description": "Styrer kva dag som vert vist fyrst i kalendervisingar."
+      "week-start-day-description": "Styrer kva dag som vert vist fyrst i kalendervisingar.",
+      "amap-api-key": "AMap API-nøkkel",
+      "amap-api-key-description": "Bruk AMap til kartfliser, stadssøk, IP-basert geolokalisering og omvendt geokoding på kinesisk. La feltet stå tomt for å bruke OpenStreetMap."
     },
     "member": {
       "active": "Aktiv",

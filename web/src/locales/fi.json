@@ -763,7 +763,9 @@
       "week-start-day-description": "Ohjaa ensimmäistä päivää kalenterityylisissä näkymissä.",
       "week-start-day": "Viikon aloituspäivä",
       "allow-public-access-description": "Salli uloskirjautuneiden vierailijoiden selata julkisia Memot. Jaetut Memot pysyvät käytettävissä, kun tämä on poistettu käytöstä.",
-      "allow-public-access": "Salli julkinen käyttö"
+      "allow-public-access": "Salli julkinen käyttö",
+      "amap-api-key": "AMap API -avain",
+      "amap-api-key-description": "Käytä AMapia karttatiiliin, paikkojen hakuun, IP-pohjaiseen paikannukseen ja kiinankieliseen käänteiseen geokoodaukseen. Jätä tyhjäksi, jos haluat käyttää OpenStreetMapia."
     },
     "member": {
       "active": "Aktiivinen",
@@ -1428,7 +1430,10 @@
     "location-description": "Valitse sijainti kartalta tai syötä koordinaatit käsin",
     "latitude": "Leveysaste",
     "longitude": "Pituusaste",
-    "place-placeholder": "Valitse ensin sijainti."
+    "place-placeholder": "Valitse ensin sijainti.",
+    "open-in-amap": "Avaa AMapissa",
+    "locate-me": "Etsi sijaintini",
+    "search-places": "Hae paikkoja"
   },
   "calendar": {
     "more-memos": "+{{count}} lisää",

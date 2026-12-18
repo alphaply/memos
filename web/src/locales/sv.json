@@ -634,7 +634,9 @@
       "disallow-user-registration-description": "Förhindra nya användare från att skapa konton från registreringssidan.",
       "week-start-day-description": "Styr den första dagen som visas i kalenderliknande vyer.",
       "allow-public-access-description": "Tillåt utloggade besökare att bläddra bland offentliga Memo. Delade memolänkar förblir tillgängliga när detta är inaktiverat.",
-      "allow-public-access": "Tillåt offentlig åtkomst"
+      "allow-public-access": "Tillåt offentlig åtkomst",
+      "amap-api-key": "AMap API-nyckel",
+      "amap-api-key-description": "Använd AMap för kartbrickor, platssökning, IP-baserad platsbestämning och omvänd geokodning på kinesiska. Lämna tomt för att använda OpenStreetMap."
     },
     "member": {
       "admin": "Administratör",
@@ -1428,7 +1430,10 @@
     "location-description": "Välj en plats på kartan eller ange koordinater manuellt",
     "latitude": "Latitud",
     "longitude": "Longitud",
-    "place-placeholder": "Välj en position först."
+    "place-placeholder": "Välj en position först.",
+    "open-in-amap": "Öppna i AMap",
+    "locate-me": "Hitta min plats",
+    "search-places": "Sök platser"
   },
   "calendar": {
     "more-memos": "+{{count}} till",

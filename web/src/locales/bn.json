@@ -21,7 +21,10 @@
     "location-description": "ম্যাপে একটি লোকেশন নির্বাচন করুন অথবা নিজে স্থানাঙ্ক লিখুন",
     "latitude": "অক্ষাংশ",
     "longitude": "দ্রাঘিমাংশ",
-    "place-placeholder": "প্রথমে একটি অবস্থান বেছে নিন।"
+    "place-placeholder": "প্রথমে একটি অবস্থান বেছে নিন।",
+    "open-in-amap": "AMap-এ খুলুন",
+    "locate-me": "আমার অবস্থান খুঁজুন",
+    "search-places": "স্থান খুঁজুন"
   },
   "about": {
     "api-docs": "API ডকস",
@@ -859,7 +862,9 @@
       "saturday": "শনিবার",
       "sunday": "রবিবার",
       "week-start-day-description": "ক্যালেন্ডারে সপ্তাহ কোন দিন থেকে শুরু হবে, তা ঠিক করে।",
-      "week-start-day": "সপ্তাহের প্রথম দিন"
+      "week-start-day": "সপ্তাহের প্রথম দিন",
+      "amap-api-key": "AMap API কী",
+      "amap-api-key-description": "মানচিত্রের টাইল, স্থান অনুসন্ধান, IP-ভিত্তিক অবস্থান নির্ণয় এবং চীনা ভাষায় রিভার্স জিওকোডিংয়ের জন্য AMap ব্যবহার করুন। OpenStreetMap ব্যবহার করতে খালি রাখুন।"
     },
     "member": {
       "active": "সক্রিয়",

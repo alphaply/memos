@@ -1,14 +1,17 @@
 import type { MaplibreGL } from "leaflet";
 import { useEffect, useRef, useState } from "react";
-import { useMap } from "react-leaflet";
+import { TileLayer, useMap } from "react-leaflet";
 import { useResolvedTheme } from "@/hooks/useResolvedTheme";
 import { isDarkTheme } from "@/utils/theme";
 import { OpenStreetMapTileLayer } from "./map-utils";
+import { useAmapApiKey } from "./useAmapApiKey";
 
 let positronModule: Promise<typeof import("./positron")> | undefined;
 
 /** OpenFreeMap's quiet basemaps: Positron in light themes, its dark counterpart otherwise. */
 const basemapStyle = (dark: boolean) => `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`;
+
+const AMAP_TILE_URL = "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=2&style=8&x={x}&y={y}&z={z}";
 
 interface Props {
   onTileError?: () => void;
@@ -17,13 +20,15 @@ interface Props {
 export function BasemapLayer({ onTileError }: Props) {
   const map = useMap();
   const dark = isDarkTheme(useResolvedTheme());
+  const amapApiKey = useAmapApiKey();
+  const amap = amapApiKey.length > 0;
   const darkRef = useRef(dark);
   darkRef.current = dark;
   const layerRef = useRef<MaplibreGL>(undefined);
   const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
-    if (fallback) return;
+    if (fallback || amap) return;
     let cancelled = false;
     let layer: MaplibreGL | undefined;
     const fail = () => {
@@ -74,12 +79,27 @@ export function BasemapLayer({ onTileError }: Props) {
       layer?.remove();
       layerRef.current = undefined;
     };
-  }, [map, fallback]);
+  }, [map, fallback, amap]);
 
   // A theme change restyles the live map; MapLibre diffs the styles and keeps its context and tiles.
   useEffect(() => {
+    if (amap) return;
     layerRef.current?.getMaplibreMap().setStyle(basemapStyle(dark));
-  }, [dark]);
+  }, [dark, amap]);
+
+  if (amap) {
+    return (
+      <TileLayer
+        url={AMAP_TILE_URL}
+        subdomains="1234"
+        maxZoom={18}
+        minZoom={3}
+        attribution="&copy; 高德地图"
+        className={dark ? "amap-dark-tiles" : undefined}
+        eventHandlers={onTileError ? { tileerror: () => onTileError() } : undefined}
+      />
+    );
+  }
 
   return fallback ? <OpenStreetMapTileLayer eventHandlers={{ tileerror: () => onTileError?.() }} /> : null;
 }

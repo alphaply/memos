@@ -123,4 +123,9 @@
     outline: 2px solid var(--mu-focus);
     outline-offset: 1px;
   }
+
+  /* AMap's raster tiles are bright; invert and rotate the hue to match dark themes. */
+  .amap-dark-tiles {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+  }
 }

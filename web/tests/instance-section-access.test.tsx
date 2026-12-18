@@ -9,6 +9,7 @@ const instance = vi.hoisted(() => ({
   generalSetting: {
     additionalScript: "",
     additionalStyle: "",
+    amapApiKey: "",
     customProfile: undefined,
     disallowChangeNickname: false,
     disallowChangeUsername: false,

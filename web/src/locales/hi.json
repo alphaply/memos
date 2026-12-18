@@ -940,7 +940,9 @@
       "disallow-change-username-description": "यूज़र्स को अपना लॉगिन यूज़रनेम बदलने से रोकें।",
       "disallow-password-auth-description": "यूज़र्स को पासवर्ड लॉगिन के बजाय आइडेंटिटी प्रोवाइडर से साइन इन करने की ज़रूरत है।",
       "disallow-user-registration-description": "नए यूज़र्स को साइन-अप पेज से अकाउंट बनाने से रोकें।",
-      "week-start-day-description": "कैलेंडर-स्टाइल व्यू में दिखाए जाने वाले पहले दिन को कंट्रोल करता है।"
+      "week-start-day-description": "कैलेंडर-स्टाइल व्यू में दिखाए जाने वाले पहले दिन को कंट्रोल करता है।",
+      "amap-api-key": "AMap API कुंजी",
+      "amap-api-key-description": "मैप टाइल, स्थान खोज, IP-आधारित जियोलोकेशन और चीनी में रिवर्स जियोकोडिंग के लिए AMap का उपयोग करें। OpenStreetMap का उपयोग करने के लिए खाली छोड़ें।"
     },
     "webhook": {
       "create-dialog": {
@@ -1392,7 +1394,10 @@
     "location-description": "मानचित्र पर कोई स्थान चुनें या निर्देशांक मैन्युअल रूप से दर्ज करें",
     "latitude": "अक्षांश",
     "longitude": "देशांतर",
-    "place-placeholder": "पहले कोई स्थिति चुनें।"
+    "place-placeholder": "पहले कोई स्थिति चुनें।",
+    "open-in-amap": "AMap में खोलें",
+    "locate-me": "मेरा स्थान खोजें",
+    "search-places": "स्थान खोजें"
   },
   "calendar": {
     "more-memos": "+{{count}} और",

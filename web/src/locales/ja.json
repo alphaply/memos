@@ -634,7 +634,9 @@
       "disallow-user-registration-description": "新しいユーザーがサインアップ ページからアカウントを作成できないようにします。",
       "week-start-day-description": "カレンダー形式のビューに表示される最初の日を制御します。",
       "allow-public-access-description": "サインアウトした訪問者が公開Memoを閲覧できるようにします。この設定が無効になっている場合でも、共有Memoのリンクは引き続き利用可能です。",
-      "allow-public-access": "公開アクセスを許可"
+      "allow-public-access": "公開アクセスを許可",
+      "amap-api-key": "AMap APIキー",
+      "amap-api-key-description": "地図タイル、場所の検索、IP ベースの位置情報、中国語の逆ジオコーディングに AMap を使用します。空欄の場合は OpenStreetMap を使用します。"
     },
     "member": {
       "admin": "管理者",
@@ -1428,7 +1430,10 @@
     "location-description": "地図上で場所を選択するか、座標を手動で入力してください",
     "latitude": "緯度",
     "longitude": "経度",
-    "place-placeholder": "先に位置を選択してください。"
+    "place-placeholder": "先に位置を選択してください。",
+    "open-in-amap": "AMap で開く",
+    "locate-me": "現在地を取得",
+    "search-places": "場所を検索"
   },
   "calendar": {
     "more-memos": "他{{count}}件",

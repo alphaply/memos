@@ -634,7 +634,9 @@
       "disallow-user-registration-description": "Akadályozza meg, hogy új felhasználók fiókot hozzanak létre a regisztrációs oldalon.",
       "week-start-day-description": "A naptár stílusú nézetekben megjelenő első napot szabályozza.",
       "allow-public-access-description": "Engedélyezze a kijelentkezett látogatók számára a nyilvános Memo böngészését. A megosztott Memo linkjei akkor is elérhetők maradnak, ha ez le van tiltva.",
-      "allow-public-access": "Nyilvános hozzáférés engedélyezése"
+      "allow-public-access": "Nyilvános hozzáférés engedélyezése",
+      "amap-api-key": "AMap API-kulcs",
+      "amap-api-key-description": "Az AMap használata a térképi csempékhez, helykereséshez, IP-alapú helymeghatározáshoz és kínai nyelvű fordított geokódoláshoz. Hagyja üresen az OpenStreetMap használatához."
     },
     "member": {
       "admin": "Admin",
@@ -1428,7 +1430,10 @@
     "location-description": "Válassz helyet a térképen, vagy add meg kézzel a koordinátákat",
     "latitude": "Szélesség",
     "longitude": "Hosszúság",
-    "place-placeholder": "Előbb válassz egy pontot."
+    "place-placeholder": "Előbb válassz egy pontot.",
+    "open-in-amap": "Megnyitás az AMap-ben",
+    "locate-me": "Saját helyzetem megkeresése",
+    "search-places": "Helyek keresése"
   },
   "calendar": {
     "more-memos": "+{{count}} további",

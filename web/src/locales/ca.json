@@ -635,7 +635,9 @@
       "disallow-user-registration-description": "Eviteu que els usuaris nous creïn comptes des de la pàgina de registre.",
       "week-start-day-description": "Controla el primer dia que es mostra a les visualitzacions d'estil de calendari.",
       "allow-public-access-description": "Permeteu que els visitants que no han tancat la sessió naveguin pels Memos públics. Els enllaços de Memos compartits romanen disponibles quan això està desactivat.",
-      "allow-public-access": "Permeteu l'accés públic"
+      "allow-public-access": "Permeteu l'accés públic",
+      "amap-api-key": "Clau d'API d'AMap",
+      "amap-api-key-description": "Utilitza AMap per a les rajoles del mapa, la cerca de llocs, la geolocalització per IP i la geocodificació inversa en xinès. Deixa-ho buit per utilitzar OpenStreetMap."
     },
     "member": {
       "admin": "Administrador",
@@ -1432,7 +1434,10 @@
     "location-description": "Selecciona una ubicació al mapa o introdueix les coordenades manualment",
     "latitude": "Latitud",
     "longitude": "Longitud",
-    "place-placeholder": "Primer tria una posició."
+    "place-placeholder": "Primer tria una posició.",
+    "open-in-amap": "Obre a AMap",
+    "locate-me": "Localitza'm",
+    "search-places": "Cerca llocs"
   },
   "calendar": {
     "more-memos": "+{{count}} més",

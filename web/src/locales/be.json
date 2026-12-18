@@ -21,7 +21,10 @@
     "location-description": "Выберыце месца на карце або ўвядзіце каардынаты ўручную",
     "latitude": "Шырата",
     "longitude": "Даўгата",
-    "place-placeholder": "Спачатку выберыце пазіцыю."
+    "place-placeholder": "Спачатку выберыце пазіцыю.",
+    "open-in-amap": "Адкрыць у AMap",
+    "locate-me": "Вызначыць месцазнаходжанне",
+    "search-places": "Пошук месцаў"
   },
   "about": {
     "api-docs": "Дакументацыя API",
@@ -865,7 +868,9 @@
       "saturday": "Субота",
       "sunday": "Нядзеля",
       "week-start-day-description": "Вызначае першы дзень у каляндарных выглядах.",
-      "week-start-day": "Першы дзень тыдня"
+      "week-start-day": "Першы дзень тыдня",
+      "amap-api-key": "Ключ API AMap",
+      "amap-api-key-description": "Выкарыстоўваць AMap для тайлаў карты, пошуку месцаў, геалакацыі па IP і зваротнага геакадавання на кітайскай мове. Пакіньце пустым, каб выкарыстоўваць OpenStreetMap."
     },
     "member": {
       "active": "Актыўны",

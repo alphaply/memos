@@ -940,7 +940,9 @@
       "disallow-change-username-description": "Cegah pengguna mengubah nama pengguna login mereka.",
       "disallow-password-auth-description": "Wajibkan pengguna untuk masuk melalui penyedia identitas, bukan login kata sandi.",
       "disallow-user-registration-description": "Cegah pengguna baru membuat akun dari halaman pendaftaran.",
-      "week-start-day-description": "Mengontrol hari pertama yang ditampilkan dalam tampilan bergaya kalender."
+      "week-start-day-description": "Mengontrol hari pertama yang ditampilkan dalam tampilan bergaya kalender.",
+      "amap-api-key": "Kunci API AMap",
+      "amap-api-key-description": "Gunakan AMap untuk ubin peta, pencarian tempat, geolokasi berbasis IP, dan geocoding terbalik berbahasa Mandarin. Biarkan kosong untuk menggunakan OpenStreetMap."
     },
     "webhook": {
       "create-dialog": {
@@ -1392,7 +1394,10 @@
     "location-description": "Pilih lokasi di peta atau masukkan koordinat secara manual",
     "latitude": "Lintang",
     "longitude": "Bujur",
-    "place-placeholder": "Pilih posisi terlebih dahulu."
+    "place-placeholder": "Pilih posisi terlebih dahulu.",
+    "open-in-amap": "Buka di AMap",
+    "locate-me": "Temukan lokasi saya",
+    "search-places": "Cari tempat"
   },
   "calendar": {
     "more-memos": "+{{count}} lainnya",

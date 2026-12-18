@@ -940,7 +940,9 @@
       "disallow-change-username-description": "사용자가 로그인 사용자 이름을 변경하지 못하도록 합니다.",
       "disallow-password-auth-description": "사용자가 암호 로그인 대신 ID 공급자를 통해 로그인하도록 요구합니다.",
       "disallow-user-registration-description": "신규 사용자가 가입 페이지에서 계정을 만들지 못하도록 합니다.",
-      "week-start-day-description": "캘린더 스타일 보기에서 표시되는 첫 번째 날짜를 제어합니다."
+      "week-start-day-description": "캘린더 스타일 보기에서 표시되는 첫 번째 날짜를 제어합니다.",
+      "amap-api-key": "AMap API 키",
+      "amap-api-key-description": "지도 타일, 장소 검색, IP 기반 위치 확인, 중국어 역지오코딩에 AMap을 사용합니다. 비워 두면 OpenStreetMap을 사용합니다."
     },
     "webhook": {
       "create-dialog": {
@@ -1392,7 +1394,10 @@
     "location-description": "지도에서 위치를 선택하거나 좌표를 직접 입력하세요",
     "latitude": "위도",
     "longitude": "경도",
-    "place-placeholder": "먼저 위치를 선택하세요."
+    "place-placeholder": "먼저 위치를 선택하세요.",
+    "open-in-amap": "AMap에서 열기",
+    "locate-me": "내 위치 찾기",
+    "search-places": "장소 검색"
   },
   "calendar": {
     "more-memos": "{{count}}개 더",

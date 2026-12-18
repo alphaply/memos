@@ -1,7 +1,12 @@
 import { render } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { wgs84ToGcj02 } from "@/components/map/coord";
 import LocationPicker from "@/components/map/LocationPicker";
+
+const mocks = vi.hoisted(() => ({
+  instance: { generalSetting: {} as { amapApiKey?: string } },
+}));
 
 const setView = vi.fn();
 const zoomIn = vi.fn();
@@ -64,6 +69,7 @@ vi.mock("@/components/map/map-utils", () => ({
 }));
 
 vi.mock("@/utils/i18n", () => ({ useTranslate: () => (key: string) => key }));
+vi.mock("@/contexts/InstanceContext", () => ({ useInstance: () => mocks.instance }));
 vi.mock("@/components/map/BasemapLayer", () => ({ BasemapLayer: () => <div data-testid="map-layer" /> }));
 
 describe("LocationPicker", () => {
@@ -99,5 +105,18 @@ describe("LocationPicker", () => {
     expect(getByTestId("marker")).toHaveTextContent("1,2");
     expect(getByTestId("marker")).toHaveAttribute("data-interactive", "false");
     expect(getByTestId("marker")).toHaveAttribute("data-keyboard", "false");
+  });
+
+  it("shows the GCJ-02 marker position in AMap mode while keeping WGS-84 input", () => {
+    mocks.instance.generalSetting = { amapApiKey: "test-key" };
+    const wgs84 = { lat: 39.9042, lng: 116.4074 };
+    const gcj02 = wgs84ToGcj02(wgs84);
+    const view = render(<LocationPicker latlng={wgs84} />);
+
+    expect(view.getByTestId("marker")).toHaveTextContent(`${gcj02.lat},${gcj02.lng}`);
+    expect(view.getByTestId("marker")).not.toHaveTextContent("39.9042,116.4074");
+
+    view.unmount();
+    mocks.instance.generalSetting = {};
   });
 });

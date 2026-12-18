@@ -1,5 +1,5 @@
 import { create } from "@bufbuild/protobuf";
-import { Button, Checkbox, Select } from "@usememos/ui";
+import { Button, Checkbox, Input, Select } from "@usememos/ui";
 import { isEqual } from "lodash-es";
 import { useEffect, useMemo, useState } from "react";
 import { identityProviderServiceClient } from "@/connect";
@@ -128,7 +128,7 @@ const InstanceSection = () => {
       <SettingGroup
         title={t("common.basic")}
         description={t("setting.system.basic-description")}
-        actions={groupChip(generalLocked("customProfile") || generalLocked("weekStartDayOffset"))}
+        actions={groupChip(generalLocked("customProfile") || generalLocked("weekStartDayOffset") || generalLocked("amapApiKey"))}
       >
         <SettingList>
           <SettingListItem label={t("setting.system.server-name")} description={instanceGeneralSetting.customProfile?.title || "Memos"}>
@@ -157,6 +157,17 @@ const InstanceSection = () => {
                 ))}
               </Select.Popup>
             </Select.Root>
+          </SettingListItem>
+
+          <SettingListItem label={t("setting.instance.amap-api-key")} description={t("setting.instance.amap-api-key-description")}>
+            <Input
+              className="w-full max-w-full sm:w-64"
+              type="password"
+              autoComplete="off"
+              value={instanceGeneralSetting.amapApiKey}
+              disabled={generalLocked("amapApiKey")}
+              onChange={(e) => updatePartialSetting({ amapApiKey: e.target.value })}
+            />
           </SettingListItem>
         </SettingList>
       </SettingGroup>

@@ -634,7 +634,9 @@
       "disallow-user-registration-description": "Voorkom dat nieuwe gebruikers accounts aanmaken vanaf de aanmeldingspagina.",
       "week-start-day-description": "Bepaalt de eerste dag die wordt weergegeven in kalenderstijlweergaven.",
       "allow-public-access-description": "Sta bezoekers die niet zijn uitgelogd toe om openbare Memo’s te bekijken. Links naar gedeelde Memo’s blijven beschikbaar wanneer dit is uitgeschakeld.",
-      "allow-public-access": "Openbare toegang toestaan"
+      "allow-public-access": "Openbare toegang toestaan",
+      "amap-api-key": "AMap-API-sleutel",
+      "amap-api-key-description": "Gebruik AMap voor kaarttegels, zoeken naar plaatsen, geolocatie op basis van IP en omgekeerde geocodering in het Chinees. Laat leeg om OpenStreetMap te gebruiken."
     },
     "member": {
       "admin": "Beheerder",
@@ -1428,7 +1430,10 @@
     "location-description": "Selecteer een locatie op de kaart of voer handmatig coördinaten in",
     "latitude": "Breedtegraad",
     "longitude": "Lengtegraad",
-    "place-placeholder": "Kies eerst een positie."
+    "place-placeholder": "Kies eerst een positie.",
+    "open-in-amap": "Openen in AMap",
+    "locate-me": "Mijn locatie vinden",
+    "search-places": "Plaatsen zoeken"
   },
   "calendar": {
     "more-memos": "+{{count}} meer",

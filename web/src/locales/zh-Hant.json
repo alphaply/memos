@@ -804,7 +804,9 @@
       "saturday": "星期六",
       "sunday": "星期日",
       "week-start-day-description": "控制日曆檢視中顯示的每週第一天。",
-      "week-start-day": "每週起始日"
+      "week-start-day": "每週起始日",
+      "amap-api-key": "高德地圖 API Key",
+      "amap-api-key-description": "使用高德地圖提供地圖圖磚、地點搜尋、IP 定位和中文逆地理編碼。留空則使用 OpenStreetMap。"
     },
     "member": {
       "active": "啟用中",
@@ -1470,7 +1472,10 @@
     "location-description": "在地圖上選擇位置，或手動輸入座標",
     "latitude": "緯度",
     "longitude": "經度",
-    "place-placeholder": "請先選擇一個位置。"
+    "place-placeholder": "請先選擇一個位置。",
+    "open-in-amap": "在高德地圖中開啟",
+    "locate-me": "定位目前位置",
+    "search-places": "搜尋地點"
   },
   "welcome": {
     "title": "歡迎使用 Memos",

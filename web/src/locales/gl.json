@@ -634,7 +634,9 @@
       "disallow-user-registration-description": "Evita que os novos usuarios creen contas desde a páxina de rexistro.",
       "week-start-day-description": "Controla o primeiro día que se mostra nas vistas de estilo de calendario.",
       "allow-public-access-description": "Permite que os visitantes que non teñan sesión iniciada exploren os Memos públicos. As ligazóns ás Memos compartidas permanecen dispoñibles cando isto está desactivado.",
-      "allow-public-access": "Permite o acceso público"
+      "allow-public-access": "Permite o acceso público",
+      "amap-api-key": "Chave da API de AMap",
+      "amap-api-key-description": "Usa AMap para as teselas do mapa, a busca de lugares, a xeolocalización por IP e a xeocodificación inversa en chinés. Déixao baleiro para usar OpenStreetMap."
     },
     "member": {
       "admin": "Admin",
@@ -1428,7 +1430,10 @@
     "location-description": "Selecciona unha localización no mapa ou introduce as coordenadas manualmente",
     "latitude": "Latitude",
     "longitude": "Lonxitude",
-    "place-placeholder": "Primeiro escolle unha posición."
+    "place-placeholder": "Primeiro escolle unha posición.",
+    "open-in-amap": "Abrir en AMap",
+    "locate-me": "Localizarme",
+    "search-places": "Buscar lugares"
   },
   "calendar": {
     "more-memos": "+{{count}} máis",

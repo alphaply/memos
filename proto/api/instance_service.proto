@@ -261,6 +261,10 @@ message InstanceSetting {
     // Custom JavaScript injected into the web app.
     string additional_script = 8;
 
+    // Optional AMap Web Service API key. When set, the web app uses AMap for domestic map tiles,
+    // POI search, IP-based city-level geolocation, and reverse geocoding.
+    string amap_api_key = 9 [(google.api.field_behavior) = OPTIONAL];
+
     // CustomProfile is the instance branding.
     message CustomProfile {
       // The instance title.

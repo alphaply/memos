@@ -763,7 +763,9 @@
       "week-start-day-description": "Juhib esimest kalendrilaadsetes vaadetes kuvatavat päeva.",
       "week-start-day": "Nädala alguspäev",
       "allow-public-access-description": "Lubage väljalogitud külastajatel sirvida avalikke Memo. Jagatud Memo lingid jäävad kättesaadavaks, kui see on keelatud.",
-      "allow-public-access": "Lubage avalik juurdepääs"
+      "allow-public-access": "Lubage avalik juurdepääs",
+      "amap-api-key": "AMap API võti",
+      "amap-api-key-description": "Kasuta AMap'i kaardiplaatide, kohtade otsimise, IP-põhise asukoha määramise ja hiinakeelse pöördgeokodeerimise jaoks. OpenStreetMapi kasutamiseks jätke tühjaks."
     },
     "member": {
       "active": "Aktiivne",
@@ -1428,7 +1430,10 @@
     "location-description": "Valige kaardil asukoht või sisestage koordinaadid käsitsi",
     "latitude": "Laiuskraad",
     "longitude": "Pikkuskraad",
-    "place-placeholder": "Valige kõigepealt asukoht."
+    "place-placeholder": "Valige kõigepealt asukoht.",
+    "open-in-amap": "Ava AMapis",
+    "locate-me": "Leia minu asukoht",
+    "search-places": "Otsi kohti"
   },
   "calendar": {
     "more-memos": "+{{count}} veel",

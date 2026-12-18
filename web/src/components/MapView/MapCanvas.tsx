@@ -7,7 +7,9 @@ import { MapContainer, Marker, useMapEvents } from "react-leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
 import { getLocationDisplayText } from "@/components/MemoMetadata/Location/locationHelpers";
 import { BasemapLayer } from "@/components/map/BasemapLayer";
+import { gcj02ToWgs84, wgs84ToGcj02 } from "@/components/map/coord";
 import { createMarkerIcon, MinimalAttributionControl } from "@/components/map/map-utils";
+import { useAmapApiKey } from "@/components/map/useAmapApiKey";
 import UserAvatar from "@/components/UserAvatar";
 import { cn } from "@/lib/utils";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
@@ -65,22 +67,35 @@ const createFaceIcon = (face: Exclude<MapPinFace, { kind: "dot" }>, selected: bo
 const faceKey = (face: MapPinFace): string =>
   face.kind === "photo" ? `photo:${face.url}` : face.kind === "author" ? `author:${face.avatarUrl ?? ""}:${face.name ?? ""}` : "dot";
 
-export function fitMemos(map: L.Map, memos: Memo[]) {
+export function fitMemos(map: L.Map, memos: Memo[], amap = false) {
   if (memos.length)
-    map.fitBounds(L.latLngBounds(memos.map((memo) => [memo.location!.latitude, memo.location!.longitude])), {
-      padding: [64, 96],
-      maxZoom: 15,
-    });
+    map.fitBounds(
+      L.latLngBounds(
+        memos.map((memo) => {
+          const location = {
+            lat: memo.location!.latitude,
+            lng: memo.location!.longitude,
+          };
+          const point = amap ? wgs84ToGcj02(location) : location;
+          return [point.lat, point.lng];
+        }),
+      ),
+      {
+        padding: [64, 96],
+        maxZoom: 15,
+      },
+    );
 }
 
-function MapBehavior(props: Props) {
+function MapBehavior(props: Props & { amap: boolean }) {
   const latest = useRef(props);
   latest.current = props;
   const initialFit = useRef(Boolean(props.viewport));
   const map = useMapEvents({
     moveend: () => {
       const center = map.getCenter().wrap();
-      latest.current.onMove({ lat: center.lat, lng: center.lng, zoom: map.getZoom() });
+      const point = latest.current.amap ? gcj02ToWgs84({ lat: center.lat, lng: center.lng }) : { lat: center.lat, lng: center.lng };
+      latest.current.onMove({ lat: point.lat, lng: point.lng, zoom: map.getZoom() });
     },
     click: () => latest.current.onDismiss(),
   });
@@ -96,22 +111,25 @@ function MapBehavior(props: Props) {
   useEffect(() => {
     const viewport = props.viewport;
     if (!viewport) return;
+    const target = props.amap ? wgs84ToGcj02({ lat: viewport.lat, lng: viewport.lng }) : viewport;
     const center = map.getCenter().wrap();
-    if (Math.abs(center.lat - viewport.lat) > 0.00002 || Math.abs(center.lng - viewport.lng) > 0.00002 || map.getZoom() !== viewport.zoom) {
-      map.setView([viewport.lat, viewport.lng], viewport.zoom, { animate: false });
+    if (Math.abs(center.lat - target.lat) > 0.00002 || Math.abs(center.lng - target.lng) > 0.00002 || map.getZoom() !== viewport.zoom) {
+      map.setView([target.lat, target.lng], viewport.zoom, { animate: false });
     }
-  }, [map, props.viewport?.lat, props.viewport?.lng, props.viewport?.zoom]);
+  }, [map, props.viewport?.lat, props.viewport?.lng, props.viewport?.zoom, props.amap]);
   useEffect(() => {
     if (!props.complete || initialFit.current) return;
     initialFit.current = true;
-    fitMemos(map, props.memos);
-  }, [map, props.complete, props.memos]);
+    fitMemos(map, props.memos, props.amap);
+  }, [map, props.complete, props.memos, props.amap]);
   const selectedName = props.selected[0];
   const selectedLocation = props.memos.find((item) => item.name === selectedName)?.location;
   useEffect(() => {
     if (!selectedLocation || !props.panelSize.width) return;
-    const point = map.latLngToContainerPoint([selectedLocation.latitude, selectedLocation.longitude]);
-    const offset = revealOffset(point, map.getSize(), props.panelSize, props.desktop);
+    const location = { lat: selectedLocation.latitude, lng: selectedLocation.longitude };
+    const point = props.amap ? wgs84ToGcj02(location) : location;
+    const projected = map.latLngToContainerPoint([point.lat, point.lng]);
+    const offset = revealOffset(projected, map.getSize(), props.panelSize, props.desktop);
     if (offset[0] || offset[1]) map.panBy(offset, { animate: false });
   }, [
     map,
@@ -121,11 +139,12 @@ function MapBehavior(props: Props) {
     props.desktop,
     selectedLocation?.latitude,
     selectedLocation?.longitude,
+    props.amap,
   ]);
   return null;
 }
 
-function Markers({ memos, pins, selected, onSelect }: Pick<Props, "memos" | "pins" | "selected" | "onSelect">) {
+function Markers({ memos, pins, selected, onSelect, amap }: Pick<Props, "memos" | "pins" | "selected" | "onSelect"> & { amap: boolean }) {
   const names = useRef(new WeakMap<L.Marker, string>());
   const markers = useRef(new Map<string, L.Marker>());
   const selection = useMemo(() => new Set(selected), [selected]);
@@ -134,14 +153,19 @@ function Markers({ memos, pins, selected, onSelect }: Pick<Props, "memos" | "pin
     () =>
       memos.map((memo) => {
         const pin = pins.get(memo.name);
+        const location = {
+          lat: memo.location!.latitude,
+          lng: memo.location!.longitude,
+        };
+        const point = amap ? wgs84ToGcj02(location) : location;
         return {
           memo,
-          position: [memo.location!.latitude, memo.location!.longitude] as [number, number],
+          position: [point.lat, point.lng] as [number, number],
           face: pin?.face ?? { kind: "dot" as const },
           label: pin?.label ?? getLocationDisplayText(memo.location!),
         };
       }),
-    [memos, pins],
+    [memos, pins, amap],
   );
   // One icon per face and state, so a selection change swaps two icons rather than rebuilding every pin.
   const icons = useRef(new Map<string, L.DivIcon>());
@@ -220,10 +244,16 @@ function Markers({ memos, pins, selected, onSelect }: Pick<Props, "memos" | "pin
 }
 
 export function MapCanvas(props: Props) {
+  const amap = useAmapApiKey().length > 0;
   const initial = useRef(props.viewport);
+  const initialCenter = initial.current
+    ? amap
+      ? wgs84ToGcj02({ lat: initial.current.lat, lng: initial.current.lng })
+      : initial.current
+    : { lat: 20, lng: 0 };
   return (
     <MapContainer
-      center={[initial.current?.lat ?? 20, initial.current?.lng ?? 0]}
+      center={[initialCenter.lat, initialCenter.lng]}
       zoom={initial.current?.zoom ?? 2}
       maxZoom={19}
       minZoom={0}
@@ -233,8 +263,8 @@ export function MapCanvas(props: Props) {
     >
       <BasemapLayer onTileError={props.onTileError} />
       <MinimalAttributionControl />
-      <MapBehavior {...props} />
-      <Markers memos={props.memos} pins={props.pins} selected={props.selected} onSelect={props.onSelect} />
+      <MapBehavior {...props} amap={amap} />
+      <Markers memos={props.memos} pins={props.pins} selected={props.selected} onSelect={props.onSelect} amap={amap} />
     </MapContainer>
   );
 }

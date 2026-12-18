@@ -21,7 +21,10 @@
     "location-description": "Select a location on the map or enter coordinates manually",
     "latitude": "Latitude",
     "longitude": "Longitude",
-    "place-placeholder": "Choose a position first."
+    "place-placeholder": "Choose a position first.",
+    "open-in-amap": "Open in AMap",
+    "locate-me": "Locate me",
+    "search-places": "Search places"
   },
   "about": {
     "api-docs": "API docs",
@@ -859,7 +862,9 @@
       "saturday": "Saturday",
       "sunday": "Sunday",
       "week-start-day-description": "Controls the first day shown in calendar-style views.",
-      "week-start-day": "First day of the week"
+      "week-start-day": "First day of the week",
+      "amap-api-key": "AMap API key",
+      "amap-api-key-description": "Use AMap for map tiles, place search, IP-based geolocation, and Chinese reverse geocoding. Leave empty to use OpenStreetMap."
     },
     "member": {
       "active": "Active",

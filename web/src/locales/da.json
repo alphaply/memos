@@ -763,7 +763,9 @@
       "week-start-day-description": "Styrer den første dag vist i kalenderlignende visninger.",
       "week-start-day": "Ugens startdag",
       "allow-public-access-description": "Tillad udloggede besøgende at gennemse offentlige Memos. Delte notatlinks forbliver tilgængelige, når dette er deaktiveret.",
-      "allow-public-access": "Tillad offentlig adgang"
+      "allow-public-access": "Tillad offentlig adgang",
+      "amap-api-key": "AMap API-nøgle",
+      "amap-api-key-description": "Brug AMap til kortfliser, søgning efter steder, IP-baseret geolokalisering og omvendt geokodning på kinesisk. Lad feltet være tomt for at bruge OpenStreetMap."
     },
     "member": {
       "active": "Aktiv",
@@ -1428,7 +1430,10 @@
     "location-description": "Vælg en placering på kortet, eller indtast koordinater manuelt",
     "latitude": "Breddegrad",
     "longitude": "Længdegrad",
-    "place-placeholder": "Vælg først en position."
+    "place-placeholder": "Vælg først en position.",
+    "open-in-amap": "Åbn i AMap",
+    "locate-me": "Find min placering",
+    "search-places": "Søg efter steder"
   },
   "calendar": {
     "more-memos": "+{{count}} mere",

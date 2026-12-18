@@ -765,7 +765,9 @@
       "week-start-day-description": "Controlează prima zi afișată în vizualizări în stil calendar.",
       "week-start-day": "Ziua începerii săptămânii",
       "allow-public-access-description": "Permiteți vizitatorilor deconectați să răsfoiască Memo-uri publice. Linkurile către Memo-uri partajate rămân disponibile atunci când această opțiune este dezactivată.",
-      "allow-public-access": "Permiteți accesul public"
+      "allow-public-access": "Permiteți accesul public",
+      "amap-api-key": "Cheie API AMap",
+      "amap-api-key-description": "Folosiți AMap pentru piesele hărții, căutarea locurilor, geolocalizarea bazată pe IP și geocodificarea inversă în limba chineză. Lăsați necompletat pentru a folosi OpenStreetMap."
     },
     "member": {
       "active": "Activ",
@@ -1432,7 +1434,10 @@
     "location-description": "Selectați o locație pe hartă sau introduceți manual coordonatele",
     "latitude": "Latitudine",
     "longitude": "Longitudine",
-    "place-placeholder": "Alegeți mai întâi o poziție."
+    "place-placeholder": "Alegeți mai întâi o poziție.",
+    "open-in-amap": "Deschideți în AMap",
+    "locate-me": "Localizați-mă",
+    "search-places": "Căutați locuri"
   },
   "calendar": {
     "more-memos": "încă {{count}}",

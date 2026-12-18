@@ -170,6 +170,7 @@ func generalSettingFromStore(setting *storepb.InstanceGeneralSetting) *apipb.Ins
 		WeekStartDayOffset:       setting.WeekStartDayOffset,
 		DisallowChangeUsername:   setting.DisallowChangeUsername,
 		DisallowChangeNickname:   setting.DisallowChangeNickname,
+		AmapApiKey:               setting.AmapApiKey,
 	}
 	if setting.CustomProfile != nil {
 		generalSetting.CustomProfile = &apipb.InstanceSetting_GeneralSetting_CustomProfile{
@@ -193,6 +194,7 @@ func generalSettingToStore(setting *apipb.InstanceSetting_GeneralSetting) *store
 		WeekStartDayOffset:       setting.WeekStartDayOffset,
 		DisallowChangeUsername:   setting.DisallowChangeUsername,
 		DisallowChangeNickname:   setting.DisallowChangeNickname,
+		AmapApiKey:               setting.AmapApiKey,
 	}
 	if setting.CustomProfile != nil {
 		generalSetting.CustomProfile = &storepb.InstanceCustomProfile{

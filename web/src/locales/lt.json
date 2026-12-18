@@ -767,7 +767,9 @@
       "week-start-day-description": "Valdo pirmą dieną, rodomą kalendoriaus stiliaus rodiniuose.",
       "week-start-day": "Savaitės pradžios diena",
       "allow-public-access-description": "Leiskite atsijungusiems lankytojams naršyti viešus Memo. Bendrinamų Memo nuorodos lieka pasiekiamos, kai ši funkcija išjungta.",
-      "allow-public-access": "Leisti viešą prieigą"
+      "allow-public-access": "Leisti viešą prieigą",
+      "amap-api-key": "AMap API raktas",
+      "amap-api-key-description": "Naudokite AMap žemėlapio plytelėms, vietų paieškai, geolokacijai pagal IP ir atvirkštiniam geokodavimui kinų kalba. Palikite tuščią, kad naudotumėte OpenStreetMap."
     },
     "member": {
       "active": "Aktyvus",
@@ -1436,7 +1438,10 @@
     "location-description": "Pasirinkite vietą žemėlapyje arba įveskite koordinates rankiniu būdu",
     "latitude": "Platuma",
     "longitude": "Ilguma",
-    "place-placeholder": "Pirmiausia pasirinkite tašką."
+    "place-placeholder": "Pirmiausia pasirinkite tašką.",
+    "open-in-amap": "Atidaryti AMap",
+    "locate-me": "Rasti mano vietą",
+    "search-places": "Ieškoti vietų"
   },
   "calendar": {
     "more-memos": "dar {{count}}",

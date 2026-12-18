@@ -634,7 +634,9 @@
       "disallow-user-registration-description": "Hindre nye brukere fra å opprette kontoer fra registreringssiden.",
       "week-start-day-description": "Styrer den første dagen som vises i kalenderstil.",
       "allow-public-access-description": "Tillat avloggede besøkende å bla gjennom offentlige Memo. Delte notatlenker forblir tilgjengelige når dette er deaktivert.",
-      "allow-public-access": "Tillat offentlig tilgang"
+      "allow-public-access": "Tillat offentlig tilgang",
+      "amap-api-key": "AMap API-nøkkel",
+      "amap-api-key-description": "Bruk AMap til kartfliser, stedsøk, IP-basert geolokasjon og omvendt geokoding på kinesisk. La feltet stå tomt for å bruke OpenStreetMap."
     },
     "member": {
       "admin": "Administrator",
@@ -1428,7 +1430,10 @@
     "location-description": "Velg en plassering på kartet eller skriv inn koordinater manuelt",
     "latitude": "Breddegrad",
     "longitude": "Lengdegrad",
-    "place-placeholder": "Velg et punkt først."
+    "place-placeholder": "Velg et punkt først.",
+    "open-in-amap": "Åpne i AMap",
+    "locate-me": "Finn min posisjon",
+    "search-places": "Søk etter steder"
   },
   "calendar": {
     "more-memos": "+{{count}} til",

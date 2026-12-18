@@ -798,7 +798,9 @@
       "week-start-day-description": "שולט ביום הראשון שמוצג בתצוגות בסגנון לוח שנה.",
       "week-start-day": "יום תחילת השבוע",
       "allow-public-access-description": "אפשר למבקרים שאינם מחוברים לעיין ב־Memo ציבוריים. קישורי Memo משותפים נשארים זמינים כאשר אפשרות זו מושבתת.",
-      "allow-public-access": "אפשר גישה ציבורית"
+      "allow-public-access": "אפשר גישה ציבורית",
+      "amap-api-key": "מפתח API של AMap",
+      "amap-api-key-description": "השתמשו ב-AMap לאריחי המפה, חיפוש מקומות, איתור מיקום לפי IP וקידוד גאוגרפי הפוך בסינית. השאירו ריק כדי להשתמש ב-OpenStreetMap."
     },
     "member": {
       "active": "פעיל",
@@ -1432,7 +1434,10 @@
     "location-description": "בחרו מיקום במפה או הזינו קואורדינטות ידנית",
     "latitude": "קו רוחב",
     "longitude": "קו אורך",
-    "place-placeholder": "בחרו נקודה תחילה."
+    "place-placeholder": "בחרו נקודה תחילה.",
+    "open-in-amap": "פתיחה ב-AMap",
+    "locate-me": "אתר אותי",
+    "search-places": "חיפוש מקומות"
   },
   "calendar": {
     "more-memos": "עוד {{count}}",

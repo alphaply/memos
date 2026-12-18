@@ -27,6 +27,7 @@ vi.mock("react-leaflet", () => ({
   useMapEvents: () => map,
 }));
 vi.mock("react-leaflet-cluster", () => ({ default: ({ children }: { children: ReactNode }) => children }));
+vi.mock("@/contexts/InstanceContext", () => ({ useInstance: () => ({ generalSetting: {} }) }));
 vi.mock("@/components/map/map-utils", () => ({
   createMarkerIcon: () => ({ options: {} }),
   MinimalAttributionControl: () => null,

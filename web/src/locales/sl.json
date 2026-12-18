@@ -636,7 +636,9 @@
       "disallow-user-registration-description": "Preprečite novim uporabnikom ustvarjanje računov na strani za prijavo.",
       "week-start-day-description": "Nadzira prvi dan, prikazan v pogledih v slogu koledarja.",
       "allow-public-access-description": "Dovoli odjavljenim obiskovalcem brskanje po javnih Memo. Povezave do skupnih Memo ostanejo na voljo, tudi če je to onemogočeno.",
-      "allow-public-access": "Dovoli javni dostop"
+      "allow-public-access": "Dovoli javni dostop",
+      "amap-api-key": "Ključ API AMap",
+      "amap-api-key-description": "Uporabite AMap za ploščice zemljevida, iskanje krajev, geolokacijo po IP in povratno geokodiranje v kitajščini. Pustite prazno za uporabo OpenStreetMap."
     },
     "member": {
       "admin": "Admin",
@@ -1436,7 +1438,10 @@
     "location-description": "Izberite lokacijo na zemljevidu ali ročno vnesite koordinate",
     "latitude": "Zemljepisna širina",
     "longitude": "Zemljepisna dolžina",
-    "place-placeholder": "Najprej izberite položaj."
+    "place-placeholder": "Najprej izberite položaj.",
+    "open-in-amap": "Odpri v AMap",
+    "locate-me": "Poišči mojo lokacijo",
+    "search-places": "Iskanje krajev"
   },
   "calendar": {
     "more-memos": "še {{count}}",

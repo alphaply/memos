@@ -765,7 +765,9 @@
       "week-start-day-description": "Kontrolē pirmo dienu, kas tiek rādīta kalendāra stila skatos.",
       "week-start-day": "Nedēļas sākuma diena",
       "allow-public-access-description": "Atļaujiet apmeklētājiem, kas nav pierakstījušies, pārlūkot publiskas Memo. Koplietotās Memo saites paliek pieejamas, kad šī funkcija ir atspējota.",
-      "allow-public-access": "Atļaut publisku piekļuvi"
+      "allow-public-access": "Atļaut publisku piekļuvi",
+      "amap-api-key": "AMap API atslēga",
+      "amap-api-key-description": "Izmantojiet AMap kartes flīzēm, vietu meklēšanai, ģeolokācijai pēc IP un apgrieztajai ģeokodēšanai ķīniešu valodā. Atstājiet tukšu, lai izmantotu OpenStreetMap."
     },
     "member": {
       "active": "Aktīvs",
@@ -1432,7 +1434,10 @@
     "location-description": "Atlasiet atrašanās vietu kartē vai ievadiet koordinātas manuāli",
     "latitude": "Platums",
     "longitude": "Garums",
-    "place-placeholder": "Vispirms izvēlieties punktu."
+    "place-placeholder": "Vispirms izvēlieties punktu.",
+    "open-in-amap": "Atvērt AMap",
+    "locate-me": "Atrast manu atrašanās vietu",
+    "search-places": "Meklēt vietas"
   },
   "calendar": {
     "more-memos": "vēl {{count}}",

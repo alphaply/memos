@@ -940,7 +940,9 @@
       "disallow-change-username-description": "Ngăn người dùng thay đổi tên người dùng đăng nhập của họ.",
       "disallow-password-auth-description": "Yêu cầu người dùng đăng nhập thông qua nhà cung cấp danh tính thay vì đăng nhập bằng mật khẩu.",
       "disallow-user-registration-description": "Ngăn người dùng mới tạo tài khoản từ trang đăng ký.",
-      "week-start-day-description": "Kiểm soát ngày đầu tiên được hiển thị trong chế độ xem kiểu lịch."
+      "week-start-day-description": "Kiểm soát ngày đầu tiên được hiển thị trong chế độ xem kiểu lịch.",
+      "amap-api-key": "Khóa API AMap",
+      "amap-api-key-description": "Dùng AMap cho các ô bản đồ, tìm kiếm địa điểm, định vị theo IP và mã hóa địa lý ngược bằng tiếng Trung. Để trống để dùng OpenStreetMap."
     },
     "webhook": {
       "create-dialog": {
@@ -1392,7 +1394,10 @@
     "location-description": "Chọn một vị trí trên bản đồ hoặc nhập tọa độ thủ công",
     "latitude": "Vĩ độ",
     "longitude": "Kinh độ",
-    "place-placeholder": "Hãy chọn một vị trí trước."
+    "place-placeholder": "Hãy chọn một vị trí trước.",
+    "open-in-amap": "Mở trong AMap",
+    "locate-me": "Định vị tôi",
+    "search-places": "Tìm địa điểm"
   },
   "calendar": {
     "more-memos": "{{count}} mục nữa",

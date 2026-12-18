@@ -940,7 +940,9 @@
       "disallow-change-username-description": "वापरकर्त्यांना त्यांचे लॉगिन युझरनेम बदलण्यापासून प्रतिबंधित करा.",
       "disallow-password-auth-description": "वापरकर्त्यांना पासवर्ड लॉगिनऐवजी आयडेंटिटी प्रोव्हायडरद्वारे साइन इन करणे आवश्यक करा.",
       "disallow-user-registration-description": "नवीन वापरकर्त्यांना साइन-अप पेजवरून खाती तयार करण्यापासून प्रतिबंधित करा.",
-      "week-start-day-description": "कॅलेंडर-शैलीतील दृश्यांमध्ये दर्शविल्या जाणाऱ्या पहिल्या दिवसावर नियंत्रण ठेवते."
+      "week-start-day-description": "कॅलेंडर-शैलीतील दृश्यांमध्ये दर्शविल्या जाणाऱ्या पहिल्या दिवसावर नियंत्रण ठेवते.",
+      "amap-api-key": "AMap API की",
+      "amap-api-key-description": "नकाशा टाइल्स, स्थान शोध, IP-आधारित भौगोलिक स्थान आणि चिनी भाषेतील रिव्हर्स जिओकोडिंगसाठी AMap वापरा. OpenStreetMap वापरण्यासाठी रिक्त सोडा."
     },
     "webhook": {
       "create-dialog": {
@@ -1392,7 +1394,10 @@
     "location-description": "नकाशावर स्थान निवडा किंवा निर्देशांक स्वतः टाका",
     "latitude": "अक्षांश",
     "longitude": "रेखांश",
-    "place-placeholder": "आधी एक ठिकाण निवडा."
+    "place-placeholder": "आधी एक ठिकाण निवडा.",
+    "open-in-amap": "AMap मध्ये उघडा",
+    "locate-me": "माझे स्थान शोधा",
+    "search-places": "स्थान शोधा"
   },
   "calendar": {
     "more-memos": "आणखी {{count}}",

@@ -21,7 +21,10 @@
     "location-description": "Xəritədə məkan seçin və ya koordinatları əl ilə daxil edin",
     "latitude": "En dairəsi",
     "longitude": "Uzunluq dairəsi",
-    "place-placeholder": "Əvvəlcə mövqe seçin."
+    "place-placeholder": "Əvvəlcə mövqe seçin.",
+    "open-in-amap": "AMap-də aç",
+    "locate-me": "Məni tap",
+    "search-places": "Yerləri axtar"
   },
   "about": {
     "api-docs": "API sənədləri",
@@ -859,7 +862,9 @@
       "saturday": "Şənbə",
       "sunday": "Bazar",
       "week-start-day-description": "Təqvim tipli görünüşlərdə göstərilən ilk günü müəyyən edir.",
-      "week-start-day": "Həftənin başlanğıc günü"
+      "week-start-day": "Həftənin başlanğıc günü",
+      "amap-api-key": "AMap API açarı",
+      "amap-api-key-description": "Xəritə plitələri, yer axtarışı, IP ilə geolokasiya və Çin dilində tərs geokodlaşdırma üçün AMap-dan istifadə edin. OpenStreetMap-dan istifadə etmək üçün boş saxlayın."
     },
     "member": {
       "active": "Aktiv",

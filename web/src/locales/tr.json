@@ -21,7 +21,10 @@
     "location-description": "Haritadan bir nokta seç ya da koordinatları elle gir",
     "latitude": "Enlem",
     "longitude": "Boylam",
-    "place-placeholder": "Önce bir konum seç."
+    "place-placeholder": "Önce bir konum seç.",
+    "open-in-amap": "AMap'te aç",
+    "locate-me": "Konumumu bul",
+    "search-places": "Yer ara"
   },
   "about": {
     "api-docs": "API Belgeleri",
@@ -697,7 +700,9 @@
       "disallow-change-username-description": "Kullanıcıların giriş yaptıkları kullanıcı adını değiştirmesini engelle.",
       "disallow-password-auth-description": "Kullanıcıları şifreyle giriş yapmak yerine bir kimlik sağlayıcı üzerinden oturum açmaya zorunlu tut.",
       "disallow-user-registration-description": "Kayıt sayfasından yeni hesap oluşturulmasını engelle.",
-      "week-start-day-description": "Takvim görünümlerinde haftanın hangi günle başlayacağını belirler."
+      "week-start-day-description": "Takvim görünümlerinde haftanın hangi günle başlayacağını belirler.",
+      "amap-api-key": "AMap API anahtarı",
+      "amap-api-key-description": "Harita döşemeleri, yer arama, IP tabanlı konum belirleme ve Çince ters jeokodlama için AMap'i kullanın. OpenStreetMap kullanmak için boş bırakın."
     },
     "member": {
       "admin": "Yönetici",

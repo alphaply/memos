@@ -4340,6 +4340,11 @@ components:
                 additionalScript:
                     type: string
                     description: Custom JavaScript injected into the web app.
+                amapApiKey:
+                    type: string
+                    description: |-
+                        Optional AMap Web Service API key. When set, the web app uses AMap for domestic map tiles,
+                         POI search, IP-based city-level geolocation, and reverse geocoding.
             description: GeneralSetting is the general instance configuration.
         InstanceSetting_NotificationSetting:
             type: object

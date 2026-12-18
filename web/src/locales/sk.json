@@ -767,7 +767,9 @@
       "week-start-day-description": "Ovláda prvý deň zobrazený v zobrazeniach v štýle kalendára.",
       "week-start-day": "Deň začiatku týždňa",
       "allow-public-access-description": "Povoliť odhláseným návštevníkom prezerať si verejné Memo. Odkazy na zdieľané Memo zostávajú k dispozícii, aj keď je táto funkcia vypnutá.",
-      "allow-public-access": "Povoliť verejný prístup"
+      "allow-public-access": "Povoliť verejný prístup",
+      "amap-api-key": "API kľúč AMap",
+      "amap-api-key-description": "Používať AMap pre mapové dlaždice, vyhľadávanie miest, geolokáciu podľa IP a reverzné geokódovanie v čínštine. Ponechajte prázdne pre použitie OpenStreetMap."
     },
     "member": {
       "active": "Aktívne",
@@ -1436,7 +1438,10 @@
     "location-description": "Vyberte polohu na mape alebo zadajte súradnice ručne",
     "latitude": "Zemepisná šírka",
     "longitude": "Zemepisná dĺžka",
-    "place-placeholder": "Najprv vyberte polohu."
+    "place-placeholder": "Najprv vyberte polohu.",
+    "open-in-amap": "Otvoriť v AMap",
+    "locate-me": "Nájsť moju polohu",
+    "search-places": "Hľadať miesta"
   },
   "calendar": {
     "more-memos": "ešte {{count}}",

@@ -940,7 +940,9 @@
       "disallow-change-username-description": "از تغییر نام کاربری ورود کاربران جلوگیری کنید.",
       "disallow-password-auth-description": "کاربران را ملزم کنید که به جای ورود با رمز عبور، از طریق یک ارائه‌دهنده هویت وارد سیستم شوند.",
       "disallow-user-registration-description": "از ایجاد حساب کاربری توسط کاربران جدید از صفحه ثبت‌نام جلوگیری کنید.",
-      "week-start-day-description": "اولین روزی که در نماهای تقویم مانند نشان داده می‌شود را کنترل می‌کند."
+      "week-start-day-description": "اولین روزی که در نماهای تقویم مانند نشان داده می‌شود را کنترل می‌کند.",
+      "amap-api-key": "کلید API AMap",
+      "amap-api-key-description": "از AMap برای کاشی‌های نقشه، جستجوی مکان‌ها، تعیین موقعیت بر اساس IP و کدگذاری معکوس جغرافیایی چینی استفاده کنید. برای استفاده از OpenStreetMap خالی بگذارید."
     },
     "webhook": {
       "create-dialog": {
@@ -1392,7 +1394,10 @@
     "location-description": "مکانی را روی نقشه انتخاب کنید یا مختصات را دستی وارد کنید",
     "latitude": "عرض جغرافیایی",
     "longitude": "طول جغرافیایی",
-    "place-placeholder": "ابتدا یک موقعیت انتخاب کنید."
+    "place-placeholder": "ابتدا یک موقعیت انتخاب کنید.",
+    "open-in-amap": "باز کردن در AMap",
+    "locate-me": "موقعیت من را پیدا کن",
+    "search-places": "جستجوی مکان‌ها"
   },
   "calendar": {
     "more-memos": "+{{count}} مورد دیگر",

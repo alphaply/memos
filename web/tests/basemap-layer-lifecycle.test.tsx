@@ -7,6 +7,7 @@ import { expect, it, vi } from "vitest";
 import { BasemapLayer } from "@/components/map/BasemapLayer";
 
 vi.mock("@/hooks/useResolvedTheme", () => ({ useResolvedTheme: () => "default" }));
+vi.mock("@/contexts/InstanceContext", () => ({ useInstance: () => ({ generalSetting: {} }) }));
 
 it("unregisters a failed WebGL layer before leaving the fallback map", async () => {
   const getContext = vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);

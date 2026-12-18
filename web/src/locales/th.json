@@ -940,7 +940,9 @@
       "disallow-change-username-description": "ป้องกันไม่ให้ผู้ใช้เปลี่ยนชื่อผู้ใช้ในการเข้าสู่ระบบ",
       "disallow-password-auth-description": "กำหนดให้ผู้ใช้ลงชื่อเข้าใช้ผ่านผู้ให้บริการข้อมูลประจำตัวแทนการเข้าสู่ระบบด้วยรหัสผ่าน",
       "disallow-user-registration-description": "ป้องกันไม่ให้ผู้ใช้ใหม่สร้างบัญชีจากหน้าลงทะเบียน",
-      "week-start-day-description": "ควบคุมวันแรกที่แสดงในมุมมองแบบปฏิทิน"
+      "week-start-day-description": "ควบคุมวันแรกที่แสดงในมุมมองแบบปฏิทิน",
+      "amap-api-key": "คีย์ API ของ AMap",
+      "amap-api-key-description": "ใช้ AMap สำหรับไทล์แผนที่ การค้นหาสถานที่ การระบุตำแหน่งตาม IP และการแปลงพิกัดกลับเป็นที่อยู่ภาษาจีน เว้นว่างไว้เพื่อใช้ OpenStreetMap"
     },
     "webhook": {
       "create-dialog": {
@@ -1392,7 +1394,10 @@
     "location-description": "เลือกตำแหน่งบนแผนที่หรือป้อนพิกัดด้วยตนเอง",
     "latitude": "ละติจูด",
     "longitude": "ลองจิจูด",
-    "place-placeholder": "เลือกตำแหน่งก่อน"
+    "place-placeholder": "เลือกตำแหน่งก่อน",
+    "open-in-amap": "เปิดใน AMap",
+    "locate-me": "ค้นหาตำแหน่งของฉัน",
+    "search-places": "ค้นหาสถานที่"
   },
   "calendar": {
     "more-memos": "อีก {{count}} รายการ",

@@ -1,14 +1,16 @@
 import L, { LatLng } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { ExternalLinkIcon, MinusIcon, PlusIcon } from "lucide-react";
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MapContainer, Marker, useMap, useMapEvents } from "react-leaflet";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
 import { BasemapLayer } from "./BasemapLayer";
+import { gcj02ToWgs84, wgs84ToGcj02 } from "./coord";
 import { defaultMarkerIcon, MinimalAttributionControl } from "./map-utils";
 import type { MapPoint } from "./types";
+import { useAmapApiKey } from "./useAmapApiKey";
 
 const toLatLng = (point: MapPoint): LatLng => new LatLng(point.lat, point.lng);
 const fromLatLng = (latlng: LatLng): MapPoint => ({ lat: latlng.lat, lng: latlng.lng });
@@ -16,10 +18,11 @@ const fromLatLng = (latlng: LatLng): MapPoint => ({ lat: latlng.lat, lng: latlng
 interface LocationMarkerProps {
   position: LatLng | undefined;
   onChange: (position: MapPoint) => void;
+  toMapPoint: (latlng: LatLng) => MapPoint;
   readonly?: boolean;
 }
 
-const LocationMarker = ({ position: initialPosition, onChange, readonly: readOnly }: LocationMarkerProps) => {
+const LocationMarker = ({ position: initialPosition, onChange, toMapPoint, readonly: readOnly }: LocationMarkerProps) => {
   const [position, setPosition] = useState(initialPosition);
 
   const map = useMapEvents({
@@ -29,7 +32,7 @@ const LocationMarker = ({ position: initialPosition, onChange, readonly: readOnl
       }
 
       setPosition(e.latlng);
-      onChange(fromLatLng(e.latlng));
+      onChange(toMapPoint(e.latlng));
     },
   });
 
@@ -79,19 +82,21 @@ interface ControlButtonsProps {
   position: MapPoint | undefined;
   onZoomIn: () => void;
   onZoomOut: () => void;
-  onOpenGoogleMaps: () => void;
+  onOpenExternalMaps: () => void;
+  amap: boolean;
 }
 
-const ControlButtons = ({ position, onZoomIn, onZoomOut, onOpenGoogleMaps }: ControlButtonsProps) => {
+const ControlButtons = ({ position, onZoomIn, onZoomOut, onOpenExternalMaps, amap }: ControlButtonsProps) => {
   const t = useTranslate();
+  const externalMapsLabel = amap ? t("map.open-in-amap") : t("map.open-in-google-maps");
   return (
     <div className="flex flex-col gap-1.5">
       {position && (
         <GlassButton
           icon={<ExternalLinkIcon size={16} className="text-mu-text" />}
-          onClick={onOpenGoogleMaps}
-          ariaLabel={t("map.open-in-google-maps")}
-          title={t("map.open-in-google-maps")}
+          onClick={onOpenExternalMaps}
+          ariaLabel={externalMapsLabel}
+          title={externalMapsLabel}
         />
       )}
       <GlassButton
@@ -136,16 +141,19 @@ class MapControlsContainer extends L.Control {
 
 interface MapControlsProps {
   position: MapPoint | undefined;
+  amap: boolean;
 }
 
-const MapControls = ({ position }: MapControlsProps) => {
+const MapControls = ({ position, amap }: MapControlsProps) => {
   const map = useMap();
   const controlRef = useRef<MapControlsContainer | null>(null);
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
 
-  const handleOpenInGoogleMaps = () => {
+  const handleOpenExternalMaps = () => {
     if (!position) return;
-    const url = `https://www.google.com/maps?q=${position.lat},${position.lng}`;
+    const url = amap
+      ? `https://uri.amap.com/marker?position=${wgs84ToGcj02(position).lng},${wgs84ToGcj02(position).lat}`
+      : `https://www.google.com/maps?q=${position.lat},${position.lng}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -178,7 +186,13 @@ const MapControls = ({ position }: MapControlsProps) => {
   }
 
   return createPortal(
-    <ControlButtons position={position} onZoomIn={handleZoomIn} onZoomOut={handleZoomOut} onOpenGoogleMaps={handleOpenInGoogleMaps} />,
+    <ControlButtons
+      position={position}
+      onZoomIn={handleZoomIn}
+      onZoomOut={handleZoomOut}
+      onOpenExternalMaps={handleOpenExternalMaps}
+      amap={amap}
+    />,
     container,
   );
 };
@@ -212,11 +226,26 @@ interface LocationPickerProps {
 }
 
 const DEFAULT_CENTER: MapPoint = { lat: 48.8584, lng: 2.2945 };
+const AMAP_DEFAULT_CENTER: MapPoint = { lat: 39.9042, lng: 116.4074 };
 const noopOnLocationChange = () => {};
 
 const LocationPicker = ({ readonly: readOnly = false, latlng, onChange = noopOnLocationChange, className }: LocationPickerProps) => {
-  const mapCenter = useMemo(() => toLatLng(latlng ?? DEFAULT_CENTER), [latlng?.lat, latlng?.lng]);
+  const amapApiKey = useAmapApiKey();
+  const amap = amapApiKey.length > 0;
+  const mapCenter = useMemo(() => {
+    if (latlng) {
+      return toLatLng(amap ? wgs84ToGcj02(latlng) : latlng);
+    }
+    return toLatLng(amap ? AMAP_DEFAULT_CENTER : DEFAULT_CENTER);
+  }, [latlng?.lat, latlng?.lng, amap]);
   const markerPosition = latlng ? mapCenter : undefined;
+  const toMapPoint = useCallback(
+    (latLng: LatLng): MapPoint => {
+      const point = fromLatLng(latLng);
+      return amap ? gcj02ToWgs84(point) : point;
+    },
+    [amap],
+  );
   const t = useTranslate();
   const statusLabel = latlng ? t("common.selected-location") : t("common.choose-location");
 
@@ -237,8 +266,8 @@ const LocationPicker = ({ readonly: readOnly = false, latlng, onChange = noopOnL
       >
         <MinimalAttributionControl />
         <BasemapLayer />
-        <LocationMarker position={markerPosition} readonly={readOnly} onChange={onChange} />
-        <MapControls position={latlng} />
+        <LocationMarker position={markerPosition} toMapPoint={toMapPoint} readonly={readOnly} onChange={onChange} />
+        <MapControls position={latlng} amap={amap} />
         <MapCleanup />
       </MapContainer>
 

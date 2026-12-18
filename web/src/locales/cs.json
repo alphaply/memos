@@ -636,7 +636,9 @@
       "disallow-user-registration-description": "Zabránit novým uživatelům ve vytváření účtů na stránce registrace.",
       "week-start-day-description": "Ovládá první den zobrazený v zobrazeních ve stylu kalendáře.",
       "allow-public-access-description": "Povolte odhlášeným návštěvníkům prohlížet veřejné Memo. Odkazy na sdílené Memo zůstávají k dispozici, i když je tato možnost zakázána.",
-      "allow-public-access": "Povolit veřejný přístup"
+      "allow-public-access": "Povolit veřejný přístup",
+      "amap-api-key": "API klíč AMap",
+      "amap-api-key-description": "Používat AMap pro mapové dlaždice, vyhledávání míst, geolokaci podle IP a reverzní geokódování v čínštině. Ponechte prázdné pro použití OpenStreetMap."
     },
     "member": {
       "admin": "Admin",
@@ -1436,7 +1438,10 @@
     "location-description": "Vyberte místo na mapě nebo zadejte souřadnice ručně",
     "latitude": "Zeměpisná šířka",
     "longitude": "Zeměpisná délka",
-    "place-placeholder": "Nejprve vyberte polohu."
+    "place-placeholder": "Nejprve vyberte polohu.",
+    "open-in-amap": "Otevřít v AMap",
+    "locate-me": "Najít mou polohu",
+    "search-places": "Hledat místa"
   },
   "calendar": {
     "more-memos": "+{{count}} další",

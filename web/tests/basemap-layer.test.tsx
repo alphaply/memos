@@ -7,10 +7,25 @@ import { createPositronLayer } from "@/components/map/positron";
 const mocks = vi.hoisted(() => ({
   map: { setView: vi.fn(), fitBounds: vi.fn() },
   create: vi.fn(),
+  instance: { generalSetting: {} as { amapApiKey?: string } },
+  theme: "default" as "default" | "default-dark" | "paper",
 }));
 
-vi.mock("react-leaflet", () => ({ useMap: () => mocks.map }));
-vi.mock("@/hooks/useResolvedTheme", () => ({ useResolvedTheme: () => "default" }));
+vi.mock("react-leaflet", () => ({
+  useMap: () => mocks.map,
+  TileLayer: (props: { url: string; className?: string; subdomains?: string; maxZoom?: number; minZoom?: number }) => (
+    <div
+      data-testid="tile-layer"
+      data-url={props.url}
+      data-class-name={props.className}
+      data-subdomains={props.subdomains}
+      data-max-zoom={props.maxZoom}
+      data-min-zoom={props.minZoom}
+    />
+  ),
+}));
+vi.mock("@/contexts/InstanceContext", () => ({ useInstance: () => mocks.instance }));
+vi.mock("@/hooks/useResolvedTheme", () => ({ useResolvedTheme: () => mocks.theme }));
 vi.mock("@/components/map/positron", () => ({ createPositronLayer: mocks.create }));
 vi.mock("@/components/map/map-utils", () => ({
   OpenStreetMapTileLayer: ({ eventHandlers }: { eventHandlers: { tileerror: () => void } }) => (
@@ -25,6 +40,8 @@ describe("BasemapLayer", () => {
   let layer: { addTo: ReturnType<typeof vi.fn>; remove: ReturnType<typeof vi.fn>; getMaplibreMap: ReturnType<typeof vi.fn> };
 
   beforeEach(() => {
+    mocks.instance.generalSetting = {};
+    mocks.theme = "default";
     listeners = new Map();
     layer = {
       addTo: vi.fn(),
@@ -102,5 +119,21 @@ describe("BasemapLayer", () => {
       </StrictMode>,
     );
     await waitFor(() => expect(layer.addTo).toHaveBeenCalledOnce());
+  });
+
+  it("renders AMap tiles with the dark filter class when an API key is configured", () => {
+    mocks.instance.generalSetting = { amapApiKey: " test-key " };
+    mocks.theme = "default-dark";
+    render(<BasemapLayer />);
+    const tileLayer = screen.getByTestId("tile-layer");
+    expect(tileLayer).toHaveAttribute(
+      "data-url",
+      "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=2&style=8&x={x}&y={y}&z={z}",
+    );
+    expect(tileLayer).toHaveAttribute("data-subdomains", "1234");
+    expect(tileLayer).toHaveAttribute("data-max-zoom", "18");
+    expect(tileLayer).toHaveAttribute("data-min-zoom", "3");
+    expect(tileLayer).toHaveAttribute("data-class-name", "amap-dark-tiles");
+    expect(mocks.create).not.toHaveBeenCalled();
   });
 });
