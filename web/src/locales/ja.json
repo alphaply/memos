@@ -1032,7 +1032,16 @@
       "blur-inheritance": "ぼかしは子タグにも適用されます。",
       "tag-already-exists": "タグはすでに存在します。",
       "default-color": "デフォルト",
-      "used-count": "該当するMemo（{{count}}）"
+      "used-count": "該当するMemo（{{count}}）",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "プロバイダーの種類またはエンドポイントを変更した場合は、API キーを再度入力します。",

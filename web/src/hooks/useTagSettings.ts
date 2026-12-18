@@ -4,7 +4,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { userKeys } from "@/hooks/useUserQueries";
 import { handleError } from "@/lib/error";
 import { buildUserSettingName } from "@/lib/resource-names";
-import { type TagRulePatch, updateTagRule } from "@/lib/tag";
+import { type TagRulePatch, updateTagRules } from "@/lib/tag";
 import { showErrorToast } from "@/lib/toast";
 import { UserSetting_Key } from "@/types/proto/api/user_service_pb";
 
@@ -20,12 +20,12 @@ export function useTagSettings() {
     mutationKey,
     // React Query serializes writes across mounts. Web Locks extend that to other tabs when available.
     scope: { id: name },
-    mutationFn: async ({ key, patch }: { key: string; patch: TagRulePatch }) => {
+    mutationFn: async ({ updates }: { updates: Array<{ key: string; patch: TagRulePatch }> }) => {
       const write = () =>
         saveTagSettings(async () => {
           const current = await userServiceClient.getUserSetting({ name });
           if (current.value.case !== "tagsSetting") throw new Error("Missing tag settings");
-          const tags = updateTagRule(current.value.value, key, patch);
+          const tags = updateTagRules(current.value.value, updates);
           const saved = await userServiceClient.updateUserSetting({
             userSetting: { name, value: { case: "tagsSetting", value: { tags } } },
             updateMask: { paths: ["tags"] },
@@ -42,11 +42,20 @@ export function useTagSettings() {
   const save = async (key: string, patch: TagRulePatch) => {
     if (!userName || saving) return false;
     try {
-      return await mutateAsync({ key, patch });
+      return await mutateAsync({ updates: [{ key, patch }] });
     } catch (error) {
       handleError(error, showErrorToast, { context: "Save tag settings" });
       return false;
     }
   };
-  return { userName, userTagsSetting, save, saving };
+  const saveMany = async (updates: Array<{ key: string; patch: TagRulePatch }>) => {
+    if (!userName || saving || updates.length === 0) return false;
+    try {
+      return await mutateAsync({ updates });
+    } catch (error) {
+      handleError(error, showErrorToast, { context: "Save tag settings" });
+      return false;
+    }
+  };
+  return { userName, userTagsSetting, save, saveMany, saving };
 }

@@ -21,6 +21,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	AIService_Transcribe_FullMethodName              = "/memos.api.AIService/Transcribe"
 	AIService_SuggestTags_FullMethodName             = "/memos.api.AIService/SuggestTags"
+	AIService_SuggestTagStyles_FullMethodName        = "/memos.api.AIService/SuggestTagStyles"
 	AIService_ListAIProviderTypes_FullMethodName     = "/memos.api.AIService/ListAIProviderTypes"
 	AIService_ListAIProviderModels_FullMethodName    = "/memos.api.AIService/ListAIProviderModels"
 	AIService_GetEmbeddingIndexStatus_FullMethodName = "/memos.api.AIService/GetEmbeddingIndexStatus"
@@ -37,6 +38,8 @@ type AIServiceClient interface {
 	Transcribe(ctx context.Context, in *TranscribeRequest, opts ...grpc.CallOption) (*TranscribeResponse, error)
 	// SuggestTags recommends tags for a Markdown draft, preferring the caller's existing vocabulary.
 	SuggestTags(ctx context.Context, in *SuggestTagsRequest, opts ...grpc.CallOption) (*SuggestTagsResponse, error)
+	// SuggestTagStyles recommends a tag color and emoji for each tag the caller lists.
+	SuggestTagStyles(ctx context.Context, in *SuggestTagStylesRequest, opts ...grpc.CallOption) (*SuggestTagStylesResponse, error)
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(ctx context.Context, in *ListAIProviderTypesRequest, opts ...grpc.CallOption) (*ListAIProviderTypesResponse, error)
@@ -70,6 +73,16 @@ func (c *aIServiceClient) SuggestTags(ctx context.Context, in *SuggestTagsReques
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SuggestTagsResponse)
 	err := c.cc.Invoke(ctx, AIService_SuggestTags_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aIServiceClient) SuggestTagStyles(ctx context.Context, in *SuggestTagStylesRequest, opts ...grpc.CallOption) (*SuggestTagStylesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuggestTagStylesResponse)
+	err := c.cc.Invoke(ctx, AIService_SuggestTagStyles_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -117,6 +130,8 @@ type AIServiceServer interface {
 	Transcribe(context.Context, *TranscribeRequest) (*TranscribeResponse, error)
 	// SuggestTags recommends tags for a Markdown draft, preferring the caller's existing vocabulary.
 	SuggestTags(context.Context, *SuggestTagsRequest) (*SuggestTagsResponse, error)
+	// SuggestTagStyles recommends a tag color and emoji for each tag the caller lists.
+	SuggestTagStyles(context.Context, *SuggestTagStylesRequest) (*SuggestTagStylesResponse, error)
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(context.Context, *ListAIProviderTypesRequest) (*ListAIProviderTypesResponse, error)
@@ -141,6 +156,9 @@ func (UnimplementedAIServiceServer) Transcribe(context.Context, *TranscribeReque
 }
 func (UnimplementedAIServiceServer) SuggestTags(context.Context, *SuggestTagsRequest) (*SuggestTagsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SuggestTags not implemented")
+}
+func (UnimplementedAIServiceServer) SuggestTagStyles(context.Context, *SuggestTagStylesRequest) (*SuggestTagStylesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SuggestTagStyles not implemented")
 }
 func (UnimplementedAIServiceServer) ListAIProviderTypes(context.Context, *ListAIProviderTypesRequest) (*ListAIProviderTypesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAIProviderTypes not implemented")
@@ -204,6 +222,24 @@ func _AIService_SuggestTags_Handler(srv interface{}, ctx context.Context, dec fu
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AIServiceServer).SuggestTags(ctx, req.(*SuggestTagsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AIService_SuggestTagStyles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SuggestTagStylesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AIServiceServer).SuggestTagStyles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AIService_SuggestTagStyles_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AIServiceServer).SuggestTagStyles(ctx, req.(*SuggestTagStylesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -276,6 +312,10 @@ var AIService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SuggestTags",
 			Handler:    _AIService_SuggestTags_Handler,
+		},
+		{
+			MethodName: "SuggestTagStyles",
+			Handler:    _AIService_SuggestTagStyles_Handler,
 		},
 		{
 			MethodName: "ListAIProviderTypes",

@@ -133,6 +133,7 @@ func TestUserTagSettings(t *testing.T) {
 							Green: 0.1,
 							Blue:  0.1,
 						},
+						Emoji: "🐛",
 					},
 					"private/.*": {
 						BlurContent: true,
@@ -149,11 +150,13 @@ func TestUserTagSettings(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, "users/tag-user/settings/TAGS", updated.Name)
 	require.Contains(t, updated.GetTagsSetting().GetTags(), "bug")
+	require.Equal(t, "🐛", updated.GetTagsSetting().GetTags()["bug"].GetEmoji())
 	require.True(t, updated.GetTagsSetting().GetTags()["private/.*"].BlurContent)
 
 	got, err := ts.Service.GetUserSetting(userCtx, &apipb.GetUserSettingRequest{Name: "users/tag-user/settings/TAGS"})
 	require.NoError(t, err)
 	require.Contains(t, got.GetTagsSetting().GetTags(), "bug")
+	require.Equal(t, "🐛", got.GetTagsSetting().GetTags()["bug"].GetEmoji())
 
 	resp, err := ts.Service.ListUserSettings(userCtx, &apipb.ListUserSettingsRequest{
 		Parent: api.BuildUserName(user.Username),
@@ -211,6 +214,24 @@ func TestUserTagSettingsRejectInvalidInput(t *testing.T) {
 	})
 	require.Error(t, err)
 	require.Contains(t, err.Error(), "invalid")
+
+	_, err = ts.Service.UpdateUserSetting(userCtx, &apipb.UpdateUserSettingRequest{
+		UserSetting: &apipb.UserSetting{
+			Name: "users/invalid-tag-user/settings/TAGS",
+			Value: &apipb.UserSetting_TagsSetting_{
+				TagsSetting: &apipb.UserSetting_TagsSetting{
+					Tags: map[string]*apipb.UserSetting_TagMetadata{
+						"bug": {
+							Emoji: "🐛🐛🐛🐛🐛🐛🐛🐛🐛🐛🐛🐛",
+						},
+					},
+				},
+			},
+		},
+		UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"tags"}},
+	})
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "emoji")
 
 	_, err = ts.Service.UpdateUserSetting(userCtx, &apipb.UpdateUserSettingRequest{
 		UserSetting: &apipb.UserSetting{

@@ -31,13 +31,13 @@ const getCompiledPattern = (pattern: string): RegExp | null => {
   return re;
 };
 
-/** Blur-only entries must not mask a matching color. Prefer exact names before legacy patterns. */
+/** Blur-only entries must not mask a matching style. Prefer exact names before legacy patterns. */
 export function findTagMetadata(tag: string, { tags }: UserSetting_TagsSetting): UserSetting_TagMetadata | undefined {
-  if (Object.hasOwn(tags, tag) && tags[tag].backgroundColor) return tags[tag];
+  if (Object.hasOwn(tags, tag) && (tags[tag].backgroundColor || tags[tag].emoji)) return tags[tag];
   const literal = tagColorKey(tag);
-  if (Object.hasOwn(tags, literal) && tags[literal].backgroundColor) return tags[literal];
+  if (Object.hasOwn(tags, literal) && (tags[literal].backgroundColor || tags[literal].emoji)) return tags[literal];
   for (const [pattern, metadata] of Object.entries(tags)) {
-    if (metadata.backgroundColor && getCompiledPattern(pattern)?.test(tag)) return metadata;
+    if ((metadata.backgroundColor || metadata.emoji) && getCompiledPattern(pattern)?.test(tag)) return metadata;
   }
   return undefined;
 }
@@ -83,18 +83,32 @@ export function tagBlurSource(tag: string, tags: UserSetting_TagsSetting["tags"]
   return Object.keys(tags).find((rule) => tags[rule].blurContent && matchesBlurRule(tag, rule));
 }
 
-export type TagRulePatch = Partial<Pick<UserSetting_TagMetadata, "backgroundColor" | "blurContent">>;
+export type TagRulePatch = Partial<Pick<UserSetting_TagMetadata, "backgroundColor" | "blurContent" | "emoji">>;
 
-/** The API replaces the whole map. Preserve unrelated rules and remove empty overrides. */
-export function updateTagRule(setting: UserSetting_TagsSetting | undefined, key: string, patch: TagRulePatch) {
-  const tags = setting?.tags ?? {};
+function applyTagRule(tags: UserSetting_TagsSetting["tags"], key: string, patch: TagRulePatch) {
   const current = Object.hasOwn(tags, key) ? tags[key] : undefined;
   const updated = create(UserSetting_TagMetadataSchema, {
     backgroundColor: current?.backgroundColor,
     blurContent: current?.blurContent,
+    emoji: current?.emoji ?? "",
     ...patch,
   });
+  updated.emoji = (updated.emoji ?? "").trim();
   const next = { ...tags, [key]: updated };
-  if (!updated.blurContent && !updated.backgroundColor) delete next[key];
+  if (!updated.blurContent && !updated.backgroundColor && !updated.emoji) delete next[key];
   return next;
+}
+
+/** The API replaces the whole map. Preserve unrelated rules and remove empty overrides. */
+export function updateTagRule(setting: UserSetting_TagsSetting | undefined, key: string, patch: TagRulePatch) {
+  return applyTagRule(setting?.tags ?? {}, key, patch);
+}
+
+/** Applies several rule changes atomically to one settings map. */
+export function updateTagRules(setting: UserSetting_TagsSetting | undefined, updates: Array<{ key: string; patch: TagRulePatch }>) {
+  let tags = setting?.tags ?? {};
+  for (const { key, patch } of updates) {
+    tags = applyTagRule(tags, key, patch);
+  }
+  return tags;
 }

@@ -17,7 +17,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file api/ai_service.proto.
  */
 export const file_api_ai_service: GenFile = /*@__PURE__*/
-  fileDesc("ChRhcGkvYWlfc2VydmljZS5wcm90bxIJbWVtb3MuYXBpIhwKGkxpc3RBSVByb3ZpZGVyVHlwZXNSZXF1ZXN0IlQKG0xpc3RBSVByb3ZpZGVyVHlwZXNSZXNwb25zZRI1Cg5wcm92aWRlcl90eXBlcxgBIAMoCzIdLm1lbW9zLmFwaS5BSVByb3ZpZGVyVHlwZUluZm8i1AEKEkFJUHJvdmlkZXJUeXBlSW5mbxI3CgR0eXBlGAEgASgOMikubWVtb3MuYXBpLkluc3RhbmNlU2V0dGluZy5BSVByb3ZpZGVyVHlwZRIYChBkZWZhdWx0X2VuZHBvaW50GAIgASgJEhgKEGFwaV9rZXlfcmVxdWlyZWQYAyABKAgSEwoLYXBpX2tleV91cmwYBCABKAkSDQoFbG9jYWwYBSABKAgSLQoMY2FwYWJpbGl0aWVzGAYgAygLMhcubWVtb3MuYXBpLkFJQ2FwYWJpbGl0eSJSCgxBSUNhcGFiaWxpdHkSKQoEa2luZBgBIAEoDjIbLm1lbW9zLmFwaS5BSUNhcGFiaWxpdHlLaW5kEhcKD3N1Z2dlc3RlZF9tb2RlbBgCIAEoCSI3ChtMaXN0QUlQcm92aWRlck1vZGVsc1JlcXVlc3QSGAoLcHJvdmlkZXJfaWQYASABKAlCA+BBAiIuChxMaXN0QUlQcm92aWRlck1vZGVsc1Jlc3BvbnNlEg4KBm1vZGVscxgBIAMoCSIgCh5HZXRFbWJlZGRpbmdJbmRleFN0YXR1c1JlcXVlc3QilQEKFEVtYmVkZGluZ0luZGV4U3RhdHVzEhIKCm1lbW9fY291bnQYASABKAUSFQoNaW5kZXhlZF9jb3VudBgCIAEoBRIbChNsYXN0X2ZhaWx1cmVfcmVhc29uGAMgASgJEjUKEWxhc3RfZmFpbHVyZV90aW1lGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJHChJTdWdnZXN0VGFnc1JlcXVlc3QSFAoHY29udGVudBgBIAEoCUID4EECEhsKDmNhbmRpZGF0ZV90YWdzGAIgAygJQgPgQQEiIwoTU3VnZ2VzdFRhZ3NSZXNwb25zZRIMCgR0YWdzGAEgAygJIkYKEVRyYW5zY3JpYmVSZXF1ZXN0EjEKBWF1ZGlvGAEgASgLMh0ubWVtb3MuYXBpLlRyYW5zY3JpcHRpb25BdWRpb0ID4EECIiIKElRyYW5zY3JpYmVSZXNwb25zZRIMCgR0ZXh0GAEgASgJIncKElRyYW5zY3JpcHRpb25BdWRpbxIWCgdjb250ZW50GAEgASgMQgPgQQRIABINCgN1cmkYAiABKAlIABIVCghmaWxlbmFtZRgDIAEoCUID4EEBEhkKDGNvbnRlbnRfdHlwZRgEIAEoCUID4EEBQggKBnNvdXJjZSptChBBSUNhcGFiaWxpdHlLaW5kEiIKHkFJX0NBUEFCSUxJVFlfS0lORF9VTlNQRUNJRklFRBAAEhMKD1RFWFRfR0VORVJBVElPThABEhEKDVRSQU5TQ1JJUFRJT04QAhINCglFTUJFRERJTkcQAzLLBQoJQUlTZXJ2aWNlEnAKClRyYW5zY3JpYmUSHC5tZW1vcy5hcGkuVHJhbnNjcmliZVJlcXVlc3QaHS5tZW1vcy5hcGkuVHJhbnNjcmliZVJlc3BvbnNlIiXaQQVhdWRpb4LT5JMCFzoBKiISL2FwaS9haTp0cmFuc2NyaWJlEo8BCgtTdWdnZXN0VGFncxIdLm1lbW9zLmFwaS5TdWdnZXN0VGFnc1JlcXVlc3QaHi5tZW1vcy5hcGkuU3VnZ2VzdFRhZ3NSZXNwb25zZSJB2kEWY29udGVudCxjYW5kaWRhdGVfdGFnc9pBB2NvbnRlbnSC0+STAhg6ASoiEy9hcGkvYWk6c3VnZ2VzdFRhZ3MSgwEKE0xpc3RBSVByb3ZpZGVyVHlwZXMSJS5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJUeXBlc1JlcXVlc3QaJi5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJUeXBlc1Jlc3BvbnNlIh2C0+STAhcSFS9hcGkvYWkvcHJvdmlkZXJUeXBlcxKlAQoUTGlzdEFJUHJvdmlkZXJNb2RlbHMSJi5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJNb2RlbHNSZXF1ZXN0GicubWVtb3MuYXBpLkxpc3RBSVByb3ZpZGVyTW9kZWxzUmVzcG9uc2UiPNpBC3Byb3ZpZGVyX2lkgtPkkwIoEiYvYXBpL2FpL3Byb3ZpZGVycy97cHJvdmlkZXJfaWR9L21vZGVscxKLAQoXR2V0RW1iZWRkaW5nSW5kZXhTdGF0dXMSKS5tZW1vcy5hcGkuR2V0RW1iZWRkaW5nSW5kZXhTdGF0dXNSZXF1ZXN0Gh8ubWVtb3MuYXBpLkVtYmVkZGluZ0luZGV4U3RhdHVzIiSC0+STAh4SHC9hcGkvYWkvZW1iZWRkaW5nSW5kZXhTdGF0dXNCjQEKDWNvbS5tZW1vcy5hcGlCDkFpU2VydmljZVByb3RvUAFaJ2dpdGh1Yi5jb20vdXNlbWVtb3MvbWVtb3MvcHJvdG8vZ2VuL2FwaaICA01BWKoCCU1lbW9zLkFwacoCCU1lbW9zXEFwaeICFU1lbW9zXEFwaVxHUEJNZXRhZGF0YeoCCk1lbW9zOjpBcGliBnByb3RvMw", [file_api_instance_service, file_google_api_annotations, file_google_api_client, file_google_api_field_behavior, file_google_protobuf_timestamp]);
+  fileDesc("ChRhcGkvYWlfc2VydmljZS5wcm90bxIJbWVtb3MuYXBpIhwKGkxpc3RBSVByb3ZpZGVyVHlwZXNSZXF1ZXN0IlQKG0xpc3RBSVByb3ZpZGVyVHlwZXNSZXNwb25zZRI1Cg5wcm92aWRlcl90eXBlcxgBIAMoCzIdLm1lbW9zLmFwaS5BSVByb3ZpZGVyVHlwZUluZm8i1AEKEkFJUHJvdmlkZXJUeXBlSW5mbxI3CgR0eXBlGAEgASgOMikubWVtb3MuYXBpLkluc3RhbmNlU2V0dGluZy5BSVByb3ZpZGVyVHlwZRIYChBkZWZhdWx0X2VuZHBvaW50GAIgASgJEhgKEGFwaV9rZXlfcmVxdWlyZWQYAyABKAgSEwoLYXBpX2tleV91cmwYBCABKAkSDQoFbG9jYWwYBSABKAgSLQoMY2FwYWJpbGl0aWVzGAYgAygLMhcubWVtb3MuYXBpLkFJQ2FwYWJpbGl0eSJSCgxBSUNhcGFiaWxpdHkSKQoEa2luZBgBIAEoDjIbLm1lbW9zLmFwaS5BSUNhcGFiaWxpdHlLaW5kEhcKD3N1Z2dlc3RlZF9tb2RlbBgCIAEoCSI3ChtMaXN0QUlQcm92aWRlck1vZGVsc1JlcXVlc3QSGAoLcHJvdmlkZXJfaWQYASABKAlCA+BBAiIuChxMaXN0QUlQcm92aWRlck1vZGVsc1Jlc3BvbnNlEg4KBm1vZGVscxgBIAMoCSIgCh5HZXRFbWJlZGRpbmdJbmRleFN0YXR1c1JlcXVlc3QilQEKFEVtYmVkZGluZ0luZGV4U3RhdHVzEhIKCm1lbW9fY291bnQYASABKAUSFQoNaW5kZXhlZF9jb3VudBgCIAEoBRIbChNsYXN0X2ZhaWx1cmVfcmVhc29uGAMgASgJEjUKEWxhc3RfZmFpbHVyZV90aW1lGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJHChJTdWdnZXN0VGFnc1JlcXVlc3QSFAoHY29udGVudBgBIAEoCUID4EECEhsKDmNhbmRpZGF0ZV90YWdzGAIgAygJQgPgQQEiIwoTU3VnZ2VzdFRhZ3NSZXNwb25zZRIMCgR0YWdzGAEgAygJIiwKF1N1Z2dlc3RUYWdTdHlsZXNSZXF1ZXN0EhEKBHRhZ3MYASADKAlCA+BBAiI/ChJUYWdTdHlsZVN1Z2dlc3Rpb24SCwoDdGFnGAEgASgJEg0KBWNvbG9yGAIgASgJEg0KBWVtb2ppGAMgASgJIkkKGFN1Z2dlc3RUYWdTdHlsZXNSZXNwb25zZRItCgZzdHlsZXMYASADKAsyHS5tZW1vcy5hcGkuVGFnU3R5bGVTdWdnZXN0aW9uIkYKEVRyYW5zY3JpYmVSZXF1ZXN0EjEKBWF1ZGlvGAEgASgLMh0ubWVtb3MuYXBpLlRyYW5zY3JpcHRpb25BdWRpb0ID4EECIiIKElRyYW5zY3JpYmVSZXNwb25zZRIMCgR0ZXh0GAEgASgJIncKElRyYW5zY3JpcHRpb25BdWRpbxIWCgdjb250ZW50GAEgASgMQgPgQQRIABINCgN1cmkYAiABKAlIABIVCghmaWxlbmFtZRgDIAEoCUID4EEBEhkKDGNvbnRlbnRfdHlwZRgEIAEoCUID4EEBQggKBnNvdXJjZSptChBBSUNhcGFiaWxpdHlLaW5kEiIKHkFJX0NBUEFCSUxJVFlfS0lORF9VTlNQRUNJRklFRBAAEhMKD1RFWFRfR0VORVJBVElPThABEhEKDVRSQU5TQ1JJUFRJT04QAhINCglFTUJFRERJTkcQAzLVBgoJQUlTZXJ2aWNlEnAKClRyYW5zY3JpYmUSHC5tZW1vcy5hcGkuVHJhbnNjcmliZVJlcXVlc3QaHS5tZW1vcy5hcGkuVHJhbnNjcmliZVJlc3BvbnNlIiXaQQVhdWRpb4LT5JMCFzoBKiISL2FwaS9haTp0cmFuc2NyaWJlEo8BCgtTdWdnZXN0VGFncxIdLm1lbW9zLmFwaS5TdWdnZXN0VGFnc1JlcXVlc3QaHi5tZW1vcy5hcGkuU3VnZ2VzdFRhZ3NSZXNwb25zZSJB2kEWY29udGVudCxjYW5kaWRhdGVfdGFnc9pBB2NvbnRlbnSC0+STAhg6ASoiEy9hcGkvYWk6c3VnZ2VzdFRhZ3MShwEKEFN1Z2dlc3RUYWdTdHlsZXMSIi5tZW1vcy5hcGkuU3VnZ2VzdFRhZ1N0eWxlc1JlcXVlc3QaIy5tZW1vcy5hcGkuU3VnZ2VzdFRhZ1N0eWxlc1Jlc3BvbnNlIiraQQR0YWdzgtPkkwIdOgEqIhgvYXBpL2FpOnN1Z2dlc3RUYWdTdHlsZXMSgwEKE0xpc3RBSVByb3ZpZGVyVHlwZXMSJS5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJUeXBlc1JlcXVlc3QaJi5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJUeXBlc1Jlc3BvbnNlIh2C0+STAhcSFS9hcGkvYWkvcHJvdmlkZXJUeXBlcxKlAQoUTGlzdEFJUHJvdmlkZXJNb2RlbHMSJi5tZW1vcy5hcGkuTGlzdEFJUHJvdmlkZXJNb2RlbHNSZXF1ZXN0GicubWVtb3MuYXBpLkxpc3RBSVByb3ZpZGVyTW9kZWxzUmVzcG9uc2UiPNpBC3Byb3ZpZGVyX2lkgtPkkwIoEiYvYXBpL2FpL3Byb3ZpZGVycy97cHJvdmlkZXJfaWR9L21vZGVscxKLAQoXR2V0RW1iZWRkaW5nSW5kZXhTdGF0dXMSKS5tZW1vcy5hcGkuR2V0RW1iZWRkaW5nSW5kZXhTdGF0dXNSZXF1ZXN0Gh8ubWVtb3MuYXBpLkVtYmVkZGluZ0luZGV4U3RhdHVzIiSC0+STAh4SHC9hcGkvYWkvZW1iZWRkaW5nSW5kZXhTdGF0dXNCjQEKDWNvbS5tZW1vcy5hcGlCDkFpU2VydmljZVByb3RvUAFaJ2dpdGh1Yi5jb20vdXNlbWVtb3MvbWVtb3MvcHJvdG8vZ2VuL2FwaaICA01BWKoCCU1lbW9zLkFwacoCCU1lbW9zXEFwaeICFU1lbW9zXEFwaVxHUEJNZXRhZGF0YeoCCk1lbW9zOjpBcGliBnByb3RvMw", [file_api_instance_service, file_google_api_annotations, file_google_api_client, file_google_api_field_behavior, file_google_protobuf_timestamp]);
 
 /**
  * Request message for AIService.ListAIProviderTypes.
@@ -292,6 +292,83 @@ export const SuggestTagsResponseSchema: GenMessage<SuggestTagsResponse> = /*@__P
   messageDesc(file_api_ai_service, 9);
 
 /**
+ * Request message for AIService.SuggestTagStyles.
+ *
+ * @generated from message memos.api.SuggestTagStylesRequest
+ */
+export type SuggestTagStylesRequest = Message<"memos.api.SuggestTagStylesRequest"> & {
+  /**
+   * Up to 64 tag names without leading #.
+   *
+   * @generated from field: repeated string tags = 1;
+   */
+  tags: string[];
+};
+
+/**
+ * Describes the message memos.api.SuggestTagStylesRequest.
+ * Use `create(SuggestTagStylesRequestSchema)` to create a new message.
+ */
+export const SuggestTagStylesRequestSchema: GenMessage<SuggestTagStylesRequest> = /*@__PURE__*/
+  messageDesc(file_api_ai_service, 10);
+
+/**
+ * TagStyleSuggestion is one tag's suggested visual style.
+ *
+ * @generated from message memos.api.TagStyleSuggestion
+ */
+export type TagStyleSuggestion = Message<"memos.api.TagStyleSuggestion"> & {
+  /**
+   * The tag name, without a leading #.
+   *
+   * @generated from field: string tag = 1;
+   */
+  tag: string;
+
+  /**
+   * Hex color string like "#448bed".
+   *
+   * @generated from field: string color = 2;
+   */
+  color: string;
+
+  /**
+   * A single fitting Unicode emoji like "📚".
+   *
+   * @generated from field: string emoji = 3;
+   */
+  emoji: string;
+};
+
+/**
+ * Describes the message memos.api.TagStyleSuggestion.
+ * Use `create(TagStyleSuggestionSchema)` to create a new message.
+ */
+export const TagStyleSuggestionSchema: GenMessage<TagStyleSuggestion> = /*@__PURE__*/
+  messageDesc(file_api_ai_service, 11);
+
+/**
+ * Response message for AIService.SuggestTagStyles.
+ *
+ * @generated from message memos.api.SuggestTagStylesResponse
+ */
+export type SuggestTagStylesResponse = Message<"memos.api.SuggestTagStylesResponse"> & {
+  /**
+   * Suggested styles, one per recognized tag.
+   *
+   * @generated from field: repeated memos.api.TagStyleSuggestion styles = 1;
+   */
+  styles: TagStyleSuggestion[];
+};
+
+/**
+ * Describes the message memos.api.SuggestTagStylesResponse.
+ * Use `create(SuggestTagStylesResponseSchema)` to create a new message.
+ */
+export const SuggestTagStylesResponseSchema: GenMessage<SuggestTagStylesResponse> = /*@__PURE__*/
+  messageDesc(file_api_ai_service, 12);
+
+/**
  * Request message for AIService.Transcribe.
  *
  * @generated from message memos.api.TranscribeRequest
@@ -310,7 +387,7 @@ export type TranscribeRequest = Message<"memos.api.TranscribeRequest"> & {
  * Use `create(TranscribeRequestSchema)` to create a new message.
  */
 export const TranscribeRequestSchema: GenMessage<TranscribeRequest> = /*@__PURE__*/
-  messageDesc(file_api_ai_service, 10);
+  messageDesc(file_api_ai_service, 13);
 
 /**
  * Response message for AIService.Transcribe.
@@ -331,7 +408,7 @@ export type TranscribeResponse = Message<"memos.api.TranscribeResponse"> & {
  * Use `create(TranscribeResponseSchema)` to create a new message.
  */
 export const TranscribeResponseSchema: GenMessage<TranscribeResponse> = /*@__PURE__*/
-  messageDesc(file_api_ai_service, 11);
+  messageDesc(file_api_ai_service, 14);
 
 /**
  * TranscriptionAudio is the audio input for a transcription.
@@ -382,7 +459,7 @@ export type TranscriptionAudio = Message<"memos.api.TranscriptionAudio"> & {
  * Use `create(TranscriptionAudioSchema)` to create a new message.
  */
 export const TranscriptionAudioSchema: GenMessage<TranscriptionAudio> = /*@__PURE__*/
-  messageDesc(file_api_ai_service, 12);
+  messageDesc(file_api_ai_service, 15);
 
 /**
  * AICapabilityKind is a task the instance can hand to an AI provider.
@@ -449,6 +526,16 @@ export const AIService: GenService<{
     methodKind: "unary";
     input: typeof SuggestTagsRequestSchema;
     output: typeof SuggestTagsResponseSchema;
+  },
+  /**
+   * SuggestTagStyles recommends a tag color and emoji for each tag the caller lists.
+   *
+   * @generated from rpc memos.api.AIService.SuggestTagStyles
+   */
+  suggestTagStyles: {
+    methodKind: "unary";
+    input: typeof SuggestTagStylesRequestSchema;
+    output: typeof SuggestTagStylesResponseSchema;
   },
   /**
    * ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,

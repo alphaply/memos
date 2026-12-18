@@ -1036,7 +1036,16 @@
       "blur-inheritance": "Zameglitev velja tudi za podrejene oznake.",
       "tag-already-exists": "Oznaka že obstaja.",
       "default-color": "Privzeto",
-      "used-count": "Ustrezni vnosi Memo ({{count}})"
+      "used-count": "Ustrezni vnosi Memo ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "Če spremenite vrsto ponudnika ali končno točko, znova vnesite ključ API.",

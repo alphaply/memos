@@ -1199,7 +1199,16 @@
       "blur-inheritance": "Estomparea se aplică și etichetelor secundare.",
       "default-color": "Implicit",
       "tag-already-exists": "Eticheta există deja.",
-      "used-count": "Memo-uri corespunzătoare ({{count}})"
+      "used-count": "Memo-uri corespunzătoare ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "resource-stats": {
       "label": "Resurse",

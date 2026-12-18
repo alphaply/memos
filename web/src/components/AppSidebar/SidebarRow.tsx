@@ -54,14 +54,22 @@ export const SidebarRowIconSlot = ({ icon: Icon }: { icon: LucideIcon }) => (
  * A tag row's # mark, one icon step below the row's: the same glyph repeats down the whole
  * list, so it is texture beside the label rather than a sign to read.
  */
-export const SidebarTagMark = ({ className }: { className?: string }) => (
-  <HashIcon aria-hidden="true" className={cn(SIDEBAR_ROW_ICON_CLASSES, "mu-icon-sm", className)} />
-);
+export const SidebarTagMark = ({ className, emoji }: { className?: string; emoji?: string }) =>
+  emoji ? (
+    <span
+      aria-hidden="true"
+      className={cn(SIDEBAR_ROW_ICON_CLASSES, "inline-flex items-center justify-center text-sm leading-none text-current", className)}
+    >
+      {emoji}
+    </span>
+  ) : (
+    <HashIcon aria-hidden="true" className={cn(SIDEBAR_ROW_ICON_CLASSES, "mu-icon-sm", className)} />
+  );
 
 /** The tag mark in the standard leading slot. */
-export const SidebarTagMarkSlot = () => (
+export const SidebarTagMarkSlot = ({ emoji }: { emoji?: string }) => (
   <span className={SIDEBAR_ROW_SLOT_CLASSES} aria-hidden="true">
-    <SidebarTagMark />
+    <SidebarTagMark emoji={emoji} />
   </span>
 );
 

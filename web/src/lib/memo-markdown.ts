@@ -149,10 +149,14 @@ export const memoTagOptions = (
     cn(tagColor(match.slice(1), getTagsSetting()) ? CUSTOM_TAG_CLASS : DEFAULT_TAG_CLASS, isInteractive() && tagStyles.interactive),
   attributes: (match): Record<string, string> => {
     const tag = match.slice(1);
-    const color = tagColor(tag, getTagsSetting());
+    const setting = getTagsSetting();
+    const metadata = setting ? findTagMetadata(tag, setting) : undefined;
+    const color = colorToHex(metadata?.backgroundColor);
+    const emoji = metadata?.emoji?.trim();
     return {
       "data-tag": tag,
       ...(color ? { style: `--tag-color: ${color}` } : {}),
+      ...(emoji ? { "data-tag-emoji": emoji } : {}),
       ...(isInteractive() ? { role: "button", tabindex: "0" } : {}),
     };
   },

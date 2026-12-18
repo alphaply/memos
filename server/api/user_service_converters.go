@@ -118,6 +118,7 @@ func convertUserTagsSettingFromStore(setting *storepb.TagsUserSetting) *apipb.Us
 		tags[tag] = &apipb.UserSetting_TagMetadata{
 			BackgroundColor: metadata.GetBackgroundColor(),
 			BlurContent:     metadata.GetBlurContent(),
+			Emoji:           metadata.GetEmoji(),
 		}
 	}
 	return &apipb.UserSetting_TagsSetting{Tags: tags}
@@ -136,6 +137,7 @@ func convertUserTagsSettingToStore(setting *apipb.UserSetting_TagsSetting) *stor
 		tags[tag] = &storepb.UserTagMetadata{
 			BackgroundColor: metadata.GetBackgroundColor(),
 			BlurContent:     metadata.GetBlurContent(),
+			Emoji:           metadata.GetEmoji(),
 		}
 	}
 	return &storepb.TagsUserSetting{Tags: tags}

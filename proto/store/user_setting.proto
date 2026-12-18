@@ -63,6 +63,8 @@ message UserTagMetadata {
   google.type.Color background_color = 1;
   // Whether memos with this tag should have their content blurred.
   bool blur_content = 2;
+  // Optional Unicode emoji shown with the tag.
+  string emoji = 3;
 }
 
 message TagsUserSetting {

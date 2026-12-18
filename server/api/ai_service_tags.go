@@ -73,6 +73,68 @@ func (s *APIService) SuggestTags(ctx context.Context, req *apipb.SuggestTagsRequ
 	return &apipb.SuggestTagsResponse{Tags: tags}, nil
 }
 
+// SuggestTagStyles recommends display colors and emojis for existing tags.
+func (s *APIService) SuggestTagStyles(ctx context.Context, req *apipb.SuggestTagStylesRequest) (*apipb.SuggestTagStylesResponse, error) {
+	user, err := s.fetchCurrentUser(ctx)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to get current user")
+	}
+	if user == nil {
+		return nil, status.Errorf(codes.Unauthenticated, "user not authenticated")
+	}
+	if len(req.Tags) == 0 || len(req.Tags) > 64 {
+		return nil, status.Errorf(codes.InvalidArgument, "provide between 1 and 64 tags")
+	}
+	tags := make([]string, 0, len(req.Tags))
+	for _, raw := range req.Tags {
+		tag := strings.TrimPrefix(strings.TrimSpace(raw), "#")
+		if tag == "" || len(tag) > 256 || slices.Contains(tags, tag) {
+			continue
+		}
+		tags = append(tags, tag)
+	}
+	if len(tags) == 0 {
+		return nil, status.Errorf(codes.InvalidArgument, "provide at least one valid tag")
+	}
+	setting, err := s.Store.GetInstanceAISetting(ctx)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to get AI settings")
+	}
+	cfg := setting.GetTextGeneration()
+	if cfg.GetProviderId() == "" || cfg.GetModel() == "" {
+		return nil, status.Errorf(codes.FailedPrecondition, "text generation is not configured")
+	}
+	provider, err := s.resolveAIProvider(setting, cfg.ProviderId)
+	if err != nil {
+		return nil, err
+	}
+	// Charged last, so only a request that reaches the provider spends the budget.
+	if err := s.throttleAndCharge(ratelimit.ScopeSuggestTagsUser, userKey(user.ID), 1); err != nil {
+		return nil, err
+	}
+	suggestions, err := ai.SuggestTagStyles(ctx, provider, cfg.Model, tags)
+	if err != nil {
+		if ctx.Err() != nil {
+			return nil, status.FromContextError(ctx.Err()).Err()
+		}
+		failure := ai.ClassifyFailure(err)
+		logAIFailure("suggest_tag_styles", provider, cfg.Model, failure)
+		return nil, newAIFailureError("failed to suggest tag styles: ", provider, failure)
+	}
+	styles := make([]*apipb.TagStyleSuggestion, 0, len(suggestions))
+	for _, suggestion := range suggestions {
+		if !slices.Contains(tags, suggestion.Tag) {
+			continue
+		}
+		styles = append(styles, &apipb.TagStyleSuggestion{
+			Tag:   suggestion.Tag,
+			Color: suggestion.Color,
+			Emoji: suggestion.Emoji,
+		})
+	}
+	return &apipb.SuggestTagStylesResponse{Styles: styles}, nil
+}
+
 func validSuggestionTag(tag string) bool {
 	if len(tag) == 0 || len(tag) > 256 {
 		return false

@@ -1317,7 +1317,16 @@
       "blur-inheritance": "模糊規則也適用於子標籤。",
       "default-color": "預設",
       "tag-already-exists": "標籤已經存在。",
-      "used-count": "符合條件的 Memo 共 {{count}} 則"
+      "used-count": "符合條件的 Memo 共 {{count}} 則",
+      "emoji": "Emoji 圖示",
+      "ai-suggest": "AI 推薦",
+      "ai-suggest-failed": "AI 未能為此標籤產生樣式建議。",
+      "ai-auto-assign": "AI 自動分配",
+      "ai-assign-unstyled": "為未設定標籤分配",
+      "ai-optimize-all": "最佳化全部標籤",
+      "ai-assign-success": "已為 {{count}} 個標籤更新樣式",
+      "ai-assign-empty": "沒有需要分配樣式的標籤。",
+      "ai-assign-failed": "AI 無法產生標籤樣式建議。"
     },
     "resource-stats": {
       "label": "資源",

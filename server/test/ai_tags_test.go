@@ -17,6 +17,54 @@ import (
 	"github.com/usememos/memos/proto/gen/api/apiconnect"
 )
 
+func TestSuggestTagStyles(t *testing.T) {
+	inst := bootInstance(t.Context(), t, instanceOptions{instanceURL: "http://127.0.0.1"})
+	inst.createAdmin(t)
+	token := inst.signIn(t)
+	const path = "/api/ai:suggestTagStyles"
+	body := map[string]any{"tags": []string{"#work", "work", " ", "旅行", "unknown"}}
+
+	code, _ := inst.do(t, http.MethodPost, path, "", body)
+	require.Equal(t, http.StatusUnauthorized, code)
+	code, content := inst.do(t, http.MethodPost, path, token, body)
+	require.Contains(t, string(content), "text generation is not configured")
+	require.NotEqual(t, http.StatusOK, code)
+
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/v1/models":
+			_, _ = io.WriteString(w, `{"data":[]}`)
+		case "/v1/chat/completions":
+			_, _ = io.WriteString(w, `{"choices":[{"finish_reason":"stop","message":{"role":"assistant","content":"{\"styles\":[{\"tag\":\"work\",\"color\":\"#448bed\",\"emoji\":\"💼\"},{\"tag\":\"旅行\",\"color\":\"#ABC\",\"emoji\":\"✈️\"},{\"tag\":\"unknown\",\"color\":\"#112233\",\"emoji\":\"❓\"},{\"tag\":\"invented\",\"color\":\"#445566\",\"emoji\":\"🧪\"},{\"tag\":\"bad\",\"color\":\"blue\",\"emoji\":\"🚫\"}]}"}}]}`)
+		default:
+			t.Errorf("unexpected provider route %s", r.URL.Path)
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	defer upstream.Close()
+
+	code, content = inst.do(t, http.MethodPatch, "/api/instance/settings/AI", token, map[string]any{
+		"aiSetting": map[string]any{
+			"providers":      []map[string]string{{"id": "p", "type": "OPENAI", "title": "test", "apiKey": "test-key", "endpoint": upstream.URL}},
+			"textGeneration": map[string]string{"providerId": "p", "model": "text-model"},
+		},
+	})
+	require.Equal(t, http.StatusOK, code, "%s", content)
+	code, content = inst.do(t, http.MethodPost, path, token, body)
+	require.Equal(t, http.StatusOK, code, "%s", content)
+	require.JSONEq(t, `{"styles":[{"tag":"work","color":"#448bed","emoji":"💼"},{"tag":"旅行","color":"#aabbcc","emoji":"✈️"},{"tag":"unknown","color":"#112233","emoji":"❓"}]}`, string(content))
+
+	for _, invalid := range []map[string]any{
+		{"tags": []string{}},
+		{"tags": make([]string, 65)},
+		{"tags": []string{"#", " "}},
+	} {
+		code, _ = inst.do(t, http.MethodPost, path, token, invalid)
+		require.Equal(t, http.StatusBadRequest, code)
+	}
+}
+
 func TestSuggestTags(t *testing.T) {
 	inst := bootInstance(t.Context(), t, instanceOptions{instanceURL: "http://127.0.0.1"})
 	inst.createAdmin(t)

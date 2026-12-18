@@ -1,8 +1,10 @@
 import { Button, Menu, Tooltip } from "@usememos/ui";
 import { ListTreeIcon, MoreHorizontalIcon } from "lucide-react";
 import { forwardRef, useMemo } from "react";
+import { useOptionalUserTagsSetting } from "@/contexts/AuthContext";
 import { useMemoFilterContext } from "@/contexts/MemoFilterContext";
 import { useLocalStorage, useOverflowTitle } from "@/hooks";
+import { findTagMetadata } from "@/lib/tag";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
 import TagTree, { tagRowAriaLabel } from "../TagTree";
@@ -48,7 +50,9 @@ interface FlatTagRowProps {
 }
 
 const FlatTagRow = ({ tag, amount, active, ariaLabel, onClick }: FlatTagRowProps) => {
+  const userTagsSetting = useOptionalUserTagsSetting();
   const { ref, title } = useOverflowTitle<HTMLSpanElement>(`#${tag}`);
+  const emoji = userTagsSetting ? findTagMetadata(tag, userTagsSetting)?.emoji : undefined;
   const state = active ? "checked" : "idle";
 
   return (
@@ -62,7 +66,7 @@ const FlatTagRow = ({ tag, amount, active, ariaLabel, onClick }: FlatTagRowProps
       onClick={onClick}
     >
       {/* Same leading slot as the tree, so the # marks hold their line when switching modes. */}
-      <SidebarTagMarkSlot />
+      <SidebarTagMarkSlot emoji={emoji} />
       <TagPath ref={ref} tag={tag} />
       <span className={SIDEBAR_ROW_COUNT_RAIL_CLASSES}>{amount}</span>
     </button>

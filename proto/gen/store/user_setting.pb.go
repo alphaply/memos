@@ -396,7 +396,9 @@ type UserTagMetadata struct {
 	// When unset, the default tag color is used.
 	BackgroundColor *color.Color `protobuf:"bytes,1,opt,name=background_color,json=backgroundColor,proto3" json:"background_color,omitempty"`
 	// Whether memos with this tag should have their content blurred.
-	BlurContent   bool `protobuf:"varint,2,opt,name=blur_content,json=blurContent,proto3" json:"blur_content,omitempty"`
+	BlurContent bool `protobuf:"varint,2,opt,name=blur_content,json=blurContent,proto3" json:"blur_content,omitempty"`
+	// Optional Unicode emoji shown with the tag.
+	Emoji         string `protobuf:"bytes,3,opt,name=emoji,proto3" json:"emoji,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -443,6 +445,13 @@ func (x *UserTagMetadata) GetBlurContent() bool {
 		return x.BlurContent
 	}
 	return false
+}
+
+func (x *UserTagMetadata) GetEmoji() string {
+	if x != nil {
+		return x.Emoji
+	}
+	return ""
 }
 
 type TagsUserSetting struct {
@@ -1180,10 +1189,11 @@ const file_store_user_setting_proto_rawDesc = "" +
 	"\x13save_media_metadata\x18\x04 \x01(\bR\x11saveMediaMetadata\"4\n" +
 	"\x11EditorUserSetting\x12\x1f\n" +
 	"\vsource_mode\x18\x01 \x01(\bR\n" +
-	"sourceMode\"s\n" +
+	"sourceMode\"\x89\x01\n" +
 	"\x0fUserTagMetadata\x12=\n" +
 	"\x10background_color\x18\x01 \x01(\v2\x12.google.type.ColorR\x0fbackgroundColor\x12!\n" +
-	"\fblur_content\x18\x02 \x01(\bR\vblurContent\"\xa4\x01\n" +
+	"\fblur_content\x18\x02 \x01(\bR\vblurContent\x12\x14\n" +
+	"\x05emoji\x18\x03 \x01(\tR\x05emoji\"\xa4\x01\n" +
 	"\x0fTagsUserSetting\x12:\n" +
 	"\x04tags\x18\x01 \x03(\v2&.memos.store.TagsUserSetting.TagsEntryR\x04tags\x1aU\n" +
 	"\tTagsEntry\x12\x10\n" +

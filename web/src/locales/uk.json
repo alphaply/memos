@@ -1036,7 +1036,16 @@
       "blur-inheritance": "Розмиття також діє для вкладених тегів.",
       "tag-already-exists": "Тег уже існує.",
       "default-color": "За замовчуванням",
-      "used-count": "Відповідні Memo ({{count}})"
+      "used-count": "Відповідні Memo ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "Якщо ви змінюєте тип постачальника або кінцеву точку, знову введіть ключ API.",

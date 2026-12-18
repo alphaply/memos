@@ -1032,7 +1032,16 @@
       "blur-inheritance": "Tilsløring gjelder også for underordnede tagger.",
       "tag-already-exists": "Taggen finnes allerede.",
       "default-color": "Misligholde",
-      "used-count": "Samsvarende Memo ({{count}})"
+      "used-count": "Samsvarende Memo ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "Hvis du endrer leverandørtype eller endepunkt, skriv inn API-nøkkelen din på nytt.",

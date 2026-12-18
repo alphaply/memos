@@ -71,6 +71,11 @@
 }
 
 @layer components {
+  /* Inline tag emojis are drawn by the stylesheet, leaving the Markdown text untouched. */
+  .mbe-tag[data-tag-emoji]::before {
+    content: attr(data-tag-emoji) " ";
+  }
+
   /* Mermaid diagrams drawn by Pele take the theme's colors; a new scheme recolors them live. */
   .pele {
     --pele-bg: var(--mu-surface);

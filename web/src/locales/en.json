@@ -1416,8 +1416,17 @@
       "blur-content": "Blur content",
       "blur-inheritance": "Blur also applies to child tags.",
       "default-color": "Default",
+      "emoji": "Emoji",
       "tag-already-exists": "This rule already exists.",
-      "used-count": "Matching memos ({{count}})"
+      "used-count": "Matching memos ({{count}})",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "resource-stats": {
       "label": "Resources",

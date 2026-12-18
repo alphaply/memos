@@ -54,6 +54,9 @@ func validateUserTagsSetting(setting *apipb.UserSetting_TagsSetting) error {
 				return errors.Wrapf(err, "background_color for %q", tag)
 			}
 		}
+		if len(strings.TrimSpace(metadata.GetEmoji())) > 32 {
+			return errors.Errorf("emoji for %q is too long", tag)
+		}
 	}
 	return nil
 }

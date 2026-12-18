@@ -1196,7 +1196,16 @@
       "blur-inheritance": "Η θόλωση ισχύει και για τις υποετικέτες.",
       "default-color": "Αθέτηση",
       "tag-already-exists": "Η ετικέτα υπάρχει ήδη.",
-      "used-count": "Memo που ταιριάζουν ({{count}})"
+      "used-count": "Memo που ταιριάζουν ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "resource-stats": {
       "label": "Πόροι",

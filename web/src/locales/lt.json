@@ -1202,7 +1202,16 @@
       "blur-inheritance": "Suliejimas taikomas ir antrinėms žymoms.",
       "default-color": "Numatytoji",
       "tag-already-exists": "Žyma jau yra.",
-      "used-count": "Atitinkantys „Memo“ ({{count}})"
+      "used-count": "Atitinkantys „Memo“ ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "resource-stats": {
       "label": "Ištekliai",

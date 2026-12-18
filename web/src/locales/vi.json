@@ -988,7 +988,16 @@
       "blur-inheritance": "Quy tắc làm mờ cũng áp dụng cho thẻ con.",
       "tag-already-exists": "Thẻ đã tồn tại.",
       "default-color": "Mặc định",
-      "used-count": "Memo phù hợp ({{count}})"
+      "used-count": "Memo phù hợp ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "Nếu bạn thay đổi loại nhà cung cấp hoặc điểm cuối, hãy nhập lại khóa API của bạn.",

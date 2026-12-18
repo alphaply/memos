@@ -1032,7 +1032,16 @@
       "blur-inheritance": "Untergeordnete Tags übernehmen die Unschärfe.",
       "tag-already-exists": "Tag existiert bereits.",
       "default-color": "Standard",
-      "used-count": "Passende Memos ({{count}})"
+      "used-count": "Passende Memos ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "Wenn Sie den Anbietertyp oder Endpunkt ändern, geben Sie Ihren API-Schlüssel erneut ein.",

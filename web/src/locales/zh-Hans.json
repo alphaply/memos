@@ -1119,7 +1119,16 @@
       "blur-inheritance": "模糊规则也适用于子标签。",
       "default-color": "默认",
       "tag-already-exists": "标签已经存在。",
-      "used-count": "匹配 {{count}} 条 Memo"
+      "used-count": "匹配 {{count}} 条 Memo",
+      "emoji": "Emoji 图标",
+      "ai-suggest": "AI 推荐",
+      "ai-suggest-failed": "AI 未能为该标签生成样式建议。",
+      "ai-auto-assign": "AI 自动分配",
+      "ai-assign-unstyled": "为未配置标签分配",
+      "ai-optimize-all": "优化全部标签",
+      "ai-assign-success": "已为 {{count}} 个标签更新样式",
+      "ai-assign-empty": "没有需要分配样式的标签。",
+      "ai-assign-failed": "AI 无法生成标签样式建议。"
     },
     "notification": {
       "email-description": "Memo 评论和提及时发送邮件副本。Gmail 可使用 smtp.gmail.com，端口 587 并开启 STARTTLS。",

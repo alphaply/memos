@@ -996,7 +996,16 @@
       "blur-inheritance": "يشمل التمويه الوسوم الفرعية أيضًا.",
       "tag-already-exists": "العلامة موجودة بالفعل.",
       "default-color": "افتراضي",
-      "used-count": "Memo مطابقة ({{count}})"
+      "used-count": "Memo مطابقة ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "إذا قمت بتغيير نوع الموفر أو نقطة النهاية، فأدخل مفتاح API الخاص بك مرة أخرى.",

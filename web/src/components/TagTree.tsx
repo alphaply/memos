@@ -11,7 +11,9 @@ import {
   sidebarRowStateAttributes,
   sidebarRowStateClasses,
 } from "@/components/AppSidebar/SidebarRow";
+import { useOptionalUserTagsSetting } from "@/contexts/AuthContext";
 import { useLocalStorage, useOverflowTitle } from "@/hooks";
+import { findTagMetadata } from "@/lib/tag";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
 
@@ -111,7 +113,9 @@ interface TagItemProps {
 
 const TagItem = ({ tag, depth, activeTag, expanded, onTagClick, onToggle }: TagItemProps) => {
   const t = useTranslate();
+  const userTagsSetting = useOptionalUserTagsSetting();
   const isTag = tag.amount !== undefined;
+  const emoji = isTag && userTagsSetting ? findTagMetadata(tag.text, userTagsSetting)?.emoji : undefined;
   const isActive = activeTag === tag.text;
   const isAncestorOfActiveTag = activeTag?.startsWith(`${tag.text}/`) ?? false;
   const hasSubTags = tag.subTags.length > 0;
@@ -148,7 +152,7 @@ const TagItem = ({ tag, depth, activeTag, expanded, onTagClick, onToggle }: TagI
             className={SIDEBAR_ROW_SLOT_BUTTON_CLASSES}
             onClick={() => onToggle(tag.text)}
           >
-            <SidebarTagMark className="group-hover:hidden group-has-[:focus-visible]:hidden" />
+            <SidebarTagMark emoji={emoji} className="group-hover:hidden group-has-[:focus-visible]:hidden" />
             <Chevron open={open} className="hidden group-hover:block group-has-[:focus-visible]:block" />
           </button>
         )}
@@ -161,7 +165,7 @@ const TagItem = ({ tag, depth, activeTag, expanded, onTagClick, onToggle }: TagI
             className={SIDEBAR_ROW_LABEL_CLASSES}
             onClick={() => onTagClick(tag.text)}
           >
-            {!hasSubTags && <SidebarTagMarkSlot />}
+            {!hasSubTags && <SidebarTagMarkSlot emoji={emoji} />}
             <span ref={labelRef} className="min-w-0 flex-1 truncate">
               {tag.key}
             </span>

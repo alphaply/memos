@@ -10,9 +10,7 @@ paths:
         get:
             tags:
                 - AIService
-            description: |-
-                GetEmbeddingIndexStatus reports how far the instance has indexed its memos for
-                 MemoService.SemanticSearchMemos. The caller must be an administrator.
+            description: "GetEmbeddingIndexStatus reports how far the instance has indexed its memos for\r\n MemoService.SemanticSearchMemos. The caller must be an administrator."
             operationId: AIService_GetEmbeddingIndexStatus
             responses:
                 "200":
@@ -31,9 +29,7 @@ paths:
         get:
             tags:
                 - AIService
-            description: |-
-                ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
-                 key rules and capabilities. The caller must be an administrator.
+            description: "ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,\r\n key rules and capabilities. The caller must be an administrator."
             operationId: AIService_ListAIProviderTypes
             responses:
                 "200":
@@ -52,9 +48,7 @@ paths:
         get:
             tags:
                 - AIService
-            description: |-
-                ListAIProviderModels lists the models a configured provider reports. Errors carry the AI failure reasons of
-                 InstanceService.UpdateInstanceSetting. The caller must be an administrator.
+            description: "ListAIProviderModels lists the models a configured provider reports. Errors carry the AI failure reasons of\r\n InstanceService.UpdateInstanceSetting. The caller must be an administrator."
             operationId: AIService_ListAIProviderModels
             parameters:
                 - name: providerId
@@ -70,6 +64,31 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/ListAIProviderModelsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/ai:suggestTagStyles:
+        post:
+            tags:
+                - AIService
+            description: SuggestTagStyles recommends a tag color and emoji for each tag the caller lists.
+            operationId: AIService_SuggestTagStyles
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SuggestTagStylesRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SuggestTagStylesResponse'
                 default:
                     description: Default error response
                     content:
@@ -105,9 +124,7 @@ paths:
         post:
             tags:
                 - AIService
-            description: |-
-                Transcribe transcribes an audio file with the instance's configured
-                 transcription provider. The caller must be signed in, and requests are rate limited per user.
+            description: "Transcribe transcribes an audio file with the instance's configured\r\n transcription provider. The caller must be signed in, and requests are rate limited per user."
             operationId: AIService_Transcribe
             requestBody:
                 content:
@@ -137,9 +154,7 @@ paths:
             parameters:
                 - name: pageSize
                   in: query
-                  description: |-
-                    Optional. The maximum number of attachments to return. The service may return fewer.
-                     If unspecified, at most 50 attachments are returned. Values above 1000 are coerced to 1000.
+                  description: "Optional. The maximum number of attachments to return. The service may return fewer.\r\n If unspecified, at most 50 attachments are returned. Values above 1000 are coerced to 1000."
                   schema:
                     type: integer
                     format: int32
@@ -150,22 +165,12 @@ paths:
                     type: string
                 - name: filter
                   in: query
-                  description: |-
-                    Optional. A CEL filter over the results.
-                     Example: `mime_type == "image/png"` or `filename.contains("test")`.
-                     Supported operators: ==, !=, <, <=, >, >=, : (contains), in.
-                     Supported fields: creator, filename, mime_type, create_time, memo_id, space.
-                     `creator` is the linked memo's creator, or the uploader for an unlinked attachment. It supports equality with a
-                     User resource name.
-                     `space` is the linked memo's Space resource name, or null when the attachment is unlinked or its memo has no
-                     space. It supports only a non-negated `==` comparison with a Space resource name or null.
+                  description: "Optional. A CEL filter over the results.\r\n Example: `mime_type == \"image/png\"` or `filename.contains(\"test\")`.\r\n Supported operators: ==, !=, <, <=, >, >=, : (contains), in.\r\n Supported fields: creator, filename, mime_type, create_time, memo_id, space.\r\n `creator` is the linked memo's creator, or the uploader for an unlinked attachment. It supports equality with a\r\n User resource name.\r\n `space` is the linked memo's Space resource name, or null when the attachment is unlinked or its memo has no\r\n space. It supports only a non-negated `==` comparison with a Space resource name or null."
                   schema:
                     type: string
                 - name: orderBy
                   in: query
-                  description: |-
-                    Optional. The order to sort results by, such as "create_time desc" or "filename asc". The service does not apply
-                     it yet.
+                  description: "Optional. The order to sort results by, such as \"create_time desc\" or \"filename asc\". The service does not apply\r\n it yet."
                   schema:
                     type: string
             responses:
@@ -189,9 +194,7 @@ paths:
             parameters:
                 - name: attachmentId
                   in: query
-                  description: |-
-                    Optional. The ID to use for the attachment. If empty, a unique ID is generated.
-                     Format: ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$
+                  description: "Optional. The ID to use for the attachment. If empty, a unique ID is generated.\r\n Format: ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$"
                   schema:
                     type: string
             requestBody:
@@ -217,9 +220,7 @@ paths:
         get:
             tags:
                 - AttachmentService
-            description: |-
-                GetAttachment gets an attachment by name. An unlinked attachment is visible only to its uploader and admins;
-                 a linked attachment follows the read access of its memo.
+            description: "GetAttachment gets an attachment by name. An unlinked attachment is visible only to its uploader and admins;\r\n a linked attachment follows the read access of its memo."
             operationId: AttachmentService_GetAttachment
             parameters:
                 - name: attachment
@@ -266,9 +267,7 @@ paths:
         patch:
             tags:
                 - AttachmentService
-            description: |-
-                UpdateAttachment updates an attachment. Only `filename` can be updated. The caller must be the uploader or an
-                 admin.
+            description: "UpdateAttachment updates an attachment. Only `filename` can be updated. The caller must be the uploader or an\r\n admin."
             operationId: AttachmentService_UpdateAttachment
             parameters:
                 - name: attachment
@@ -306,9 +305,7 @@ paths:
         post:
             tags:
                 - AttachmentService
-            description: |-
-                BatchDeleteAttachments deletes up to 100 attachments in one atomic request. The caller must be the uploader of
-                 each attachment or an admin.
+            description: "BatchDeleteAttachments deletes up to 100 attachments in one atomic request. The caller must be the uploader of\r\n each attachment or an admin."
             operationId: AttachmentService_BatchDeleteAttachments
             requestBody:
                 content:
@@ -330,10 +327,7 @@ paths:
         post:
             tags:
                 - AttachmentService
-            description: |-
-                UploadAttachment uploads a file in bounded chunks. The first call carries the spec and returns an upload_id;
-                 later calls carry that upload_id. Uploads are bound to the authenticated user, expire after 30 minutes of
-                 inactivity, and do not survive a server restart.
+            description: "UploadAttachment uploads a file in bounded chunks. The first call carries the spec and returns an upload_id;\r\n later calls carry that upload_id. Uploads are bound to the authenticated user, expire after 30 minutes of\r\n inactivity, and do not survive a server restart."
             operationId: AttachmentService_UploadAttachment
             requestBody:
                 content:
@@ -358,10 +352,7 @@ paths:
         get:
             tags:
                 - AuthService
-            description: |-
-                GetCurrentUser returns the authenticated user, similar to OIDC's /userinfo endpoint.
-                 When the caller is not signed in or the account is no longer active, clears the refresh token cookie and returns
-                 UNAUTHENTICATED.
+            description: "GetCurrentUser returns the authenticated user, similar to OIDC's /userinfo endpoint.\r\n When the caller is not signed in or the account is no longer active, clears the refresh token cookie and returns\r\n UNAUTHENTICATED."
             operationId: AuthService_GetCurrentUser
             responses:
                 "200":
@@ -380,11 +371,7 @@ paths:
         post:
             tags:
                 - AuthService
-            description: |-
-                RefreshToken exchanges the refresh token for a new access token.
-                 The refresh token is read from the HttpOnly cookie and rotated: the old token is revoked and a new one with a
-                 fresh 30-day expiry is set in the cookie.
-                 Public, so it can be called after the access token has expired.
+            description: "RefreshToken exchanges the refresh token for a new access token.\r\n The refresh token is read from the HttpOnly cookie and rotated: the old token is revoked and a new one with a\r\n fresh 30-day expiry is set in the cookie.\r\n Public, so it can be called after the access token has expired."
             operationId: AuthService_RefreshToken
             requestBody:
                 content:
@@ -409,10 +396,7 @@ paths:
         post:
             tags:
                 - AuthService
-            description: |-
-                SignIn authenticates a user with password or SSO credentials.
-                 On success, returns a short-lived access token and sets a refresh token in an HttpOnly cookie.
-                 Public. Attempts are rate limited. Archived users cannot sign in.
+            description: "SignIn authenticates a user with password or SSO credentials.\r\n On success, returns a short-lived access token and sets a refresh token in an HttpOnly cookie.\r\n Public. Attempts are rate limited. Archived users cannot sign in."
             operationId: AuthService_SignIn
             requestBody:
                 content:
@@ -437,9 +421,7 @@ paths:
         post:
             tags:
                 - AuthService
-            description: |-
-                SignOut ends the current session.
-                 Revokes the refresh token from the cookie and clears the cookie.
+            description: "SignOut ends the current session.\r\n Revokes the refresh token from the cookie and clears the cookie."
             operationId: AuthService_SignOut
             responses:
                 "200":
@@ -455,9 +437,7 @@ paths:
         get:
             tags:
                 - IdentityProviderService
-            description: |-
-                ListIdentityProviders lists identity providers.
-                 Public, so the sign-in page can show SSO options. Client secrets are never returned.
+            description: "ListIdentityProviders lists identity providers.\r\n Public, so the sign-in page can show SSO options. Client secrets are never returned."
             operationId: IdentityProviderService_ListIdentityProviders
             responses:
                 "200":
@@ -475,18 +455,12 @@ paths:
         post:
             tags:
                 - IdentityProviderService
-            description: |-
-                CreateIdentityProvider creates an identity provider.
-                 Requires the admin role. Fails with FAILED_PRECONDITION when the ID belongs to a provider configured by the
-                 deployment.
+            description: "CreateIdentityProvider creates an identity provider.\r\n Requires the admin role. Fails with FAILED_PRECONDITION when the ID belongs to a provider configured by the\r\n deployment."
             operationId: IdentityProviderService_CreateIdentityProvider
             parameters:
                 - name: identityProviderId
                   in: query
-                  description: |-
-                    Optional. The ID to use for the identity provider, which becomes the final component of the resource name.
-                     If empty, the server generates one.
-                     Format: ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$
+                  description: "Optional. The ID to use for the identity provider, which becomes the final component of the resource name.\r\n If empty, the server generates one.\r\n Format: ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$"
                   schema:
                     type: string
             requestBody:
@@ -512,9 +486,7 @@ paths:
         get:
             tags:
                 - IdentityProviderService
-            description: |-
-                GetIdentityProvider gets an identity provider.
-                 The client secret is never returned.
+            description: "GetIdentityProvider gets an identity provider.\r\n The client secret is never returned."
             operationId: IdentityProviderService_GetIdentityProvider
             parameters:
                 - name: identity-provider
@@ -539,10 +511,7 @@ paths:
         delete:
             tags:
                 - IdentityProviderService
-            description: |-
-                DeleteIdentityProvider deletes an identity provider.
-                 Requires the admin role. Providers configured by the deployment cannot be deleted. Fails with
-                 FAILED_PRECONDITION when password sign-in is disabled and no other effective provider remains.
+            description: "DeleteIdentityProvider deletes an identity provider.\r\n Requires the admin role. Providers configured by the deployment cannot be deleted. Fails with\r\n FAILED_PRECONDITION when password sign-in is disabled and no other effective provider remains."
             operationId: IdentityProviderService_DeleteIdentityProvider
             parameters:
                 - name: identity-provider
@@ -564,9 +533,7 @@ paths:
         patch:
             tags:
                 - IdentityProviderService
-            description: |-
-                UpdateIdentityProvider updates an identity provider.
-                 Requires the admin role. Providers configured by the deployment cannot be updated.
+            description: "UpdateIdentityProvider updates an identity provider.\r\n Requires the admin role. Providers configured by the deployment cannot be updated."
             operationId: IdentityProviderService_UpdateIdentityProvider
             parameters:
                 - name: identity-provider
@@ -577,9 +544,7 @@ paths:
                     type: string
                 - name: updateMask
                   in: query
-                  description: |-
-                    Required. The fields to update. Supported paths: title, identifier_filter, config; other paths are ignored.
-                     An empty OAuth2 client secret in config keeps the stored secret.
+                  description: "Required. The fields to update. Supported paths: title, identifier_filter, config; other paths are ignored.\r\n An empty OAuth2 client secret in config keeps the stored secret."
                   schema:
                     type: string
                     format: field-mask
@@ -788,81 +753,38 @@ paths:
         get:
             tags:
                 - MemoService
-            description: |-
-                ListMemos lists the memos the caller can read, comments included. Narrow
-                 to top-level memos with the filter `parent == null`. Anonymous callers can
-                 list only when the instance allows public access.
+            description: "ListMemos lists the memos the caller can read, comments included. Narrow\r\n to top-level memos with the filter `parent == null`. Anonymous callers can\r\n list only when the instance allows public access."
             operationId: MemoService_ListMemos
             parameters:
                 - name: pageSize
                   in: query
-                  description: |-
-                    Optional. The maximum number of memos to return. The service may return
-                     fewer. Defaults to 50; values above 1000 are coerced to 1000.
+                  description: "Optional. The maximum number of memos to return. The service may return\r\n fewer. Defaults to 50; values above 1000 are coerced to 1000."
                   schema:
                     type: integer
                     format: int32
                 - name: pageToken
                   in: query
-                  description: |-
-                    Optional. A page token from a previous call. Provide it to retrieve the
-                     next page.
+                  description: "Optional. A page token from a previous call. Provide it to retrieve the\r\n next page."
                   schema:
                     type: string
                 - name: filter
                   in: query
-                  description: |-
-                    Optional. A CEL expression to filter memos. Combine terms with && and ||.
-                     Available fields:
-                       name (string resource name; match several with
-                         `name in ["memos/abc", "memos/def"]`),
-                       content (string), creator (string, e.g. "users/1"),
-                       created_ts / updated_ts (timestamp), pinned (bool),
-                       visibility (string: PRIVATE | PROTECTED | PUBLIC | SPACE),
-                       space (string resource name, or null when the memo has no space;
-                         supports == and comparisons against null, e.g. space != null),
-                       parent (string resource name of the memo this one comments on, or null
-                         for a top-level memo; supports == and comparisons against null),
-                       tags (list<string>; match with `"work" in tags`, not `tag == "work"`),
-                       has_task_list / has_link / has_code / has_incomplete_tasks (bool),
-                       has_location (bool; true when the memo has a location attached),
-                       has_attachments (bool; true when a file is attached to the memo),
-                       has_image (bool; true when the content contains a Markdown image or an
-                         image file is attached).
-                     Note: the time fields here are created_ts / updated_ts, which differ from
-                     the create_time / update_time names used by order_by.
-                     Examples:
-                       pinned == true && visibility == "PUBLIC"
-                       space == "spaces/team" or space == null
-                       parent == null (top-level memos only)
-                       parent == "memos/abc" (the comments on one memo)
-                       tags.exists(t, t == "urgent")
-                       content.contains("roadmap") && created_ts > now - duration("168h")
+                  description: "Optional. A CEL expression to filter memos. Combine terms with && and ||.\r\n Available fields:\r\n   name (string resource name; match several with\r\n     `name in [\"memos/abc\", \"memos/def\"]`),\r\n   content (string), creator (string, e.g. \"users/1\"),\r\n   created_ts / updated_ts (timestamp), pinned (bool),\r\n   visibility (string: PRIVATE | PROTECTED | PUBLIC | SPACE),\r\n   space (string resource name, or null when the memo has no space;\r\n     supports == and comparisons against null, e.g. space != null),\r\n   parent (string resource name of the memo this one comments on, or null\r\n     for a top-level memo; supports == and comparisons against null),\r\n   tags (list<string>; match with `\"work\" in tags`, not `tag == \"work\"`),\r\n   has_task_list / has_link / has_code / has_incomplete_tasks (bool),\r\n   has_location (bool; true when the memo has a location attached),\r\n   has_attachments (bool; true when a file is attached to the memo),\r\n   has_image (bool; true when the content contains a Markdown image or an\r\n     image file is attached).\r\n Note: the time fields here are created_ts / updated_ts, which differ from\r\n the create_time / update_time names used by order_by.\r\n Examples:\r\n   pinned == true && visibility == \"PUBLIC\"\r\n   space == \"spaces/team\" or space == null\r\n   parent == null (top-level memos only)\r\n   parent == \"memos/abc\" (the comments on one memo)\r\n   tags.exists(t, t == \"urgent\")\r\n   content.contains(\"roadmap\") && created_ts > now - duration(\"168h\")"
                   schema:
                     type: string
                 - name: orderBy
                   in: query
-                  description: |-
-                    Optional. The order to sort results by, as a comma-separated list of
-                     fields following AIP-132. Defaults to "create_time desc".
-                     Supported fields: pinned, create_time, update_time, name.
-                     Example: "pinned desc, create_time desc" or "update_time asc".
-                     Note: order_by uses create_time / update_time, while the filter
-                     expression uses created_ts / updated_ts for the same timestamps.
+                  description: "Optional. The order to sort results by, as a comma-separated list of\r\n fields following AIP-132. Defaults to \"create_time desc\".\r\n Supported fields: pinned, create_time, update_time, name.\r\n Example: \"pinned desc, create_time desc\" or \"update_time asc\".\r\n Note: order_by uses create_time / update_time, while the filter\r\n expression uses created_ts / updated_ts for the same timestamps."
                   schema:
                     type: string
                 - name: showDeleted
                   in: query
-                  description: |-
-                    Optional. Whether to include deleted memos. Currently ignored by the
-                     server.
+                  description: "Optional. Whether to include deleted memos. Currently ignored by the\r\n server."
                   schema:
                     type: boolean
                 - name: state
                   in: query
-                  description: |-
-                    Optional. The state of the memos to list. Defaults to NORMAL. Set to
-                     ARCHIVED to list the caller's own archived memos.
+                  description: "Optional. The state of the memos to list. Defaults to NORMAL. Set to\r\n ARCHIVED to list the caller's own archived memos."
                   schema:
                     enum:
                         - STATE_UNSPECIFIED
@@ -886,19 +808,12 @@ paths:
         post:
             tags:
                 - MemoService
-            description: |-
-                CreateMemo creates a memo owned by the authenticated user. The request body
-                 is a Memo; set its Markdown content and visibility (defaults to PRIVATE).
-                 Set memo.parent to create a comment on that memo, which must be readable by
-                 the caller and not archived. Requires authentication.
+            description: "CreateMemo creates a memo owned by the authenticated user. The request body\r\n is a Memo; set its Markdown content and visibility (defaults to PRIVATE).\r\n Set memo.parent to create a comment on that memo, which must be readable by\r\n the caller and not archived. Requires authentication."
             operationId: MemoService_CreateMemo
             parameters:
                 - name: memoId
                   in: query
-                  description: |-
-                    Optional. The ID to use for the memo, which becomes the final segment of
-                     its resource name. If empty, a unique ID is generated.
-                     Format: ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$
+                  description: "Optional. The ID to use for the memo, which becomes the final segment of\r\n its resource name. If empty, a unique ID is generated.\r\n Format: ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$"
                   schema:
                     type: string
             requestBody:
@@ -999,10 +914,7 @@ paths:
         delete:
             tags:
                 - MemoService
-            description: |-
-                DeleteMemo deletes the named memo and its comment subtree, including nested
-                 replies and their owned resources. It removes incident relations for all
-                 deleted memos. Requires memo management permission.
+            description: "DeleteMemo deletes the named memo and its comment subtree, including nested\r\n replies and their owned resources. It removes incident relations for all\r\n deleted memos. Requires memo management permission."
             operationId: MemoService_DeleteMemo
             parameters:
                 - name: memo
@@ -1013,9 +925,7 @@ paths:
                     type: string
                 - name: force
                   in: query
-                  description: |-
-                    Optional. Currently ignored by the server; deletion always includes the
-                     comment subtree.
+                  description: "Optional. Currently ignored by the server; deletion always includes the\r\n comment subtree."
                   schema:
                     type: boolean
             responses:
@@ -1031,10 +941,7 @@ paths:
         patch:
             tags:
                 - MemoService
-            description: |-
-                UpdateMemo updates the fields listed in update_mask. Requires memo
-                 management permission. When a Space admin archives another user's memo
-                 or makes it private, the response contains only the memo name.
+            description: "UpdateMemo updates the fields listed in update_mask. Requires memo\r\n management permission. When a Space admin archives another user's memo\r\n or makes it private, the response contains only the memo name."
             operationId: MemoService_UpdateMemo
             parameters:
                 - name: memo
@@ -1045,10 +952,7 @@ paths:
                     type: string
                 - name: updateMask
                   in: query
-                  description: |-
-                    Required. The fields to update. Supported paths: content, visibility,
-                     space, pinned, state, create_time, update_time, location, attachments,
-                     relations.
+                  description: "Required. The fields to update. Supported paths: content, visibility,\r\n space, pinned, state, create_time, update_time, location, attachments,\r\n relations."
                   schema:
                     type: string
                     format: field-mask
@@ -1075,9 +979,7 @@ paths:
         get:
             tags:
                 - MemoService
-            description: |-
-                ListMemoAttachments lists the attachments of a memo. Requires read access
-                 to the memo.
+            description: "ListMemoAttachments lists the attachments of a memo. Requires read access\r\n to the memo."
             operationId: MemoService_ListMemoAttachments
             parameters:
                 - name: memo
@@ -1088,17 +990,13 @@ paths:
                     type: string
                 - name: pageSize
                   in: query
-                  description: |-
-                    Optional. The maximum number of attachments to return. The service may
-                     return fewer. Currently ignored; all attachments are returned.
+                  description: "Optional. The maximum number of attachments to return. The service may\r\n return fewer. Currently ignored; all attachments are returned."
                   schema:
                     type: integer
                     format: int32
                 - name: pageToken
                   in: query
-                  description: |-
-                    Optional. A page token from a previous call. Provide it to retrieve the
-                     next page. Currently ignored.
+                  description: "Optional. A page token from a previous call. Provide it to retrieve the\r\n next page. Currently ignored."
                   schema:
                     type: string
             responses:
@@ -1117,10 +1015,7 @@ paths:
         patch:
             tags:
                 - MemoService
-            description: |-
-                SetMemoAttachments replaces the full set of attachments on a memo with the
-                 provided list (not an append). Pass the complete desired set; an empty list
-                 clears all attachments. Idempotent. Requires memo management permission.
+            description: "SetMemoAttachments replaces the full set of attachments on a memo with the\r\n provided list (not an append). Pass the complete desired set; an empty list\r\n clears all attachments. Idempotent. Requires memo management permission."
             operationId: MemoService_SetMemoAttachments
             parameters:
                 - name: memo
@@ -1149,9 +1044,7 @@ paths:
         get:
             tags:
                 - MemoService
-            description: |-
-                ListMemoReactions lists the reactions on a memo. Requires read access to
-                 the memo.
+            description: "ListMemoReactions lists the reactions on a memo. Requires read access to\r\n the memo."
             operationId: MemoService_ListMemoReactions
             parameters:
                 - name: memo
@@ -1162,17 +1055,13 @@ paths:
                     type: string
                 - name: pageSize
                   in: query
-                  description: |-
-                    Optional. The maximum number of reactions to return. The service may
-                     return fewer. Currently ignored; all reactions are returned.
+                  description: "Optional. The maximum number of reactions to return. The service may\r\n return fewer. Currently ignored; all reactions are returned."
                   schema:
                     type: integer
                     format: int32
                 - name: pageToken
                   in: query
-                  description: |-
-                    Optional. A page token from a previous call. Provide it to retrieve the
-                     next page. Currently ignored.
+                  description: "Optional. A page token from a previous call. Provide it to retrieve the\r\n next page. Currently ignored."
                   schema:
                     type: string
             responses:
@@ -1191,9 +1080,7 @@ paths:
         post:
             tags:
                 - MemoService
-            description: |-
-                UpsertMemoReaction adds or updates the authenticated user's reaction on a
-                 memo. Requires read access to the memo.
+            description: "UpsertMemoReaction adds or updates the authenticated user's reaction on a\r\n memo. Requires read access to the memo."
             operationId: MemoService_UpsertMemoReaction
             parameters:
                 - name: memo
@@ -1225,9 +1112,7 @@ paths:
         delete:
             tags:
                 - MemoService
-            description: |-
-                DeleteMemoReaction deletes a reaction. Requires the reaction creator or an
-                 instance administrator.
+            description: "DeleteMemoReaction deletes a reaction. Requires the reaction creator or an\r\n instance administrator."
             operationId: MemoService_DeleteMemoReaction
             parameters:
                 - name: memo
@@ -1256,9 +1141,7 @@ paths:
         get:
             tags:
                 - MemoService
-            description: |-
-                ListMemoRelations lists the relations of a memo in both directions.
-                 Requires read access to the memo.
+            description: "ListMemoRelations lists the relations of a memo in both directions.\r\n Requires read access to the memo."
             operationId: MemoService_ListMemoRelations
             parameters:
                 - name: memo
@@ -1269,17 +1152,13 @@ paths:
                     type: string
                 - name: pageSize
                   in: query
-                  description: |-
-                    Optional. The maximum number of relations to return. The service may
-                     return fewer. Defaults to 50; values above 1000 are coerced to 1000.
+                  description: "Optional. The maximum number of relations to return. The service may\r\n return fewer. Defaults to 50; values above 1000 are coerced to 1000."
                   schema:
                     type: integer
                     format: int32
                 - name: pageToken
                   in: query
-                  description: |-
-                    Optional. A page token from a previous call. Provide it to retrieve the
-                     next page.
+                  description: "Optional. A page token from a previous call. Provide it to retrieve the\r\n next page."
                   schema:
                     type: string
             responses:
@@ -1298,9 +1177,7 @@ paths:
         patch:
             tags:
                 - MemoService
-            description: |-
-                SetMemoRelations replaces the full set of relations on a memo with the
-                 provided list. An empty list clears them. Requires memo management permission.
+            description: "SetMemoRelations replaces the full set of relations on a memo with the\r\n provided list. An empty list clears them. Requires memo management permission."
             operationId: MemoService_SetMemoRelations
             parameters:
                 - name: memo
@@ -1354,9 +1231,7 @@ paths:
         post:
             tags:
                 - MemoService
-            description: |-
-                CreateMemoShare creates a share link for a memo. Requires memo management
-                 permission. Only active memos without SPACE visibility can be shared.
+            description: "CreateMemoShare creates a share link for a memo. Requires memo management\r\n permission. Only active memos without SPACE visibility can be shared."
             operationId: MemoService_CreateMemoShare
             parameters:
                 - name: memo
@@ -1417,47 +1292,33 @@ paths:
         get:
             tags:
                 - MemoService
-            description: |-
-                SemanticSearchMemos lists the memos closest in meaning to a phrase or a
-                 natural-language description, closest first, among the memos the caller can
-                 read. It does not match words; use ListMemos with a content.contains filter
-                 for that. Requires authentication and an embedding model on the instance.
+            description: "SemanticSearchMemos lists the memos closest in meaning to a phrase or a\r\n natural-language description, closest first, among the memos the caller can\r\n read. It does not match words; use ListMemos with a content.contains filter\r\n for that. Requires authentication and an embedding model on the instance."
             operationId: MemoService_SemanticSearchMemos
             parameters:
                 - name: query
                   in: query
-                  description: |-
-                    Required. A phrase or a natural-language description of what to find, from
-                     1 to 1024 characters.
+                  description: "Required. A phrase or a natural-language description of what to find, from\r\n 1 to 1024 characters."
                   schema:
                     type: string
                 - name: pageSize
                   in: query
-                  description: |-
-                    Optional. The maximum number of memos to return. The service may return
-                     fewer. Defaults to 50; values above 1000 are coerced to 1000.
+                  description: "Optional. The maximum number of memos to return. The service may return\r\n fewer. Defaults to 50; values above 1000 are coerced to 1000."
                   schema:
                     type: integer
                     format: int32
                 - name: pageToken
                   in: query
-                  description: |-
-                    Optional. A page token from a previous call. Provide it to retrieve the
-                     next page.
+                  description: "Optional. A page token from a previous call. Provide it to retrieve the\r\n next page."
                   schema:
                     type: string
                 - name: filter
                   in: query
-                  description: |-
-                    Optional. A CEL expression to filter memos, in the same grammar and with
-                     the same fields as ListMemosRequest.filter.
+                  description: "Optional. A CEL expression to filter memos, in the same grammar and with\r\n the same fields as ListMemosRequest.filter."
                   schema:
                     type: string
                 - name: state
                   in: query
-                  description: |-
-                    Optional. The state of the memos to search. Defaults to NORMAL. Set to
-                     ARCHIVED to search the caller's own archived memos.
+                  description: "Optional. The state of the memos to search. Defaults to NORMAL. Set to\r\n ARCHIVED to search the caller's own archived memos."
                   schema:
                     enum:
                         - STATE_UNSPECIFIED
@@ -1482,9 +1343,7 @@ paths:
         get:
             tags:
                 - MemoService
-            description: |-
-                GetSharedMemo resolves a share token to its memo. No authentication is
-                 required. Returns NOT_FOUND if the token is invalid or expired.
+            description: "GetSharedMemo resolves a share token to its memo. No authentication is\r\n required. Returns NOT_FOUND if the token is invalid or expired."
             operationId: MemoService_GetSharedMemo
             parameters:
                 - name: shareToken
@@ -1540,17 +1399,12 @@ paths:
         post:
             tags:
                 - SpaceService
-            description: |-
-                CreateSpace creates a space and makes the authenticated caller its first
-                 administrator.
+            description: "CreateSpace creates a space and makes the authenticated caller its first\r\n administrator."
             operationId: SpaceService_CreateSpace
             parameters:
                 - name: spaceId
                   in: query
-                  description: |-
-                    Optional. The ID to use for the space, which becomes the final segment of
-                     its resource name. If empty, a UUID v4 is generated. Must match
-                     ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$.
+                  description: "Optional. The ID to use for the space, which becomes the final segment of\r\n its resource name. If empty, a UUID v4 is generated. Must match\r\n ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$."
                   schema:
                     type: string
             requestBody:
@@ -1576,9 +1430,7 @@ paths:
         get:
             tags:
                 - SpaceService
-            description: |-
-                GetSpace gets a space of which the authenticated caller is a member.
-                 Spaces the caller is not a member of are reported as not found.
+            description: "GetSpace gets a space of which the authenticated caller is a member.\r\n Spaces the caller is not a member of are reported as not found."
             operationId: SpaceService_GetSpace
             parameters:
                 - name: space
@@ -1603,10 +1455,7 @@ paths:
         delete:
             tags:
                 - SpaceService
-            description: |-
-                DeleteSpace permanently deletes a space and every memo currently placed
-                 in it. It never follows memo relations to other memos. Only a space
-                 administrator can delete a space.
+            description: "DeleteSpace permanently deletes a space and every memo currently placed\r\n in it. It never follows memo relations to other memos. Only a space\r\n administrator can delete a space."
             operationId: SpaceService_DeleteSpace
             parameters:
                 - name: space
@@ -1628,9 +1477,7 @@ paths:
         patch:
             tags:
                 - SpaceService
-            description: |-
-                UpdateSpace updates space metadata. Only a space administrator can update
-                 a space.
+            description: "UpdateSpace updates space metadata. Only a space administrator can update\r\n a space."
             operationId: SpaceService_UpdateSpace
             parameters:
                 - name: space
@@ -1668,9 +1515,7 @@ paths:
         get:
             tags:
                 - SpaceService
-            description: |-
-                ListSpaceInvitations lists the pending invitations for a space. Only a
-                 space administrator can list them.
+            description: "ListSpaceInvitations lists the pending invitations for a space. Only a\r\n space administrator can list them."
             operationId: SpaceService_ListSpaceInvitations
             parameters:
                 - name: space
@@ -1706,10 +1551,7 @@ paths:
         post:
             tags:
                 - SpaceService
-            description: |-
-                CreateSpaceInvitation invites an existing active user to a space. Only a
-                 space administrator can invite. The invitee gets no space access until
-                 they accept.
+            description: "CreateSpaceInvitation invites an existing active user to a space. Only a\r\n space administrator can invite. The invitee gets no space access until\r\n they accept."
             operationId: SpaceService_CreateSpaceInvitation
             parameters:
                 - name: space
@@ -1741,9 +1583,7 @@ paths:
         get:
             tags:
                 - SpaceService
-            description: |-
-                GetSpaceInvitation gets one pending invitation. Only the invitee or a
-                 space administrator can get it.
+            description: "GetSpaceInvitation gets one pending invitation. Only the invitee or a\r\n space administrator can get it."
             operationId: SpaceService_GetSpaceInvitation
             parameters:
                 - name: space
@@ -1774,9 +1614,7 @@ paths:
         delete:
             tags:
                 - SpaceService
-            description: |-
-                DeleteSpaceInvitation revokes a pending invitation. Only a space
-                 administrator can revoke it.
+            description: "DeleteSpaceInvitation revokes a pending invitation. Only a space\r\n administrator can revoke it."
             operationId: SpaceService_DeleteSpaceInvitation
             parameters:
                 - name: space
@@ -1805,9 +1643,7 @@ paths:
         post:
             tags:
                 - SpaceService
-            description: |-
-                AcceptSpaceInvitation accepts a pending invitation and creates a
-                 membership with the invited role. Only the invitee can accept it.
+            description: "AcceptSpaceInvitation accepts a pending invitation and creates a\r\n membership with the invited role. Only the invitee can accept it."
             operationId: SpaceService_AcceptSpaceInvitation
             parameters:
                 - name: space
@@ -1845,9 +1681,7 @@ paths:
         post:
             tags:
                 - SpaceService
-            description: |-
-                DeclineSpaceInvitation declines a pending invitation without creating a
-                 membership. Only the invitee can decline it.
+            description: "DeclineSpaceInvitation declines a pending invitation without creating a\r\n membership. Only the invitee can decline it."
             operationId: SpaceService_DeclineSpaceInvitation
             parameters:
                 - name: space
@@ -1882,9 +1716,7 @@ paths:
         get:
             tags:
                 - SpaceService
-            description: |-
-                ListSpaceMembers lists the members of a space. The caller must be a member
-                 of the space.
+            description: "ListSpaceMembers lists the members of a space. The caller must be a member\r\n of the space."
             operationId: SpaceService_ListSpaceMembers
             parameters:
                 - name: space
@@ -1921,9 +1753,7 @@ paths:
         get:
             tags:
                 - SpaceService
-            description: |-
-                GetSpaceMember gets one membership in a space. The caller must be a member
-                 of the space.
+            description: "GetSpaceMember gets one membership in a space. The caller must be a member\r\n of the space."
             operationId: SpaceService_GetSpaceMember
             parameters:
                 - name: space
@@ -1954,10 +1784,7 @@ paths:
         delete:
             tags:
                 - SpaceService
-            description: |-
-                DeleteSpaceMember removes a member. A space administrator can remove any
-                 member, and a member may delete their own membership to leave the space.
-                 A space must keep at least one administrator.
+            description: "DeleteSpaceMember removes a member. A space administrator can remove any\r\n member, and a member may delete their own membership to leave the space.\r\n A space must keep at least one administrator."
             operationId: SpaceService_DeleteSpaceMember
             parameters:
                 - name: space
@@ -1985,9 +1812,7 @@ paths:
         patch:
             tags:
                 - SpaceService
-            description: |-
-                UpdateSpaceMember changes a member's space role. Only a space administrator
-                 can change roles, and a space must keep at least one administrator.
+            description: "UpdateSpaceMember changes a member's space role. Only a space administrator\r\n can change roles, and a space must keep at least one administrator."
             operationId: SpaceService_UpdateSpaceMember
             parameters:
                 - name: space
@@ -2004,9 +1829,7 @@ paths:
                     type: string
                 - name: updateMask
                   in: query
-                  description: |-
-                    Required. The fields to update. Must include role. The user path is also
-                     accepted, but the user must match the existing member and is never changed.
+                  description: "Required. The fields to update. Must include role. The user path is also\r\n accepted, but the user must match the existing member and is never changed."
                   schema:
                     type: string
                     format: field-mask
@@ -2038,26 +1861,18 @@ paths:
             parameters:
                 - name: pageSize
                   in: query
-                  description: |-
-                    Optional. The maximum number of users to return. The service may return
-                     fewer. If unspecified, at most 50 users are returned. The maximum value is
-                     1000; values above 1000 are coerced to 1000.
+                  description: "Optional. The maximum number of users to return. The service may return\r\n fewer. If unspecified, at most 50 users are returned. The maximum value is\r\n 1000; values above 1000 are coerced to 1000."
                   schema:
                     type: integer
                     format: int32
                 - name: pageToken
                   in: query
-                  description: |-
-                    Optional. A page token from a previous call. Provide it to retrieve the
-                     next page.
+                  description: "Optional. A page token from a previous call. Provide it to retrieve the\r\n next page."
                   schema:
                     type: string
                 - name: filter
                   in: query
-                  description: |-
-                    Optional. A CEL filter on the users. Only `username == '<username>'` is
-                     supported.
-                     Example: "username == 'steven'"
+                  description: "Optional. A CEL filter on the users. Only `username == '<username>'` is\r\n supported.\r\n Example: \"username == 'steven'\""
                   schema:
                     type: string
                 - name: showDeleted
@@ -2081,19 +1896,12 @@ paths:
         post:
             tags:
                 - UserService
-            description: |-
-                CreateUser requires password authentication to be enabled, including for
-                 admin calls and first-time setup. The first user becomes an admin.
-                 After setup, only admins can create users when registration is closed.
-                 Self-registration always grants the USER role.
+            description: "CreateUser requires password authentication to be enabled, including for\r\n admin calls and first-time setup. The first user becomes an admin.\r\n After setup, only admins can create users when registration is closed.\r\n Self-registration always grants the USER role."
             operationId: UserService_CreateUser
             parameters:
                 - name: userId
                   in: query
-                  description: |-
-                    Optional. The resource ID to use for this user. If set, it must equal
-                     user.username and follow the username format.
-                     Format: ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$
+                  description: "Optional. The resource ID to use for this user. If set, it must equal\r\n user.username and follow the username format.\r\n Format: ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$"
                   schema:
                     type: string
                 - name: validateOnly
@@ -2160,9 +1968,7 @@ paths:
         delete:
             tags:
                 - UserService
-            description: |-
-                DeleteUser deletes a user. Users may delete themselves; admins may delete
-                 anyone. A user who belongs to any space cannot be deleted.
+            description: "DeleteUser deletes a user. Users may delete themselves; admins may delete\r\n anyone. A user who belongs to any space cannot be deleted."
             operationId: UserService_DeleteUser
             parameters:
                 - name: user
@@ -2173,9 +1979,7 @@ paths:
                     type: string
                 - name: force
                   in: query
-                  description: |-
-                    Optional. Currently ignored; deleting a user who belongs to any space
-                     fails with FAILED_PRECONDITION.
+                  description: "Optional. Currently ignored; deleting a user who belongs to any space\r\n fails with FAILED_PRECONDITION."
                   schema:
                     type: boolean
             responses:
@@ -2191,10 +1995,7 @@ paths:
         patch:
             tags:
                 - UserService
-            description: |-
-                UpdateUser updates a user. Users may update themselves; admins may update
-                 anyone. Password changes require password authentication to be enabled
-                 and end the user's other sessions.
+            description: "UpdateUser updates a user. Users may update themselves; admins may update\r\n anyone. Password changes require password authentication to be enabled\r\n and end the user's other sessions."
             operationId: UserService_UpdateUser
             parameters:
                 - name: user
@@ -2205,10 +2006,7 @@ paths:
                     type: string
                 - name: updateMask
                   in: query
-                  description: |-
-                    Required. The fields to update. Supported paths: username, display_name,
-                     email, avatar_url, description, password, role, state. role and state
-                     require an admin.
+                  description: "Required. The fields to update. Supported paths: username, display_name,\r\n email, avatar_url, description, password, role, state. role and state\r\n require an admin."
                   schema:
                     type: string
                     format: field-mask
@@ -2240,9 +2038,7 @@ paths:
         get:
             tags:
                 - UserService
-            description: |-
-                ListLinkedIdentities lists the SSO identities linked to a user. The user
-                 and admins may call it.
+            description: "ListLinkedIdentities lists the SSO identities linked to a user. The user\r\n and admins may call it."
             operationId: UserService_ListLinkedIdentities
             parameters:
                 - name: user
@@ -2267,9 +2063,7 @@ paths:
         post:
             tags:
                 - UserService
-            description: |-
-                CreateLinkedIdentity completes an OAuth flow and links the resulting SSO
-                 identity to the authenticated user, who must be the parent.
+            description: "CreateLinkedIdentity completes an OAuth flow and links the resulting SSO\r\n identity to the authenticated user, who must be the parent."
             operationId: UserService_CreateLinkedIdentity
             parameters:
                 - name: user
@@ -2301,9 +2095,7 @@ paths:
         get:
             tags:
                 - UserService
-            description: |-
-                GetLinkedIdentity gets an SSO identity linked to a user. The user and
-                 admins may call it.
+            description: "GetLinkedIdentity gets an SSO identity linked to a user. The user and\r\n admins may call it."
             operationId: UserService_GetLinkedIdentity
             parameters:
                 - name: user
@@ -2334,9 +2126,7 @@ paths:
         delete:
             tags:
                 - UserService
-            description: |-
-                DeleteLinkedIdentity unlinks an SSO identity from a user. The user and
-                 admins may call it.
+            description: "DeleteLinkedIdentity unlinks an SSO identity from a user. The user and\r\n admins may call it."
             operationId: UserService_DeleteLinkedIdentity
             parameters:
                 - name: user
@@ -2365,10 +2155,7 @@ paths:
         get:
             tags:
                 - UserService
-            description: |-
-                ListUserNotifications lists a user's notifications. Only the user may call
-                 it. Notifications whose memos or space invitation the user can no longer
-                 read are left out.
+            description: "ListUserNotifications lists a user's notifications. Only the user may call\r\n it. Notifications whose memos or space invitation the user can no longer\r\n read are left out."
             operationId: UserService_ListUserNotifications
             parameters:
                 - name: user
@@ -2379,18 +2166,13 @@ paths:
                     type: string
                 - name: pageSize
                   in: query
-                  description: |-
-                    Optional. The maximum number of notifications to return. The service may
-                     return fewer. Currently ignored; all notifications are returned in one
-                     page.
+                  description: "Optional. The maximum number of notifications to return. The service may\r\n return fewer. Currently ignored; all notifications are returned in one\r\n page."
                   schema:
                     type: integer
                     format: int32
                 - name: pageToken
                   in: query
-                  description: |-
-                    Optional. A page token from a previous call. Provide it to retrieve the
-                     next page.
+                  description: "Optional. A page token from a previous call. Provide it to retrieve the\r\n next page."
                   schema:
                     type: string
                 - name: filter
@@ -2415,9 +2197,7 @@ paths:
         delete:
             tags:
                 - UserService
-            description: |-
-                DeleteUserNotification permanently deletes a notification. Only the
-                 receiver may call it.
+            description: "DeleteUserNotification permanently deletes a notification. Only the\r\n receiver may call it."
             operationId: UserService_DeleteUserNotification
             parameters:
                 - name: user
@@ -2445,9 +2225,7 @@ paths:
         patch:
             tags:
                 - UserService
-            description: |-
-                UpdateUserNotification updates a notification's status. Only the receiver
-                 may call it.
+            description: "UpdateUserNotification updates a notification's status. Only the receiver\r\n may call it."
             operationId: UserService_UpdateUserNotification
             parameters:
                 - name: user
@@ -2491,11 +2269,7 @@ paths:
         get:
             tags:
                 - UserService
-            description: |-
-                ListPersonalAccessTokens lists a user's personal access tokens (PATs),
-                 without their token values. PATs are long-lived tokens for API and script
-                 access, distinct from short-lived JWT access tokens. The user and admins
-                 may call it.
+            description: "ListPersonalAccessTokens lists a user's personal access tokens (PATs),\r\n without their token values. PATs are long-lived tokens for API and script\r\n access, distinct from short-lived JWT access tokens. The user and admins\r\n may call it."
             operationId: UserService_ListPersonalAccessTokens
             parameters:
                 - name: user
@@ -2506,17 +2280,13 @@ paths:
                     type: string
                 - name: pageSize
                   in: query
-                  description: |-
-                    Optional. The maximum number of tokens to return. The service may return
-                     fewer. Currently ignored; all tokens are returned in one page.
+                  description: "Optional. The maximum number of tokens to return. The service may return\r\n fewer. Currently ignored; all tokens are returned in one page."
                   schema:
                     type: integer
                     format: int32
                 - name: pageToken
                   in: query
-                  description: |-
-                    Optional. A page token from a previous call. Provide it to retrieve the
-                     next page.
+                  description: "Optional. A page token from a previous call. Provide it to retrieve the\r\n next page."
                   schema:
                     type: string
             responses:
@@ -2535,10 +2305,7 @@ paths:
         post:
             tags:
                 - UserService
-            description: |-
-                CreatePersonalAccessToken creates a personal access token for a user.
-                 Only the user may call it. The token value is returned only once, in the
-                 response.
+            description: "CreatePersonalAccessToken creates a personal access token for a user.\r\n Only the user may call it. The token value is returned only once, in the\r\n response."
             operationId: UserService_CreatePersonalAccessToken
             parameters:
                 - name: user
@@ -2570,9 +2337,7 @@ paths:
         delete:
             tags:
                 - UserService
-            description: |-
-                DeletePersonalAccessToken deletes a personal access token, which stops
-                 working immediately. Only the owner may call it.
+            description: "DeletePersonalAccessToken deletes a personal access token, which stops\r\n working immediately. Only the owner may call it."
             operationId: UserService_DeletePersonalAccessToken
             parameters:
                 - name: user
@@ -2601,10 +2366,7 @@ paths:
         get:
             tags:
                 - UserService
-            description: |-
-                ListUserSettings lists the settings of a user. Only the user may call it.
-                 The GENERAL setting is always included, with defaults when it was never
-                 saved.
+            description: "ListUserSettings lists the settings of a user. Only the user may call it.\r\n The GENERAL setting is always included, with defaults when it was never\r\n saved."
             operationId: UserService_ListUserSettings
             parameters:
                 - name: user
@@ -2615,17 +2377,13 @@ paths:
                     type: string
                 - name: pageSize
                   in: query
-                  description: |-
-                    Optional. The maximum number of settings to return. The service may return
-                     fewer. Currently ignored; all settings are returned in one page.
+                  description: "Optional. The maximum number of settings to return. The service may return\r\n fewer. Currently ignored; all settings are returned in one page."
                   schema:
                     type: integer
                     format: int32
                 - name: pageToken
                   in: query
-                  description: |-
-                    Optional. A page token from a previous call. Provide it to retrieve the
-                     next page.
+                  description: "Optional. A page token from a previous call. Provide it to retrieve the\r\n next page."
                   schema:
                     type: string
             responses:
@@ -2676,9 +2434,7 @@ paths:
         patch:
             tags:
                 - UserService
-            description: |-
-                UpdateUserSetting updates a user setting. Only the user may call it, and
-                 only the GENERAL and TAGS settings can be updated.
+            description: "UpdateUserSetting updates a user setting. Only the user may call it, and\r\n only the GENERAL and TAGS settings can be updated."
             operationId: UserService_UpdateUserSetting
             parameters:
                 - name: user
@@ -2695,10 +2451,7 @@ paths:
                     type: string
                 - name: updateMask
                   in: query
-                  description: |-
-                    Required. The fields to update, relative to the setting value. GENERAL
-                     supports locale, memo_visibility, theme and save_media_metadata; TAGS
-                     supports tags.
+                  description: "Required. The fields to update, relative to the setting value. GENERAL\r\n supports locale, memo_visibility, theme and save_media_metadata; TAGS\r\n supports tags."
                   schema:
                     type: string
                     format: field-mask
@@ -2725,9 +2478,7 @@ paths:
         get:
             tags:
                 - SpaceService
-            description: |-
-                ListUserSpaceInvitations lists the authenticated user's pending space
-                 invitations. A user cannot list another user's invitations.
+            description: "ListUserSpaceInvitations lists the authenticated user's pending space\r\n invitations. A user cannot list another user's invitations."
             operationId: SpaceService_ListUserSpaceInvitations
             parameters:
                 - name: user
@@ -2764,9 +2515,7 @@ paths:
         post:
             tags:
                 - UserService
-            description: |-
-                ReorderSpaces sets the order in which ListSpaces returns the user's
-                 Spaces. Only the user may call it.
+            description: "ReorderSpaces sets the order in which ListSpaces returns the user's\r\n Spaces. Only the user may call it."
             operationId: UserService_ReorderSpaces
             parameters:
                 - name: user
@@ -2798,10 +2547,7 @@ paths:
         get:
             tags:
                 - UserService
-            description: |-
-                ListUserStats returns memo statistics for every user who created at least
-                 one matching memo the caller can read. Use the parent users/- for all
-                 users, or users/{user} for one user.
+            description: "ListUserStats returns memo statistics for every user who created at least\r\n one matching memo the caller can read. Use the parent users/- for all\r\n users, or users/{user} for one user."
             operationId: UserService_ListUserStats
             parameters:
                 - name: user
@@ -2812,16 +2558,12 @@ paths:
                     type: string
                 - name: filter
                   in: query
-                  description: |-
-                    Optional. A CEL expression selecting the memos to count. Uses the same
-                     filter syntax as ListMemos.
+                  description: "Optional. A CEL expression selecting the memos to count. Uses the same\r\n filter syntax as ListMemos."
                   schema:
                     type: string
                 - name: state
                   in: query
-                  description: |-
-                    Optional. The state of the memos to count. Defaults to NORMAL. ARCHIVED
-                     counts only the caller's own memos.
+                  description: "Optional. The state of the memos to count. Defaults to NORMAL. ARCHIVED\r\n counts only the caller's own memos."
                   schema:
                     enum:
                         - STATE_UNSPECIFIED
@@ -2846,9 +2588,7 @@ paths:
         get:
             tags:
                 - UserService
-            description: |-
-                GetUserUsage returns a user's usage and the usage limits in effect for the
-                 user. Only the user or an admin may call it.
+            description: "GetUserUsage returns a user's usage and the usage limits in effect for the\r\n user. Only the user or an admin may call it."
             operationId: UserService_GetUserUsage
             parameters:
                 - name: user
@@ -2874,10 +2614,7 @@ paths:
         get:
             tags:
                 - UserService
-            description: |-
-                ListMemoViews lists a user's memo views. Each view is a named, reusable
-                 CEL filter (see MemoView.filter); pass its filter string directly to the
-                 ListMemos `filter` argument. Only the user may call it.
+            description: "ListMemoViews lists a user's memo views. Each view is a named, reusable\r\n CEL filter (see MemoView.filter); pass its filter string directly to the\r\n ListMemos `filter` argument. Only the user may call it."
             operationId: UserService_ListMemoViews
             parameters:
                 - name: user
@@ -3015,9 +2752,7 @@ paths:
                     type: string
                 - name: updateMask
                   in: query
-                  description: |-
-                    Optional. The fields to update. Supported paths: title, filter, icon. The
-                     service rejects an empty mask.
+                  description: "Optional. The fields to update. Supported paths: title, filter, icon. The\r\n service rejects an empty mask."
                   schema:
                     type: string
                     format: field-mask
@@ -3044,9 +2779,7 @@ paths:
         post:
             tags:
                 - UserService
-            description: |-
-                ReorderMemoViews sets the order of a user's memo views, which is the order
-                 ListMemoViews returns them in. Only the user may call it.
+            description: "ReorderMemoViews sets the order of a user's memo views, which is the order\r\n ListMemoViews returns them in. Only the user may call it."
             operationId: UserService_ReorderMemoViews
             parameters:
                 - name: user
@@ -3103,9 +2836,7 @@ paths:
         post:
             tags:
                 - UserService
-            description: |-
-                CreateUserWebhook creates a webhook for a user. Only the user may call it.
-                 The service generates a signing secret when none is given.
+            description: "CreateUserWebhook creates a webhook for a user. Only the user may call it.\r\n The service generates a signing secret when none is given."
             operationId: UserService_CreateUserWebhook
             parameters:
                 - name: user
@@ -3182,10 +2913,7 @@ paths:
                     type: string
                 - name: updateMask
                   in: query
-                  description: |-
-                    The fields to update. Supported paths: url, display_name, signing_secret.
-                     When unset, all of them are updated, skipping an empty url or
-                     signing_secret.
+                  description: "The fields to update. Supported paths: url, display_name, signing_secret.\r\n When unset, all of them are updated, skipping an empty url or\r\n signing_secret."
                   schema:
                     type: string
                     format: field-mask
@@ -3212,10 +2940,7 @@ paths:
         get:
             tags:
                 - UserService
-            description: |-
-                GetUserWebhookSigningSecret returns the signing secret of a webhook. Only
-                 the owner may call it. The secret is returned only through this call; it
-                 is never included in List, Create or Update responses.
+            description: "GetUserWebhookSigningSecret returns the signing secret of a webhook. Only\r\n the owner may call it. The secret is returned only through this call; it\r\n is never included in List, Create or Update responses."
             operationId: UserService_GetUserWebhookSigningSecret
             parameters:
                 - name: user
@@ -3247,9 +2972,7 @@ paths:
         get:
             tags:
                 - UserService
-            description: |-
-                GetUserStats returns memo statistics for one user, counting the user's
-                 memos that the caller can read.
+            description: "GetUserStats returns memo statistics for one user, counting the user's\r\n memos that the caller can read."
             operationId: UserService_GetUserStats
             parameters:
                 - name: user
@@ -3260,9 +2983,7 @@ paths:
                     type: string
                 - name: filter
                   in: query
-                  description: |-
-                    Optional. A CEL expression selecting the readable memos to count.
-                     Supports the same fields as ListMemos, including `space` and `parent`.
+                  description: "Optional. A CEL expression selecting the readable memos to count.\r\n Supports the same fields as ListMemos, including `space` and `parent`."
                   schema:
                     type: string
             responses:
@@ -3282,14 +3003,7 @@ paths:
         post:
             tags:
                 - UserService
-            description: |-
-                ImportMemos uploads a Memos export file in bounded chunks and imports it
-                 into the user's memos. The first call carries the spec and returns an
-                 upload_id; later calls carry that upload_id. A finishing call with
-                 validate_only returns the plan and keeps the archive staged; a finishing
-                 call without it imports and returns the report. Uploads are bound to the
-                 authenticated user, expire after 30 minutes of inactivity, and do not
-                 survive a server restart.
+            description: "ImportMemos uploads a Memos export file in bounded chunks and imports it\r\n into the user's memos. The first call carries the spec and returns an\r\n upload_id; later calls carry that upload_id. A finishing call with\r\n validate_only returns the plan and keeps the archive staged; a finishing\r\n call without it imports and returns the report. Uploads are bound to the\r\n authenticated user, expire after 30 minutes of inactivity, and do not\r\n survive a server restart."
             operationId: UserService_ImportMemos
             parameters:
                 - name: user
@@ -3321,9 +3035,7 @@ paths:
         post:
             tags:
                 - UserService
-            description: |-
-                BatchGetUsers gets active users by username. Usernames that match no
-                 active user are omitted from the response.
+            description: "BatchGetUsers gets active users by username. Usernames that match no\r\n active user are omitted from the response."
             operationId: UserService_BatchGetUsers
             requestBody:
                 content:
@@ -3404,9 +3116,7 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Required. The resource name of the invitation.
-                         Format: spaces/{space}/invitations/{invitation}
+                    description: "Required. The resource name of the invitation.\r\n Format: spaces/{space}/invitations/{invitation}"
             description: Request message for SpaceService.AcceptSpaceInvitation.
         Attachment:
             required:
@@ -3416,23 +3126,17 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the attachment.
-                         Format: attachments/{attachment}
+                    description: "Identifier. The resource name of the attachment.\r\n Format: attachments/{attachment}"
                 creator:
                     readOnly: true
                     type: string
-                    description: |-
-                        Output only. The user who uploaded the attachment, which may differ from the creator of the linked memo.
-                         Format: users/{user}
+                    description: "Output only. The user who uploaded the attachment, which may differ from the creator of the linked memo.\r\n Format: users/{user}"
                 filename:
                     type: string
                     description: Required. The filename of the attachment.
                 type:
                     type: string
-                    description: |-
-                        Required. The MIME type of the attachment. If empty on create, the service detects it from the filename and
-                         content.
+                    description: "Required. The MIME type of the attachment. If empty on create, the service detects it from the filename and\r\n content."
                 content:
                     writeOnly: true
                     type: string
@@ -3444,18 +3148,14 @@ components:
                 motionMedia:
                     allOf:
                         - $ref: '#/components/schemas/MotionMedia'
-                    description: |-
-                        Optional. Motion photo metadata. Clients may only supply Apple Live Photo metadata; the service detects Android
-                         motion photos in JPEG content.
+                    description: "Optional. Motion photo metadata. Clients may only supply Apple Live Photo metadata; the service detects Android\r\n motion photos in JPEG content."
                 mediaMetadata:
                     allOf:
                         - $ref: '#/components/schemas/MediaMetadata'
                     description: Optional. Normalized media metadata supplied by the client at creation time. Immutable after creation.
                 memo:
                     type: string
-                    description: |-
-                        Optional. The memo the attachment is linked to. On create, the caller must be able to manage the memo.
-                         Format: memos/{memo}
+                    description: "Optional. The memo the attachment is linked to. On create, the caller must be able to manage the memo.\r\n Format: memos/{memo}"
                 size:
                     readOnly: true
                     type: string
@@ -3475,9 +3175,7 @@ components:
                     type: array
                     items:
                         type: string
-                    description: |-
-                        Required. The names of the attachments to delete, at most 100. Duplicate names are ignored.
-                         Format: attachments/{attachment}
+                    description: "Required. The names of the attachments to delete, at most 100. Duplicate names are ignored.\r\n Format: attachments/{attachment}"
             description: Request message for AttachmentService.BatchDeleteAttachments.
         BatchGetInstanceSettingsRequest:
             required:
@@ -3530,10 +3228,7 @@ components:
                     type: array
                     items:
                         type: string
-                    description: |-
-                        Required. The resource names of the users to get. Empty and duplicate
-                         entries are ignored. At most 100 non-empty names are allowed.
-                         Format: users/{user}
+                    description: "Required. The resource names of the users to get. Empty and duplicate\r\n entries are ignored. At most 100 non-empty names are allowed.\r\n Format: users/{user}"
             description: Request message for UserService.BatchGetUsers.
         BatchGetUsersResponse:
             type: object
@@ -3756,22 +3451,16 @@ components:
             properties:
                 parent:
                     type: string
-                    description: |-
-                        Required. The user who owns the linked identity. Must be the caller.
-                         Format: users/{user}
+                    description: "Required. The user who owns the linked identity. Must be the caller.\r\n Format: users/{user}"
                 identityProvider:
                     type: string
-                    description: |-
-                        Required. The identity provider to link.
-                         Format: identity-providers/{idp}
+                    description: "Required. The identity provider to link.\r\n Format: identity-providers/{idp}"
                 code:
                     type: string
                     description: Required. The authorization code from the identity provider.
                 redirectUri:
                     type: string
-                    description: |-
-                        Required. The redirect URI used in the OAuth flow.
-                         When the instance URL is configured, it must be that URL's `/auth/callback`.
+                    description: "Required. The redirect URI used in the OAuth flow.\r\n When the instance URL is configured, it must be that URL's `/auth/callback`."
                 codeVerifier:
                     type: string
                     description: Optional. The PKCE code verifier used in the OAuth flow.
@@ -3783,17 +3472,13 @@ components:
             properties:
                 parent:
                     type: string
-                    description: |-
-                        Required. The user who owns the token. Must be the caller.
-                         Format: users/{user}
+                    description: "Required. The user who owns the token. Must be the caller.\r\n Format: users/{user}"
                 description:
                     type: string
                     description: Optional. The description of the token.
                 expiresInDays:
                     type: integer
-                    description: |-
-                        Optional. The lifetime of the token in days. 0 means the token never
-                         expires.
+                    description: "Optional. The lifetime of the token in days. 0 means the token never\r\n expires."
                     format: int32
             description: Request message for UserService.CreatePersonalAccessToken.
         CreatePersonalAccessTokenResponse:
@@ -3814,9 +3499,7 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Required. The resource name of the invitation.
-                         Format: spaces/{space}/invitations/{invitation}
+                    description: "Required. The resource name of the invitation.\r\n Format: spaces/{space}/invitations/{invitation}"
             description: Request message for SpaceService.DeclineSpaceInvitation.
         EmbeddingIndexStatus:
             type: object
@@ -3827,15 +3510,11 @@ components:
                     format: int32
                 indexedCount:
                     type: integer
-                    description: |-
-                        The number of memos indexed with the current embedding model and text. Zero when the embedding capability
-                         is off.
+                    description: "The number of memos indexed with the current embedding model and text. Zero when the embedding capability\r\n is off."
                     format: int32
                 lastFailureReason:
                     type: string
-                    description: |-
-                        The AI failure reason of the indexer's last failed provider call, as in the errors of AIService.SuggestTags.
-                         Empty when its last call succeeded or none has failed since the server started.
+                    description: "The AI failure reason of the indexer's last failed provider call, as in the errors of AIService.SuggestTags.\r\n Empty when its last call succeeded or none has failed since the server started."
                 lastFailureTime:
                     type: string
                     description: When the last failed provider call happened. Unset when last_failure_reason is empty.
@@ -3856,9 +3535,7 @@ components:
                 avatarUrl:
                     type: string
                     description: The claim used as the avatar URL.
-            description: |-
-                FieldMapping maps user info claims of an OAuth2 identity provider to user fields.
-                 Each field holds the name of a claim.
+            description: "FieldMapping maps user info claims of an OAuth2 identity provider to user fields.\r\n Each field holds the name of a claim."
         GeneralSetting_CustomProfile:
             type: object
             properties:
@@ -3904,9 +3581,7 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the identity provider.
-                         Format: identity-providers/{idp}
+                    description: "Identifier. The resource name of the identity provider.\r\n Format: identity-providers/{idp}"
                 type:
                     enum:
                         - TYPE_UNSPECIFIED
@@ -3942,9 +3617,7 @@ components:
                 message:
                     type: string
                     description: A description of the issue.
-            description: |-
-                ImportMemosIssue is one warning or failure of an import, tied to the memo
-                 UID from the archive when there is one.
+            description: "ImportMemosIssue is one warning or failure of an import, tied to the memo\r\n UID from the archive when there is one."
         ImportMemosPlan:
             type: object
             properties:
@@ -4022,9 +3695,7 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Required. The user who receives the memos. Must be the caller.
-                         Format: users/{user}
+                    description: "Required. The user who receives the memos. Must be the caller.\r\n Format: users/{user}"
                 spec:
                     allOf:
                         - $ref: '#/components/schemas/ImportMemosSpec'
@@ -4034,24 +3705,14 @@ components:
                     description: Continues the upload identified by a previous response.
                 writeOffset:
                     type: string
-                    description: |-
-                        Required. Zero-based byte offset at which data is written. Must equal the
-                         committed size, except when retrying the most recently accepted chunk
-                         with identical bytes and offset, which is accepted without writing again.
+                    description: "Required. Zero-based byte offset at which data is written. Must equal the\r\n committed size, except when retrying the most recently accepted chunk\r\n with identical bytes and offset, which is accepted without writing again."
                 data:
                     type: string
-                    description: |-
-                        Optional. Archive bytes, at most max_chunk_size long. With no data and
-                         finish_write false, the call reports progress without writing, and
-                         write_offset is ignored.
+                    description: "Optional. Archive bytes, at most max_chunk_size long. With no data and\r\n finish_write false, the call reports progress without writing, and\r\n write_offset is ignored."
                     format: bytes
                 finishWrite:
                     type: boolean
-                    description: |-
-                        Optional. Finish the upload after writing data. The committed size must
-                         then equal total_size. The archive is validated and, unless
-                         validate_only is set, imported. Any later call for an imported upload
-                         returns the same report.
+                    description: "Optional. Finish the upload after writing data. The committed size must\r\n then equal total_size. The archive is validated and, unless\r\n validate_only is set, imported. Any later call for an imported upload\r\n returns the same report."
                 conflictPolicy:
                     enum:
                         - CONFLICT_POLICY_UNSPECIFIED
@@ -4063,10 +3724,7 @@ components:
                     format: enum
                 validateOnly:
                     type: boolean
-                    description: |-
-                        Optional. On a finishing call, validate the archive and return the plan
-                         without importing. The upload stays staged so a later finishing call can
-                         import it.
+                    description: "Optional. On a finishing call, validate the archive and return the plan\r\n without importing. The upload stays staged so a later finishing call can\r\n import it."
             description: Request message for UserService.ImportMemos.
         ImportMemosResponse:
             type: object
@@ -4526,22 +4184,14 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the linked identity. {linked_identity} is
-                         the ID of the identity provider.
-                         Format: users/{user}/linkedIdentities/{linked_identity}
+                    description: "Identifier. The resource name of the linked identity. {linked_identity} is\r\n the ID of the identity provider.\r\n Format: users/{user}/linkedIdentities/{linked_identity}"
                 identityProvider:
                     readOnly: true
                     type: string
-                    description: |-
-                        Output only. The resource name of the identity provider.
-                         Format: identity-providers/{idp}
+                    description: "Output only. The resource name of the identity provider.\r\n Format: identity-providers/{idp}"
                 externalUid:
                     type: string
-                    description: |-
-                        The external user identifier from the identity provider: the subject that
-                         signs in as this user. Set by signing in through the provider, or declared
-                         in a configuration file for a declared user.
+                    description: "The external user identifier from the identity provider: the subject that\r\n signs in as this user. Set by signing in through the provider, or declared\r\n in a configuration file for a declared user."
             description: LinkedIdentity is an SSO identity linked to a user account.
         ListAIProviderModelsResponse:
             type: object
@@ -4700,9 +4350,7 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/Space'
-                    description: |-
-                        The caller's Spaces in their preferred order, followed by any Spaces
-                         they have not ordered, newest created first.
+                    description: "The caller's Spaces in their preferred order, followed by any Spaces\r\n they have not ordered, newest created first."
                 nextPageToken:
                     type: string
                     description: A token to retrieve the next page. Empty when there are no more pages.
@@ -4833,9 +4481,7 @@ components:
                     allOf:
                         - $ref: '#/components/schemas/VideoMetadata'
                     description: Video metadata, for video attachments.
-            description: |-
-                MediaMetadata contains normalized metadata explicitly supplied by a client.
-                 The service validates and stores this data but does not extract it from the media file.
+            description: "MediaMetadata contains normalized metadata explicitly supplied by a client.\r\n The service validates and stores this data but does not extract it from the media file."
         Memo:
             required:
                 - content
@@ -4845,27 +4491,17 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the memo, where memo is the
-                         user-defined UID.
-                         Format: memos/{memo}
+                    description: "Identifier. The resource name of the memo, where memo is the\r\n user-defined UID.\r\n Format: memos/{memo}"
                 creator:
                     readOnly: true
                     type: string
-                    description: |-
-                        Output only. The resource name of the creator.
-                         Format: users/{user}
+                    description: "Output only. The resource name of the creator.\r\n Format: users/{user}"
                 space:
                     type: string
-                    description: |-
-                        Optional. The space in which the memo is placed. Every memo, including a
-                         comment, owns its placement independently.
-                         Format: spaces/{space}
+                    description: "Optional. The space in which the memo is placed. Every memo, including a\r\n comment, owns its placement independently.\r\n Format: spaces/{space}"
                 content:
                     type: string
-                    description: |-
-                        Required. The content of the memo in Markdown. Must not exceed the
-                         instance's content length limit.
+                    description: "Required. The content of the memo in Markdown. Must not exceed the\r\n instance's content length limit."
                 location:
                     allOf:
                         - $ref: '#/components/schemas/Location'
@@ -4878,9 +4514,7 @@ components:
                         - PUBLIC
                         - SPACE
                     type: string
-                    description: |-
-                        Required. The visibility of the memo. Defaults to PRIVATE on creation when
-                         unspecified. SPACE requires the memo to be placed in a space.
+                    description: "Required. The visibility of the memo. Defaults to PRIVATE on creation when\r\n unspecified. SPACE requires the memo to be placed in a space."
                     format: enum
                 state:
                     enum:
@@ -4888,15 +4522,11 @@ components:
                         - NORMAL
                         - ARCHIVED
                     type: string
-                    description: |-
-                        Required. The state of the memo. New memos are always NORMAL; change it
-                         with UpdateMemo.
+                    description: "Required. The state of the memo. New memos are always NORMAL; change it\r\n with UpdateMemo."
                     format: enum
                 pinned:
                     type: boolean
-                    description: |-
-                        Optional. Whether the memo is pinned. Ignored on creation; change it with
-                         UpdateMemo.
+                    description: "Optional. Whether the memo is pinned. Ignored on creation; change it with\r\n UpdateMemo."
                 attachments:
                     type: array
                     items:
@@ -4915,11 +4545,7 @@ components:
                     description: Output only. The reactions to the memo.
                 parent:
                     type: string
-                    description: |-
-                        Optional. Immutable. The memo this memo comments on. Set it on creation
-                         to create a comment; unset for a top-level memo. Its identity is returned
-                         even when the caller cannot read the parent, and grants no read access.
-                         Format: memos/{memo}
+                    description: "Optional. Immutable. The memo this memo comments on. Set it on creation\r\n to create a comment; unset for a top-level memo. Its identity is returned\r\n even when the caller cannot read the parent, and grants no read access.\r\n Format: memos/{memo}"
                 tags:
                     readOnly: true
                     type: array
@@ -4937,22 +4563,16 @@ components:
                     description: Output only. A plain-text snippet of the content.
                 createTime:
                     type: string
-                    description: |-
-                        Optional. The creation time. Defaults to the current time when unset on
-                         creation.
+                    description: "Optional. The creation time. Defaults to the current time when unset on\r\n creation."
                     format: date-time
                 updateTime:
                     type: string
-                    description: |-
-                        Optional. The last update time. Defaults to the current time when unset on
-                         creation.
+                    description: "Optional. The last update time. Defaults to the current time when unset on\r\n creation."
                     format: date-time
                 commentCount:
                     readOnly: true
                     type: integer
-                    description: |-
-                        Output only. The number of comments directly on this memo that the caller
-                         can read.
+                    description: "Output only. The number of comments directly on this memo that the caller\r\n can read."
                     format: int32
             description: Memo is a Markdown note written by a user.
         MemoRelation:
@@ -4985,25 +4605,18 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Required. The resource name of the memo.
-                         Format: memos/{memo}
+                    description: "Required. The resource name of the memo.\r\n Format: memos/{memo}"
                 snippet:
                     readOnly: true
                     type: string
-                    description: |-
-                        Output only. A plain-text snippet of the memo content. Empty in
-                         ListMemos responses.
+                    description: "Output only. A plain-text snippet of the memo content. Empty in\r\n ListMemos responses."
             description: MemoRef identifies a memo in a relation.
         MemoShare:
             type: object
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the share. The {share} segment is the
-                         opaque token used in the share URL.
-                         Format: memos/{memo}/shares/{share}
+                    description: "Identifier. The resource name of the share. The {share} segment is the\r\n opaque token used in the share URL.\r\n Format: memos/{memo}/shares/{share}"
                 createTime:
                     readOnly: true
                     type: string
@@ -5011,13 +4624,9 @@ components:
                     format: date-time
                 expireTime:
                     type: string
-                    description: |-
-                        Optional. The time after which the share link stops working. Must be in
-                         the future when set. If unset, the link never expires.
+                    description: "Optional. The time after which the share link stops working. Must be in\r\n the future when set. If unset, the link never expires."
                     format: date-time
-            description: |-
-                MemoShare is an access grant that permits read-only access to a memo via an
-                 opaque bearer token.
+            description: "MemoShare is an access grant that permits read-only access to a memo via an\r\n opaque bearer token."
         MemoView:
             required:
                 - title
@@ -5026,24 +4635,17 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the memo view.
-                         Format: users/{user}/views/{view}
+                    description: "Identifier. The resource name of the memo view.\r\n Format: users/{user}/views/{view}"
                 title:
                     type: string
                     description: Required. The title of the memo view.
                 filter:
                     type: string
-                    description: |-
-                        Required. The CEL filter expression for the memo view, using the same
-                         grammar as the ListMemos `filter` argument. Reuse it by passing this value
-                         to ListMemos.
+                    description: "Required. The CEL filter expression for the memo view, using the same\r\n grammar as the ListMemos `filter` argument. Reuse it by passing this value\r\n to ListMemos."
                 icon:
                     allOf:
                         - $ref: '#/components/schemas/MemoView_Icon'
-                    description: |-
-                        Optional. Display icon. Omit when updating with the "icon" mask to reset to
-                         the default view icon.
+                    description: "Optional. Display icon. Omit when updating with the \"icon\" mask to reset to\r\n the default view icon."
             description: MemoView is a user's saved memo filter.
         MemoView_Icon:
             type: object
@@ -5098,9 +4700,7 @@ components:
                     format: enum
                 groupId:
                     type: string
-                    description: |-
-                        Groups the attachments that belong to one motion photo. Required for client-supplied Apple Live Photo metadata;
-                         for an Android motion photo it is the attachment's own ID.
+                    description: "Groups the attachments that belong to one motion photo. Required for client-supplied Apple Live Photo metadata;\r\n for an Android motion photo it is the attachment's own ID."
                 presentationTimestampUs:
                     type: string
                     description: Presentation timestamp of the still frame within the video, in microseconds.
@@ -5179,9 +4779,7 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the personal access token.
-                         Format: users/{user}/personalAccessTokens/{personal_access_token}
+                    description: "Identifier. The resource name of the personal access token.\r\n Format: users/{user}/personalAccessTokens/{personal_access_token}"
                 description:
                     type: string
                     description: Optional. The description of the token.
@@ -5199,10 +4797,7 @@ components:
                     type: string
                     description: Output only. The time the token was last used.
                     format: date-time
-            description: |-
-                PersonalAccessToken is a long-lived token for API and script access.
-                 PATs are distinct from short-lived JWT access tokens used for session
-                 authentication.
+            description: "PersonalAccessToken is a long-lived token for API and script access.\r\n PATs are distinct from short-lived JWT access tokens used for session\r\n authentication."
         PhotoMetadata:
             type: object
             properties:
@@ -5216,10 +4811,7 @@ components:
                     description: Geographic location recorded by the source media.
                 sourceExifOrientation:
                     type: integer
-                    description: |-
-                        EXIF orientation value from 1 through 8 as recorded by the source file.
-                         This value is informational and must not be reapplied to the stored attachment;
-                         width and height already describe its display-oriented dimensions.
+                    description: "EXIF orientation value from 1 through 8 as recorded by the source file.\r\n This value is informational and must not be reapplied to the stored attachment;\r\n width and height already describe its display-oriented dimensions."
                     format: int32
                 cameraMake:
                     type: string
@@ -5255,15 +4847,11 @@ components:
                 name:
                     readOnly: true
                     type: string
-                    description: |-
-                        Identifier. The resource name of the reaction.
-                         Format: memos/{memo}/reactions/{reaction}
+                    description: "Identifier. The resource name of the reaction.\r\n Format: memos/{memo}/reactions/{reaction}"
                 creator:
                     readOnly: true
                     type: string
-                    description: |-
-                        Output only. The resource name of the creator.
-                         Format: users/{user}
+                    description: "Output only. The resource name of the creator.\r\n Format: users/{user}"
                 reactionType:
                     type: string
                     description: "Required. The reaction, such as an emoji (\"\U0001F44D\", \"❤️\", \"\U0001F604\")."
@@ -5276,9 +4864,7 @@ components:
         RefreshTokenRequest:
             type: object
             properties: {}
-            description: |-
-                Request message for AuthService.RefreshToken.
-                 It has no fields: the refresh token is read from the HttpOnly cookie.
+            description: "Request message for AuthService.RefreshToken.\r\n It has no fields: the refresh token is read from the HttpOnly cookie."
         RefreshTokenResponse:
             type: object
             properties:
@@ -5298,18 +4884,12 @@ components:
             properties:
                 parent:
                     type: string
-                    description: |-
-                        Required. The user whose memo views are reordered.
-                         Format: users/{user}
+                    description: "Required. The user whose memo views are reordered.\r\n Format: users/{user}"
                 names:
                     type: array
                     items:
                         type: string
-                    description: |-
-                        Required. The resource names of all the user's memo views, in the new
-                         order. The service rejects a list that omits a memo view, repeats one, or
-                         names one the user does not have.
-                         Format: users/{user}/views/{view}
+                    description: "Required. The resource names of all the user's memo views, in the new\r\n order. The service rejects a list that omits a memo view, repeats one, or\r\n names one the user does not have.\r\n Format: users/{user}/views/{view}"
             description: Request message for UserService.ReorderMemoViews.
         ReorderMemoViewsResponse:
             type: object
@@ -5328,17 +4908,12 @@ components:
             properties:
                 parent:
                     type: string
-                    description: |-
-                        Required. The user whose Spaces are reordered. Must be the authenticated user.
-                         Format: users/{user}
+                    description: "Required. The user whose Spaces are reordered. Must be the authenticated user.\r\n Format: users/{user}"
                 names:
                     type: array
                     items:
                         type: string
-                    description: |-
-                        Required. List every Space the user actively belongs to exactly once,
-                         in the desired order. Pending invitations are excluded.
-                         Format: spaces/{space}
+                    description: "Required. List every Space the user actively belongs to exactly once,\r\n in the desired order. Pending invitations are excluded.\r\n Format: spaces/{space}"
             description: Request message for UserService.ReorderSpaces.
         ReorderSpacesResponse:
             type: object
@@ -5364,9 +4939,7 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Required. The resource name of the memo.
-                         Format: memos/{memo}
+                    description: "Required. The resource name of the memo.\r\n Format: memos/{memo}"
                 attachments:
                     type: array
                     items:
@@ -5381,9 +4954,7 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Required. The resource name of the memo.
-                         Format: memos/{memo}
+                    description: "Required. The resource name of the memo.\r\n Format: memos/{memo}"
                 relations:
                     type: array
                     items:
@@ -5414,9 +4985,7 @@ components:
                 password:
                     type: string
                     description: Required. The password to sign in with.
-            description: |-
-                PasswordCredentials are a username and password.
-                 Disabling password sign-in applies to all users, including admins.
+            description: "PasswordCredentials are a username and password.\r\n Disabling password sign-in applies to all users, including admins."
         SignInRequest_SsoCredentials:
             required:
                 - identityProvider
@@ -5426,23 +4995,17 @@ components:
             properties:
                 identityProvider:
                     type: string
-                    description: |-
-                        Required. The resource name of the identity provider.
-                         Format: identity-providers/{idp}
+                    description: "Required. The resource name of the identity provider.\r\n Format: identity-providers/{idp}"
                 code:
                     type: string
                     description: Required. The authorization code returned by the identity provider.
                 redirectUri:
                     type: string
-                    description: |-
-                        Required. The redirect URI used in the authorization request.
-                         When the instance URL is configured, it must be that URL's `/auth/callback`.
+                    description: "Required. The redirect URI used in the authorization request.\r\n When the instance URL is configured, it must be that URL's `/auth/callback`."
                 codeVerifier:
                     type: string
                     description: Optional. The PKCE code verifier (RFC 7636). Set it when the authorization request used a code challenge.
-            description: |-
-                SsoCredentials are the result of an OAuth2 authorization code flow with an identity provider.
-                 A first sign-in creates a local user unless the instance disallows user registration.
+            description: "SsoCredentials are the result of an OAuth2 authorization code flow with an identity provider.\r\n A first sign-in creates a local user unless the instance disallows user registration."
         SignInResponse:
             type: object
             properties:
@@ -5452,14 +5015,10 @@ components:
                     description: The signed-in user.
                 accessToken:
                     type: string
-                    description: |-
-                        The short-lived access token for API requests.
-                         Keep it in memory only, not in localStorage.
+                    description: "The short-lived access token for API requests.\r\n Keep it in memory only, not in localStorage."
                 accessTokenExpireTime:
                     type: string
-                    description: |-
-                        When the access token expires.
-                         Call RefreshToken before this time.
+                    description: "When the access token expires.\r\n Call RefreshToken before this time."
                     format: date-time
             description: Response message for AuthService.SignIn.
         Space:
@@ -5469,9 +5028,7 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the space.
-                         Format: spaces/{space}
+                    description: "Identifier. The resource name of the space.\r\n Format: spaces/{space}"
                 title:
                     type: string
                     description: Required. The human-readable title.
@@ -5481,9 +5038,7 @@ components:
                 icon:
                     allOf:
                         - $ref: '#/components/schemas/Space_Icon'
-                    description: |-
-                        Optional. The display icon. Omit it when updating with the "icon" mask to
-                         reset to the default space mark.
+                    description: "Optional. The display icon. Omit it when updating with the \"icon\" mask to\r\n reset to the default space mark."
                 currentUserRole:
                     readOnly: true
                     enum:
@@ -5491,16 +5046,12 @@ components:
                         - ADMIN
                         - USER
                     type: string
-                    description: |-
-                        Output only. The authenticated user's membership role in this space.
-                         ROLE_UNSPECIFIED when this space is exposed as metadata only.
+                    description: "Output only. The authenticated user's membership role in this space.\r\n ROLE_UNSPECIFIED when this space is exposed as metadata only."
                     format: enum
                 memberCount:
                     readOnly: true
                     type: integer
-                    description: |-
-                        Output only. The number of accepted members in this space. Pending
-                         invitations are excluded. Zero when this space is exposed as metadata only.
+                    description: "Output only. The number of accepted members in this space. Pending\r\n invitations are excluded. Zero when this space is exposed as metadata only."
                     format: int32
             description: Space is a collaboration boundary for placed memos.
         SpaceInvitation:
@@ -5511,15 +5062,10 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the invitation. The invitation segment
-                         is the invitee's username.
-                         Format: spaces/{space}/invitations/{invitation}
+                    description: "Identifier. The resource name of the invitation. The invitation segment\r\n is the invitee's username.\r\n Format: spaces/{space}/invitations/{invitation}"
                 invitee:
                     type: string
-                    description: |-
-                        Required. The invited user.
-                         Format: users/{user}
+                    description: "Required. The invited user.\r\n Format: users/{user}"
                 role:
                     enum:
                         - ROLE_UNSPECIFIED
@@ -5532,10 +5078,7 @@ components:
                     readOnly: true
                     allOf:
                         - $ref: '#/components/schemas/Space'
-                    description: |-
-                        Output only. The space the user is invited to, as metadata only. This lets
-                         an invitee understand the invitation without membership-based GetSpace
-                         access.
+                    description: "Output only. The space the user is invited to, as metadata only. This lets\r\n an invitee understand the invitation without membership-based GetSpace\r\n access."
             description: SpaceInvitation is a pending invitation for an existing user to join a space.
         SpaceMember:
             required:
@@ -5545,15 +5088,10 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the membership. The member segment is
-                         the member's username.
-                         Format: spaces/{space}/members/{member}
+                    description: "Identifier. The resource name of the membership. The member segment is\r\n the member's username.\r\n Format: spaces/{space}/members/{member}"
                 user:
                     type: string
-                    description: |-
-                        Required. The member user.
-                         Format: users/{user}
+                    description: "Required. The member user.\r\n Format: users/{user}"
                 role:
                     enum:
                         - ROLE_UNSPECIFIED
@@ -5651,6 +5189,26 @@ components:
             description: |-
                 S3Config is the configuration of an S3-compatible object store.
                  Reference: https://developers.cloudflare.com/r2/examples/aws/aws-sdk-go/
+        SuggestTagStylesRequest:
+            required:
+                - tags
+            type: object
+            properties:
+                tags:
+                    type: array
+                    items:
+                        type: string
+                    description: 'Up to 64 tag names without leading #.'
+            description: Request message for AIService.SuggestTagStyles.
+        SuggestTagStylesResponse:
+            type: object
+            properties:
+                styles:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/TagStyleSuggestion'
+                    description: Suggested styles, one per recognized tag.
+            description: Response message for AIService.SuggestTagStyles.
         SuggestTagsRequest:
             required:
                 - content
@@ -5663,9 +5221,7 @@ components:
                     type: array
                     items:
                         type: string
-                    description: |-
-                        Optional vocabulary to prefer. Supply up to 64 tag values without the leading hash, each at most 256 bytes.
-                         Values that are not valid tags are ignored.
+                    description: "Optional vocabulary to prefer. Supply up to 64 tag values without the leading hash, each at most 256 bytes.\r\n Values that are not valid tags are ignored."
             description: Request message for AIService.SuggestTags.
         SuggestTagsResponse:
             type: object
@@ -5674,10 +5230,21 @@ components:
                     type: array
                     items:
                         type: string
-                    description: |-
-                        Up to three matching candidates, most relevant first. If none fit, this may contain one new tag.
-                         Values omit the leading hash and exclude tags already in the draft. The list may be empty.
+                    description: "Up to three matching candidates, most relevant first. If none fit, this may contain one new tag.\r\n Values omit the leading hash and exclude tags already in the draft. The list may be empty."
             description: Response message for AIService.SuggestTags.
+        TagStyleSuggestion:
+            type: object
+            properties:
+                tag:
+                    type: string
+                    description: 'The tag name, without a leading #.'
+                color:
+                    type: string
+                    description: Hex color string like "#448bed".
+                emoji:
+                    type: string
+                    description: "A single fitting Unicode emoji like \"\U0001F4DA\"."
+            description: TagStyleSuggestion is one tag's suggested visual style.
         TestInstanceEmailSettingRequest:
             type: object
             properties:
@@ -5740,20 +5307,14 @@ components:
                     description: Continues the upload identified by a previous response.
                 writeOffset:
                     type: string
-                    description: |-
-                        Required. Zero-based byte offset at which data is written. Must equal the committed size, except when retrying
-                         the most recently accepted chunk with identical bytes and offset, which is accepted without writing again.
+                    description: "Required. Zero-based byte offset at which data is written. Must equal the committed size, except when retrying\r\n the most recently accepted chunk with identical bytes and offset, which is accepted without writing again."
                 data:
                     type: string
-                    description: |-
-                        Optional. File bytes, at most max_chunk_size long. With no data and finish_write false, the call reports
-                         progress without writing, and write_offset is ignored.
+                    description: "Optional. File bytes, at most max_chunk_size long. With no data and finish_write false, the call reports\r\n progress without writing, and write_offset is ignored."
                     format: bytes
                 finishWrite:
                     type: boolean
-                    description: |-
-                        Optional. Finalize the upload after writing data. The committed size must then equal total_size. Any later call
-                         for the same upload_id returns the created attachment.
+                    description: "Optional. Finalize the upload after writing data. The committed size must then equal total_size. Any later call\r\n for the same upload_id returns the created attachment."
             description: Request message for AttachmentService.UploadAttachment.
         UploadAttachmentResponse:
             type: object
@@ -5784,20 +5345,13 @@ components:
                     description: Required. Metadata for the attachment to create. content must be empty; file bytes are sent in data.
                 attachmentId:
                     type: string
-                    description: |-
-                        Optional. The ID to use for the attachment. If empty, a unique ID is generated.
-                         Format: ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$
+                    description: "Optional. The ID to use for the attachment. If empty, a unique ID is generated.\r\n Format: ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,34}[a-zA-Z0-9])?$"
                 totalSize:
                     type: string
                     description: Optional. Total size of the file in bytes before media processing. Zero represents an empty file.
                 replaceAttachment:
                     type: string
-                    description: |-
-                        Optional. The name of an existing attachment whose content the finished upload replaces, instead of creating one.
-                         The attachment keeps its name, memo and creation time; its filename, type, size and media metadata come from this
-                         upload, and its cached thumbnail is dropped. attachment_id and attachment.memo must be empty. Only the uploader of
-                         the attachment or an admin may replace it. An external link or part of a motion photo cannot be replaced.
-                         Format: attachments/{attachment}
+                    description: "Optional. The name of an existing attachment whose content the finished upload replaces, instead of creating one.\r\n The attachment keeps its name, memo and creation time; its filename, type, size and media metadata come from this\r\n upload, and its cached thumbnail is dropped. attachment_id and attachment.memo must be empty. Only the uploader of\r\n the attachment or an admin may replace it. An external link or part of a motion photo cannot be replaced.\r\n Format: attachments/{attachment}"
             description: UploadAttachmentSpec describes the attachment that a new upload creates, or whose content it replaces.
         UpsertMemoReactionRequest:
             required:
@@ -5807,9 +5361,7 @@ components:
             properties:
                 parent:
                     type: string
-                    description: |-
-                        Required. The resource name of the memo.
-                         Format: memos/{memo}
+                    description: "Required. The resource name of the memo.\r\n Format: memos/{memo}"
                 reaction:
                     allOf:
                         - $ref: '#/components/schemas/Reaction'
@@ -5858,9 +5410,7 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the user. {user} is the username.
-                         Format: users/{user}
+                    description: "Identifier. The resource name of the user. {user} is the username.\r\n Format: users/{user}"
                 username:
                     type: string
                     description: Required. The unique username, used to sign in.
@@ -5869,16 +5419,10 @@ components:
                     description: Optional. The display name of the user.
                 email:
                     type: string
-                    description: |-
-                        Optional. The email address of the user. Stored trimmed and lowercased;
-                         empty means no address. An address belongs to at most one user on the
-                         instance, so writes that would reuse one fail with ALREADY_EXISTS.
-                         Returned only to the user and to admins.
+                    description: "Optional. The email address of the user. Stored trimmed and lowercased;\r\n empty means no address. An address belongs to at most one user on the\r\n instance, so writes that would reuse one fail with ALREADY_EXISTS.\r\n Returned only to the user and to admins."
                 avatarUrl:
                     type: string
-                    description: |-
-                        Optional. The avatar URL of the user. An avatar set as a data URI (PNG,
-                         JPEG, GIF or WebP, at most 2 MiB) is returned as a file server URL.
+                    description: "Optional. The avatar URL of the user. An avatar set as a data URI (PNG,\r\n JPEG, GIF or WebP, at most 2 MiB) is returned as a file server URL."
                 description:
                     type: string
                     description: Optional. The description of the user.
@@ -5919,15 +5463,11 @@ components:
                 name:
                     readOnly: true
                     type: string
-                    description: |-
-                        Identifier. The resource name of the notification.
-                         Format: users/{user}/notifications/{notification}
+                    description: "Identifier. The resource name of the notification.\r\n Format: users/{user}/notifications/{notification}"
                 sender:
                     readOnly: true
                     type: string
-                    description: |-
-                        Output only. The user who caused the notification.
-                         Format: users/{user}
+                    description: "Output only. The user who caused the notification.\r\n Format: users/{user}"
                 senderUser:
                     readOnly: true
                     allOf:
@@ -5977,14 +5517,10 @@ components:
             properties:
                 memo:
                     type: string
-                    description: |-
-                        The comment memo.
-                         Format: memos/{memo}
+                    description: "The comment memo.\r\n Format: memos/{memo}"
                 relatedMemo:
                     type: string
-                    description: |-
-                        The memo that was commented on.
-                         Format: memos/{memo}
+                    description: "The memo that was commented on.\r\n Format: memos/{memo}"
                 memoSnippet:
                     type: string
                     description: Preview text of the comment memo.
@@ -5997,14 +5533,10 @@ components:
             properties:
                 memo:
                     type: string
-                    description: |-
-                        The memo that contains the mention.
-                         Format: memos/{memo}
+                    description: "The memo that contains the mention.\r\n Format: memos/{memo}"
                 relatedMemo:
                     type: string
-                    description: |-
-                        The related parent memo when the mention was created in a comment.
-                         Format: memos/{memo}
+                    description: "The related parent memo when the mention was created in a comment.\r\n Format: memos/{memo}"
                 memoSnippet:
                     type: string
                     description: Preview text of the memo that contains the mention.
@@ -6017,9 +5549,7 @@ components:
             properties:
                 spaceInvitation:
                     type: string
-                    description: |-
-                        The invitation.
-                         Format: spaces/{space}/invitations/{invitation}
+                    description: "The invitation.\r\n Format: spaces/{space}/invitations/{invitation}"
                 space:
                     allOf:
                         - $ref: '#/components/schemas/Space'
@@ -6040,18 +5570,13 @@ components:
                     type: string
                     description: The current state of the invitation for the receiver.
                     format: enum
-            description: |-
-                SpaceInvitationPayload holds the details of a SPACE_INVITATION
-                 notification.
+            description: "SpaceInvitationPayload holds the details of a SPACE_INVITATION\r\n notification."
         UserSetting:
             type: object
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the user setting. {setting} is the
-                         setting key, such as GENERAL.
-                         Format: users/{user}/settings/{setting}
+                    description: "Identifier. The resource name of the user setting. {setting} is the\r\n setting key, such as GENERAL.\r\n Format: users/{user}/settings/{setting}"
                 generalSetting:
                     allOf:
                         - $ref: '#/components/schemas/UserSetting_GeneralSetting'
@@ -6074,10 +5599,7 @@ components:
             properties:
                 sourceMode:
                     type: boolean
-                    description: |-
-                        Optional. Whether the official client's memo editor uses source mode,
-                         which shows and edits memos as Markdown text instead of formatted text.
-                         The official client calls this "Markdown mode".
+                    description: "Optional. Whether the official client's memo editor uses source mode,\r\n which shows and edits memos as Markdown text instead of formatted text.\r\n The official client calls this \"Markdown mode\"."
             description: EditorSetting holds the user's memo editor preferences.
         UserSetting_GeneralSetting:
             type: object
@@ -6087,19 +5609,13 @@ components:
                     description: Optional. The preferred locale of the user.
                 memoVisibility:
                     type: string
-                    description: |-
-                        Optional. The default visibility of new memos: PRIVATE, PROTECTED or
-                         PUBLIC.
+                    description: "Optional. The default visibility of new memos: PRIVATE, PROTECTED or\r\n PUBLIC."
                 theme:
                     type: string
-                    description: |-
-                        Optional. The preferred theme of the user. This references a CSS file in
-                         the web/public/themes/ directory. If not set, the default theme is used.
+                    description: "Optional. The preferred theme of the user. This references a CSS file in\r\n the web/public/themes/ directory. If not set, the default theme is used."
                 saveMediaMetadata:
                     type: boolean
-                    description: |-
-                        Optional. Whether the official client should save metadata from future
-                         media uploads.
+                    description: "Optional. Whether the official client should save metadata from future\r\n media uploads."
             description: GeneralSetting holds general user preferences.
         UserSetting_TagMetadata:
             type: object
@@ -6107,12 +5623,13 @@ components:
                 backgroundColor:
                     allOf:
                         - $ref: '#/components/schemas/Color'
-                    description: |-
-                        Optional. The background color of the tag label. When unset, the default
-                         tag color is used.
+                    description: "Optional. The background color of the tag label. When unset, the default\r\n tag color is used."
                 blurContent:
                     type: boolean
                     description: Optional. Whether memos with this tag have their content blurred.
+                emoji:
+                    type: string
+                    description: Optional. A Unicode emoji shown alongside the tag label.
             description: TagMetadata holds user-specific display rules for a tag.
         UserSetting_TagsSetting:
             type: object
@@ -6121,9 +5638,7 @@ components:
                     type: object
                     additionalProperties:
                         $ref: '#/components/schemas/UserSetting_TagMetadata'
-                    description: |-
-                        Optional. Map of tag name pattern to tag metadata. Each key is treated as
-                         an anchored regular expression (^pattern$).
+                    description: "Optional. Map of tag name pattern to tag metadata. Each key is treated as\r\n an anchored regular expression (^pattern$)."
             description: TagsSetting holds user-specific tag metadata.
         UserSetting_WebhooksSetting:
             type: object
@@ -6139,9 +5654,7 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the user statistics singleton.
-                         Format: users/{user}/stats
+                    description: "Identifier. The resource name of the user statistics singleton.\r\n Format: users/{user}/stats"
                 totalMemoCount:
                     type: integer
                     description: The number of counted memos.
@@ -6160,9 +5673,7 @@ components:
                     type: array
                     items:
                         type: string
-                    description: |-
-                        The pinned memos among the counted memos.
-                         Format: memos/{memo}
+                    description: "The pinned memos among the counted memos.\r\n Format: memos/{memo}"
                 memoCreatedTimestamps:
                     type: array
                     items:
@@ -6174,21 +5685,12 @@ components:
                     items:
                         type: string
                         format: date-time
-                    description: |-
-                        The latest update timestamps of the counted memos (one per memo, mirrors
-                         memo_created_timestamps). Used by the activity heatmap when the client's
-                         view is set to update_time basis.
+                    description: "The latest update timestamps of the counted memos (one per memo, mirrors\r\n memo_created_timestamps). Used by the activity heatmap when the client's\r\n view is set to update_time basis."
                 attachmentStorageBytes:
                     readOnly: true
                     type: string
-                    description: |-
-                        Output only. Total persisted attachment size in bytes, including unlinked
-                         uploads and attachments in all spaces. Excludes temporary uploads and
-                         derived files. Returned only by GetUserStats for the authenticated user's
-                         own stats, independently of the request's memo filter.
-            description: |-
-                UserStats is a summary of a user's memos. Comments are counted unless the
-                 filter excludes them with `parent == null`.
+                    description: "Output only. Total persisted attachment size in bytes, including unlinked\r\n uploads and attachments in all spaces. Excludes temporary uploads and\r\n derived files. Returned only by GetUserStats for the authenticated user's\r\n own stats, independently of the request's memo filter."
+            description: "UserStats is a summary of a user's memos. Comments are counted unless the\r\n filter excludes them with `parent == null`."
         UserStats_MemoTypeStats:
             type: object
             properties:
@@ -6214,30 +5716,20 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the user usage singleton.
-                         Format: users/{user}/usage
+                    description: "Identifier. The resource name of the user usage singleton.\r\n Format: users/{user}/usage"
                 memoCount:
                     type: string
-                    description: |-
-                        The number of memos the user created, including comments, archived
-                         memos, and memos in Spaces.
+                    description: "The number of memos the user created, including comments, archived\r\n memos, and memos in Spaces."
                 storageBytes:
                     type: string
-                    description: |-
-                        The total size in bytes of the user's uploads, including uploads not
-                         attached to a memo. External links do not count.
+                    description: "The total size in bytes of the user's uploads, including uploads not\r\n attached to a memo. External links do not count."
                 limits:
                     allOf:
                         - $ref: '#/components/schemas/UserUsage_Limits'
-                    description: |-
-                        The limit set in effect: the first USAGE_LIMITS entry that names the
-                         user, or the default. An unset limit is unlimited.
+                    description: "The limit set in effect: the first USAGE_LIMITS entry that names the\r\n user, or the default. An unset limit is unlimited."
                 limitIndex:
                     type: integer
-                    description: |-
-                        The position of the entry in effect in the USAGE_LIMITS setting, starting
-                         at 0. The default is the last entry.
+                    description: "The position of the entry in effect in the USAGE_LIMITS setting, starting\r\n at 0. The default is the last entry."
                     format: int32
             description: UserUsage is a user's usage and the limit set in effect for the user.
         UserUsage_Limits:
@@ -6261,9 +5753,7 @@ components:
             properties:
                 name:
                     type: string
-                    description: |-
-                        Identifier. The resource name of the webhook.
-                         Format: users/{user}/webhooks/{webhook}
+                    description: "Identifier. The resource name of the webhook.\r\n Format: users/{user}/webhooks/{webhook}"
                 displayName:
                     type: string
                     description: A human-readable name for the webhook.
@@ -6273,9 +5763,7 @@ components:
                 signingSecret:
                     writeOnly: true
                     type: string
-                    description: |-
-                        Input only. The secret used to HMAC-SHA256 sign the webhook request body.
-                         Never returned; use GetUserWebhookSigningSecret to read it.
+                    description: "Input only. The secret used to HMAC-SHA256 sign the webhook request body.\r\n Never returned; use GetUserWebhookSigningSecret to read it."
                 signingSecretSet:
                     readOnly: true
                     type: boolean
@@ -6311,17 +5799,8 @@ tags:
     - name: InstanceService
       description: InstanceService exposes the instance profile, instance-wide settings and usage statistics.
     - name: MemoService
-      description: |-
-        MemoService manages memos and their attachments, relations, comments,
-         reactions, and share links. Memo management is available to the creator
-         and instance administrators. An active administrator of the assigned Space
-         can also manage NORMAL memos with SPACE, PROTECTED or PUBLIC visibility.
-         Management does not change authorship or override audience, membership or
-         attachment ownership rules.
+      description: "MemoService manages memos and their attachments, relations, comments,\r\n reactions, and share links. Memo management is available to the creator\r\n and instance administrators. An active administrator of the assigned Space\r\n can also manage NORMAL memos with SPACE, PROTECTED or PUBLIC visibility.\r\n Management does not change authorship or override audience, membership or\r\n attachment ownership rules."
     - name: SpaceService
       description: SpaceService manages collaborative spaces, their members and their invitations.
     - name: UserService
-      description: |-
-        UserService manages users and the resources they own: settings, statistics,
-         memo views, notifications, webhooks, linked identities, personal access
-         tokens, and memo export files.
+      description: "UserService manages users and the resources they own: settings, statistics,\r\n memo views, notifications, webhooks, linked identities, personal access\r\n tokens, and memo export files."

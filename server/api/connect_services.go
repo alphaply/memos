@@ -748,6 +748,14 @@ func (s *ConnectServiceHandler) SuggestTags(ctx context.Context, req *connect.Re
 	return connect.NewResponse(resp), nil
 }
 
+func (s *ConnectServiceHandler) SuggestTagStyles(ctx context.Context, req *connect.Request[apipb.SuggestTagStylesRequest]) (*connect.Response[apipb.SuggestTagStylesResponse], error) {
+	resp, err := s.APIService.SuggestTagStyles(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
 func (s *ConnectServiceHandler) ListAIProviderTypes(ctx context.Context, req *connect.Request[apipb.ListAIProviderTypesRequest]) (*connect.Response[apipb.ListAIProviderTypesResponse], error) {
 	resp, err := s.APIService.ListAIProviderTypes(ctx, req.Msg)
 	if err != nil {

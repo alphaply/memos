@@ -555,6 +555,9 @@ message UserSetting {
 
     // Optional. Whether memos with this tag have their content blurred.
     bool blur_content = 2 [(google.api.field_behavior) = OPTIONAL];
+
+    // Optional. A Unicode emoji shown alongside the tag label.
+    string emoji = 3 [(google.api.field_behavior) = OPTIONAL];
   }
 
   // EditorSetting holds the user's memo editor preferences.

@@ -988,7 +988,16 @@
       "blur-inheritance": "उप-टैग पर भी धुंधला करने का नियम लागू होता है।",
       "tag-already-exists": "टैग पहले से मौजूद है.",
       "default-color": "डिफ़ॉल्ट",
-      "used-count": "मेल खाने वाले Memo ({{count}})"
+      "used-count": "मेल खाने वाले Memo ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "अगर आप सेवा प्रदाता का प्रकार या एंडपॉइंट बदलते हैं, तो API कुंजी फिर से दर्ज करें।",

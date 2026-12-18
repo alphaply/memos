@@ -413,3 +413,8 @@ export function useCurrentUserFromAuth() {
   const { currentUser } = useAuth();
   return currentUser;
 }
+
+/** Reads the user's tag settings when inside AuthProvider, or undefined outside it. */
+export function useOptionalUserTagsSetting() {
+  return useContext(AuthContext)?.userTagsSetting;
+}

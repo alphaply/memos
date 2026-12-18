@@ -37,6 +37,9 @@ const (
 	AIServiceTranscribeProcedure = "/memos.api.AIService/Transcribe"
 	// AIServiceSuggestTagsProcedure is the fully-qualified name of the AIService's SuggestTags RPC.
 	AIServiceSuggestTagsProcedure = "/memos.api.AIService/SuggestTags"
+	// AIServiceSuggestTagStylesProcedure is the fully-qualified name of the AIService's
+	// SuggestTagStyles RPC.
+	AIServiceSuggestTagStylesProcedure = "/memos.api.AIService/SuggestTagStyles"
 	// AIServiceListAIProviderTypesProcedure is the fully-qualified name of the AIService's
 	// ListAIProviderTypes RPC.
 	AIServiceListAIProviderTypesProcedure = "/memos.api.AIService/ListAIProviderTypes"
@@ -55,6 +58,8 @@ type AIServiceClient interface {
 	Transcribe(context.Context, *connect.Request[api.TranscribeRequest]) (*connect.Response[api.TranscribeResponse], error)
 	// SuggestTags recommends tags for a Markdown draft, preferring the caller's existing vocabulary.
 	SuggestTags(context.Context, *connect.Request[api.SuggestTagsRequest]) (*connect.Response[api.SuggestTagsResponse], error)
+	// SuggestTagStyles recommends a tag color and emoji for each tag the caller lists.
+	SuggestTagStyles(context.Context, *connect.Request[api.SuggestTagStylesRequest]) (*connect.Response[api.SuggestTagStylesResponse], error)
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(context.Context, *connect.Request[api.ListAIProviderTypesRequest]) (*connect.Response[api.ListAIProviderTypesResponse], error)
@@ -89,6 +94,12 @@ func NewAIServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...c
 			connect.WithSchema(aIServiceMethods.ByName("SuggestTags")),
 			connect.WithClientOptions(opts...),
 		),
+		suggestTagStyles: connect.NewClient[api.SuggestTagStylesRequest, api.SuggestTagStylesResponse](
+			httpClient,
+			baseURL+AIServiceSuggestTagStylesProcedure,
+			connect.WithSchema(aIServiceMethods.ByName("SuggestTagStyles")),
+			connect.WithClientOptions(opts...),
+		),
 		listAIProviderTypes: connect.NewClient[api.ListAIProviderTypesRequest, api.ListAIProviderTypesResponse](
 			httpClient,
 			baseURL+AIServiceListAIProviderTypesProcedure,
@@ -114,6 +125,7 @@ func NewAIServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...c
 type aIServiceClient struct {
 	transcribe              *connect.Client[api.TranscribeRequest, api.TranscribeResponse]
 	suggestTags             *connect.Client[api.SuggestTagsRequest, api.SuggestTagsResponse]
+	suggestTagStyles        *connect.Client[api.SuggestTagStylesRequest, api.SuggestTagStylesResponse]
 	listAIProviderTypes     *connect.Client[api.ListAIProviderTypesRequest, api.ListAIProviderTypesResponse]
 	listAIProviderModels    *connect.Client[api.ListAIProviderModelsRequest, api.ListAIProviderModelsResponse]
 	getEmbeddingIndexStatus *connect.Client[api.GetEmbeddingIndexStatusRequest, api.EmbeddingIndexStatus]
@@ -127,6 +139,11 @@ func (c *aIServiceClient) Transcribe(ctx context.Context, req *connect.Request[a
 // SuggestTags calls memos.api.AIService.SuggestTags.
 func (c *aIServiceClient) SuggestTags(ctx context.Context, req *connect.Request[api.SuggestTagsRequest]) (*connect.Response[api.SuggestTagsResponse], error) {
 	return c.suggestTags.CallUnary(ctx, req)
+}
+
+// SuggestTagStyles calls memos.api.AIService.SuggestTagStyles.
+func (c *aIServiceClient) SuggestTagStyles(ctx context.Context, req *connect.Request[api.SuggestTagStylesRequest]) (*connect.Response[api.SuggestTagStylesResponse], error) {
+	return c.suggestTagStyles.CallUnary(ctx, req)
 }
 
 // ListAIProviderTypes calls memos.api.AIService.ListAIProviderTypes.
@@ -151,6 +168,8 @@ type AIServiceHandler interface {
 	Transcribe(context.Context, *connect.Request[api.TranscribeRequest]) (*connect.Response[api.TranscribeResponse], error)
 	// SuggestTags recommends tags for a Markdown draft, preferring the caller's existing vocabulary.
 	SuggestTags(context.Context, *connect.Request[api.SuggestTagsRequest]) (*connect.Response[api.SuggestTagsResponse], error)
+	// SuggestTagStyles recommends a tag color and emoji for each tag the caller lists.
+	SuggestTagStyles(context.Context, *connect.Request[api.SuggestTagStylesRequest]) (*connect.Response[api.SuggestTagStylesResponse], error)
 	// ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
 	// key rules and capabilities. The caller must be an administrator.
 	ListAIProviderTypes(context.Context, *connect.Request[api.ListAIProviderTypesRequest]) (*connect.Response[api.ListAIProviderTypesResponse], error)
@@ -181,6 +200,12 @@ func NewAIServiceHandler(svc AIServiceHandler, opts ...connect.HandlerOption) (s
 		connect.WithSchema(aIServiceMethods.ByName("SuggestTags")),
 		connect.WithHandlerOptions(opts...),
 	)
+	aIServiceSuggestTagStylesHandler := connect.NewUnaryHandler(
+		AIServiceSuggestTagStylesProcedure,
+		svc.SuggestTagStyles,
+		connect.WithSchema(aIServiceMethods.ByName("SuggestTagStyles")),
+		connect.WithHandlerOptions(opts...),
+	)
 	aIServiceListAIProviderTypesHandler := connect.NewUnaryHandler(
 		AIServiceListAIProviderTypesProcedure,
 		svc.ListAIProviderTypes,
@@ -205,6 +230,8 @@ func NewAIServiceHandler(svc AIServiceHandler, opts ...connect.HandlerOption) (s
 			aIServiceTranscribeHandler.ServeHTTP(w, r)
 		case AIServiceSuggestTagsProcedure:
 			aIServiceSuggestTagsHandler.ServeHTTP(w, r)
+		case AIServiceSuggestTagStylesProcedure:
+			aIServiceSuggestTagStylesHandler.ServeHTTP(w, r)
 		case AIServiceListAIProviderTypesProcedure:
 			aIServiceListAIProviderTypesHandler.ServeHTTP(w, r)
 		case AIServiceListAIProviderModelsProcedure:
@@ -226,6 +253,10 @@ func (UnimplementedAIServiceHandler) Transcribe(context.Context, *connect.Reques
 
 func (UnimplementedAIServiceHandler) SuggestTags(context.Context, *connect.Request[api.SuggestTagsRequest]) (*connect.Response[api.SuggestTagsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.AIService.SuggestTags is not implemented"))
+}
+
+func (UnimplementedAIServiceHandler) SuggestTagStyles(context.Context, *connect.Request[api.SuggestTagStylesRequest]) (*connect.Response[api.SuggestTagStylesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.AIService.SuggestTagStyles is not implemented"))
 }
 
 func (UnimplementedAIServiceHandler) ListAIProviderTypes(context.Context, *connect.Request[api.ListAIProviderTypesRequest]) (*connect.Response[api.ListAIProviderTypesResponse], error) {

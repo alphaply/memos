@@ -1032,7 +1032,16 @@
       "blur-inheritance": "Blur also applies to child tags.",
       "tag-already-exists": "This rule already exists.",
       "default-color": "Default",
-      "used-count": "Matching memos ({{count}})"
+      "used-count": "Matching memos ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "Enter the API key again if you change the provider type or endpoint.",

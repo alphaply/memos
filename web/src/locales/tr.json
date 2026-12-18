@@ -1220,7 +1220,16 @@
       "blur-inheritance": "Bulanıklaştırma alt etiketler için de geçerlidir.",
       "tag-already-exists": "Bu etiket zaten mevcut.",
       "default-color": "Varsayılan",
-      "used-count": "Eşleşen Memo’lar ({{count}})"
+      "used-count": "Eşleşen Memo’lar ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "Sağlayıcı türünü veya uç noktasını değiştirirseniz API anahtarınızı tekrar girin.",

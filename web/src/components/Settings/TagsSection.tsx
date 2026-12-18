@@ -1,17 +1,21 @@
 import { Badge, Button, Dialog, List, Menu, Spinner } from "@usememos/ui";
-import { ChevronDownIcon, EllipsisIcon, EyeIcon, PlusIcon } from "lucide-react";
+import { ChevronDownIcon, EllipsisIcon, EyeIcon, PlusIcon, SparklesIcon, WandSparklesIcon } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
+import { aiServiceClient } from "@/connect";
 import { useCommentScopeFilter } from "@/hooks/useMemoFilters";
 import { useTagSettings } from "@/hooks/useTagSettings";
 import { useTagCounts } from "@/hooks/useUserQueries";
-import { colorToHex } from "@/lib/color";
-import { type TagRulePatch, tagRuleLabel } from "@/lib/tag";
+import { colorToHex, hexToColor } from "@/lib/color";
+import { getErrorMessage } from "@/lib/error";
+import { type TagRulePatch, tagColorKey, tagRuleLabel } from "@/lib/tag";
+import { showErrorToast, toast } from "@/lib/toast";
 import { useTranslate } from "@/utils/i18n";
 import { SettingList } from "./SettingList";
 import SettingSection from "./SettingSection";
 import TagRuleForm from "./TagRuleForm";
 
 const PAGE_SIZE = 20;
+const AI_BATCH_SIZE = 64;
 
 type DialogState = { mode: "blur" } | { mode: "color"; editing?: string };
 
@@ -21,25 +25,29 @@ interface RuleListProps {
   rules: string[];
   disabled: boolean;
   onAdd: () => void;
+  actions?: ReactNode;
   children: (key: string, label: string) => ReactNode;
 }
 
-function RuleList({ title, emptyDescription, rules, disabled, onAdd, children }: RuleListProps) {
+function RuleList({ title, emptyDescription, rules, disabled, onAdd, actions, children }: RuleListProps) {
   const t = useTranslate();
   const [limit, setLimit] = useState(PAGE_SIZE);
   return (
     <section className="flex min-w-0 flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="mu-label text-mu-text">{title}</h2>
-        <Button
-          variant="ghost"
-          disabled={disabled}
-          icon={<PlusIcon />}
-          onClick={onAdd}
-          aria-label={`${t("setting.tags.add-tag")} · ${title}`}
-        >
-          {t("setting.tags.add-tag")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-1">
+          {actions}
+          <Button
+            variant="ghost"
+            disabled={disabled}
+            icon={<PlusIcon />}
+            onClick={onAdd}
+            aria-label={`${t("setting.tags.add-tag")} · ${title}`}
+          >
+            {t("setting.tags.add-tag")}
+          </Button>
+        </div>
       </div>
       {rules.length === 0 ? (
         <p className="max-w-2xl mu-caption text-mu-text-secondary">{emptyDescription}</p>
@@ -63,19 +71,63 @@ function RuleList({ title, emptyDescription, rules, disabled, onAdd, children }:
 
 export default function TagsSection() {
   const t = useTranslate();
-  const { userName, userTagsSetting, saving, save } = useTagSettings();
+  const { userName, userTagsSetting, saving, save, saveMany } = useTagSettings();
   const { data: counts, isError, refetch } = useTagCounts(true, { filter: useCommentScopeFilter() });
   const [dialog, setDialog] = useState<DialogState>();
+  const [aiLoading, setAiLoading] = useState(false);
   const names = useMemo(() => Object.keys(counts ?? {}).sort((a, b) => a.localeCompare(b)), [counts]);
   const tags = userTagsSetting?.tags ?? {};
   if (!userName) return <Spinner />;
 
   const keys = Object.keys(tags).sort((a, b) => a.localeCompare(b));
   const blurred = keys.filter((key) => tags[key].blurContent);
-  const colored = keys.filter((key) => tags[key].backgroundColor);
+  const colored = keys.filter((key) => tags[key].backgroundColor || tags[key].emoji);
   const close = () => setDialog(undefined);
   const submit = async (key: string, patch: TagRulePatch) => {
     if (await save(key, patch)) close();
+  };
+
+  const runAIAssign = async (onlyUnstyled: boolean) => {
+    if (aiLoading || saving) return;
+    const targetTags = onlyUnstyled
+      ? names.filter((tag) => {
+          const metadata = tags[tagColorKey(tag)];
+          return !metadata?.backgroundColor && !metadata?.emoji;
+        })
+      : names;
+    if (targetTags.length === 0) {
+      toast.add({ title: t("setting.tags.ai-assign-empty") });
+      return;
+    }
+    setAiLoading(true);
+    try {
+      const updates: Array<{ key: string; patch: TagRulePatch }> = [];
+      for (let index = 0; index < targetTags.length; index += AI_BATCH_SIZE) {
+        const batch = targetTags.slice(index, index + AI_BATCH_SIZE);
+        const { styles } = await aiServiceClient.suggestTagStyles({ tags: batch });
+        for (const style of styles) {
+          if (!batch.includes(style.tag)) continue;
+          const patch: TagRulePatch = {};
+          if (/^#[0-9a-fA-F]{6}$/.test(style.color)) patch.backgroundColor = hexToColor(style.color);
+          const emoji = style.emoji.trim();
+          if (emoji) patch.emoji = emoji;
+          if (patch.backgroundColor || patch.emoji) {
+            updates.push({ key: tagColorKey(style.tag), patch });
+          }
+        }
+      }
+      if (updates.length === 0) {
+        showErrorToast(t("setting.tags.ai-assign-failed"));
+        return;
+      }
+      if (await saveMany(updates)) {
+        toast.add({ title: t("setting.tags.ai-assign-success", { count: updates.length }), type: "success" });
+      }
+    } catch (error) {
+      showErrorToast(getErrorMessage(error, t("setting.tags.ai-assign-failed")));
+    } finally {
+      setAiLoading(false);
+    }
   };
 
   return (
@@ -128,12 +180,35 @@ export default function TagsSection() {
         rules={colored}
         disabled={saving}
         onAdd={() => setDialog({ mode: "color" })}
+        actions={
+          <Menu.Root>
+            <Menu.Trigger
+              render={
+                <Button variant="ghost" icon={<SparklesIcon className="mu-icon-sm" />} loading={aiLoading} disabled={saving || aiLoading}>
+                  {t("setting.tags.ai-auto-assign")}
+                </Button>
+              }
+            />
+            <Menu.Popup align="end">
+              <Menu.Group>
+                <Menu.GroupLabel>{t("setting.tags.ai-auto-assign")}</Menu.GroupLabel>
+                <Menu.Item icon={<SparklesIcon className="mu-icon-sm" />} onClick={() => void runAIAssign(true)}>
+                  {t("setting.tags.ai-assign-unstyled")}
+                </Menu.Item>
+                <Menu.Item icon={<WandSparklesIcon className="mu-icon-sm" />} onClick={() => void runAIAssign(false)}>
+                  {t("setting.tags.ai-optimize-all")}
+                </Menu.Item>
+              </Menu.Group>
+            </Menu.Popup>
+          </Menu.Root>
+        }
       >
         {(key, label) => {
           const color = colorToHex(tags[key].backgroundColor);
           return (
             <>
               <Badge color={color} className="min-w-0" title={label}>
+                {tags[key].emoji && <span className="shrink-0">{tags[key].emoji}</span>}
                 <span className="truncate">{label}</span>
               </Badge>
               <Button

@@ -1032,7 +1032,16 @@
       "blur-inheritance": "Oskärpa gäller även för underordnade taggar.",
       "tag-already-exists": "Taggen finns redan.",
       "default-color": "Standard",
-      "used-count": "Matchande Memo ({{count}})"
+      "used-count": "Matchande Memo ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "Om du ändrar leverantörstyp eller slutpunkt anger du din API-nyckel igen.",

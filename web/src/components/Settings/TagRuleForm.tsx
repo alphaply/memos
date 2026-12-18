@@ -1,11 +1,12 @@
-import { create } from "@bufbuild/protobuf";
-import { Badge, Button, Combobox, Field } from "@usememos/ui";
-import { CheckIcon, PaletteIcon, SlashIcon } from "lucide-react";
+import { Badge, Button, Combobox, Field, Input } from "@usememos/ui";
+import { CheckIcon, PaletteIcon, SlashIcon, SparklesIcon, XIcon } from "lucide-react";
 import { useId, useMemo, useState } from "react";
-import { colorToHex } from "@/lib/color";
+import { aiServiceClient } from "@/connect";
+import { colorToHex, hexToColor } from "@/lib/color";
+import { getErrorMessage } from "@/lib/error";
 import { type TagRulePatch, tagBlurKey, tagBlurSource, tagColorKey, tagRuleLabel } from "@/lib/tag";
+import { showErrorToast } from "@/lib/toast";
 import type { UserSetting_TagMetadata } from "@/types/proto/api/user_service_pb";
-import { ColorSchema } from "@/types/proto/google/type/color_pb";
 import { useTranslate } from "@/utils/i18n";
 
 const colors = {
@@ -16,13 +17,6 @@ const colors = {
   blue: "#448bed",
   violet: "#9461dc",
 } as const;
-
-const hexToColor = (hex: string) =>
-  create(ColorSchema, {
-    red: parseInt(hex.slice(1, 3), 16) / 255,
-    green: parseInt(hex.slice(3, 5), 16) / 255,
-    blue: parseInt(hex.slice(5, 7), 16) / 255,
-  });
 
 interface Props {
   mode: "blur" | "color";
@@ -36,11 +30,13 @@ interface Props {
 
 function ColorPicker({
   label,
+  emoji,
   color,
   setColor,
   saving,
 }: {
   label: string;
+  emoji?: string;
   color?: string;
   setColor: (color?: string) => void;
   saving: boolean;
@@ -55,6 +51,7 @@ function ColorPicker({
         </span>
         {label && (
           <Badge color={color} className="min-w-0 max-w-full" title={label}>
+            {emoji && <span className="shrink-0">{emoji}</span>}
             <span className="truncate">{label}</span>
           </Badge>
         )}
@@ -112,24 +109,50 @@ export default function TagRuleForm({ mode, editing, tags, names, saving, onSave
   const t = useTranslate();
   const blur = mode === "blur";
   const original = editing ? colorToHex(tags[editing]?.backgroundColor) : undefined;
+  const originalEmoji = editing ? (tags[editing]?.emoji ?? "") : "";
   const [input, setInput] = useState("");
   const [open, setOpen] = useState(false);
   const [color, setColor] = useState(original);
+  const [emoji, setEmoji] = useState(originalEmoji);
+  const [suggesting, setSuggesting] = useState(false);
   const name = input.trim().replace(/^#/, "");
   const ruleKey = blur ? tagBlurKey : tagColorKey;
   const key = editing ?? ruleKey(name);
   const label = key ? tagRuleLabel(key) : "";
+  const trimmedEmoji = emoji.trim();
   const source = blur && name ? tagBlurSource(name, tags) : undefined;
-  const field = blur ? "blurContent" : "backgroundColor";
-  const duplicate = !editing && Object.hasOwn(tags, key) && !!tags[key][field];
-  const disabled = saving || !key || duplicate || !!source || (!blur && color === original);
+  const hasRule = (meta?: UserSetting_TagMetadata) => (blur ? !!meta?.blurContent : !!(meta?.backgroundColor || meta?.emoji));
+  const duplicate = !editing && Object.hasOwn(tags, key) && hasRule(tags[key]);
+  const styleUnchanged = color === original && trimmedEmoji === originalEmoji.trim();
+  const disabled = saving || !key || duplicate || !!source || (!blur && styleUnchanged);
   const available = useMemo(() => {
     if (editing) return [];
     return names.filter((tag) => {
       const rule = ruleKey(tag);
-      return !Object.hasOwn(tags, rule) || !tags[rule][field];
+      return !Object.hasOwn(tags, rule) || !(blur ? tags[rule].blurContent : tags[rule].backgroundColor || tags[rule].emoji);
     });
-  }, [names, tags, field, editing, ruleKey]);
+  }, [names, tags, blur, editing, ruleKey]);
+
+  const suggestStyle = async () => {
+    if (!key || suggesting) return;
+    const tag = name || tagRuleLabel(key).replace(/^#/, "");
+    if (!tag) return;
+    setSuggesting(true);
+    try {
+      const { styles } = await aiServiceClient.suggestTagStyles({ tags: [tag] });
+      const suggestion = styles.find((style) => style.tag === tag) ?? styles[0];
+      if (!suggestion) {
+        showErrorToast(t("setting.tags.ai-suggest-failed"));
+        return;
+      }
+      if (suggestion.color) setColor(suggestion.color);
+      setEmoji(suggestion.emoji ?? "");
+    } catch (error) {
+      showErrorToast(getErrorMessage(error, t("setting.tags.ai-suggest-failed")));
+    } finally {
+      setSuggesting(false);
+    }
+  };
 
   // A new name is valid. An empty popup would intercept the next tap in the dialog.
   const query = name.toLowerCase();
@@ -145,7 +168,13 @@ export default function TagRuleForm({ mode, editing, tags, names, saving, onSave
       onSubmit={(event) => {
         event.preventDefault();
         if (disabled) return;
-        onSave(key, blur ? { blurContent: true } : { backgroundColor: color ? hexToColor(color) : undefined });
+        if (blur) {
+          onSave(key, { blurContent: true });
+          return;
+        }
+        const patch: TagRulePatch = { backgroundColor: color ? hexToColor(color) : undefined };
+        if (trimmedEmoji || (editing && tags[editing]?.emoji)) patch.emoji = trimmedEmoji;
+        onSave(key, patch);
       }}
     >
       {!editing && (
@@ -177,7 +206,51 @@ export default function TagRuleForm({ mode, editing, tags, names, saving, onSave
           {hint && <Field.Description>{hint}</Field.Description>}
         </Field.Root>
       )}
-      {!blur && <ColorPicker label={label} color={color} setColor={setColor} saving={saving} />}
+      {!blur && (
+        <>
+          <ColorPicker label={label} emoji={trimmedEmoji} color={color} setColor={setColor} saving={saving} />
+          <div className="flex flex-wrap items-end gap-2">
+            <Field.Root className="min-w-0 flex-1">
+              <Field.Label>{t("setting.tags.emoji")}</Field.Label>
+              <div className="flex min-w-0 items-center gap-2">
+                <Input
+                  className="min-w-0 flex-1"
+                  value={emoji}
+                  maxLength={8}
+                  placeholder="🏷️"
+                  disabled={saving}
+                  onChange={(event) => setEmoji(event.target.value)}
+                />
+                {emoji && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    icon={<XIcon className="mu-icon-sm" />}
+                    disabled={saving}
+                    onClick={() => setEmoji("")}
+                  >
+                    {t("common.clear")}
+                  </Button>
+                )}
+              </div>
+            </Field.Root>
+            {key && (
+              <Button
+                type="button"
+                variant="neutral"
+                size="sm"
+                icon={<SparklesIcon className="mu-icon-sm" />}
+                loading={suggesting}
+                disabled={saving || suggesting}
+                onClick={() => void suggestStyle()}
+              >
+                {t("setting.tags.ai-suggest")}
+              </Button>
+            )}
+          </div>
+        </>
+      )}
       <div className="flex flex-wrap items-center justify-end gap-2">
         <Button type="button" variant="ghost" disabled={saving} onClick={onCancel}>
           {t("common.cancel")}

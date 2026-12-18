@@ -615,6 +615,162 @@ func (x *SuggestTagsResponse) GetTags() []string {
 	return nil
 }
 
+// Request message for AIService.SuggestTagStyles.
+type SuggestTagStylesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Up to 64 tag names without leading #.
+	Tags          []string `protobuf:"bytes,1,rep,name=tags,proto3" json:"tags,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SuggestTagStylesRequest) Reset() {
+	*x = SuggestTagStylesRequest{}
+	mi := &file_api_ai_service_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SuggestTagStylesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SuggestTagStylesRequest) ProtoMessage() {}
+
+func (x *SuggestTagStylesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_ai_service_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SuggestTagStylesRequest.ProtoReflect.Descriptor instead.
+func (*SuggestTagStylesRequest) Descriptor() ([]byte, []int) {
+	return file_api_ai_service_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *SuggestTagStylesRequest) GetTags() []string {
+	if x != nil {
+		return x.Tags
+	}
+	return nil
+}
+
+// TagStyleSuggestion is one tag's suggested visual style.
+type TagStyleSuggestion struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The tag name, without a leading #.
+	Tag string `protobuf:"bytes,1,opt,name=tag,proto3" json:"tag,omitempty"`
+	// Hex color string like "#448bed".
+	Color string `protobuf:"bytes,2,opt,name=color,proto3" json:"color,omitempty"`
+	// A single fitting Unicode emoji like "📚".
+	Emoji         string `protobuf:"bytes,3,opt,name=emoji,proto3" json:"emoji,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TagStyleSuggestion) Reset() {
+	*x = TagStyleSuggestion{}
+	mi := &file_api_ai_service_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TagStyleSuggestion) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TagStyleSuggestion) ProtoMessage() {}
+
+func (x *TagStyleSuggestion) ProtoReflect() protoreflect.Message {
+	mi := &file_api_ai_service_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TagStyleSuggestion.ProtoReflect.Descriptor instead.
+func (*TagStyleSuggestion) Descriptor() ([]byte, []int) {
+	return file_api_ai_service_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *TagStyleSuggestion) GetTag() string {
+	if x != nil {
+		return x.Tag
+	}
+	return ""
+}
+
+func (x *TagStyleSuggestion) GetColor() string {
+	if x != nil {
+		return x.Color
+	}
+	return ""
+}
+
+func (x *TagStyleSuggestion) GetEmoji() string {
+	if x != nil {
+		return x.Emoji
+	}
+	return ""
+}
+
+// Response message for AIService.SuggestTagStyles.
+type SuggestTagStylesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Suggested styles, one per recognized tag.
+	Styles        []*TagStyleSuggestion `protobuf:"bytes,1,rep,name=styles,proto3" json:"styles,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SuggestTagStylesResponse) Reset() {
+	*x = SuggestTagStylesResponse{}
+	mi := &file_api_ai_service_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SuggestTagStylesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SuggestTagStylesResponse) ProtoMessage() {}
+
+func (x *SuggestTagStylesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_ai_service_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SuggestTagStylesResponse.ProtoReflect.Descriptor instead.
+func (*SuggestTagStylesResponse) Descriptor() ([]byte, []int) {
+	return file_api_ai_service_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *SuggestTagStylesResponse) GetStyles() []*TagStyleSuggestion {
+	if x != nil {
+		return x.Styles
+	}
+	return nil
+}
+
 // Request message for AIService.Transcribe.
 type TranscribeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -626,7 +782,7 @@ type TranscribeRequest struct {
 
 func (x *TranscribeRequest) Reset() {
 	*x = TranscribeRequest{}
-	mi := &file_api_ai_service_proto_msgTypes[10]
+	mi := &file_api_ai_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -638,7 +794,7 @@ func (x *TranscribeRequest) String() string {
 func (*TranscribeRequest) ProtoMessage() {}
 
 func (x *TranscribeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ai_service_proto_msgTypes[10]
+	mi := &file_api_ai_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -651,7 +807,7 @@ func (x *TranscribeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TranscribeRequest.ProtoReflect.Descriptor instead.
 func (*TranscribeRequest) Descriptor() ([]byte, []int) {
-	return file_api_ai_service_proto_rawDescGZIP(), []int{10}
+	return file_api_ai_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *TranscribeRequest) GetAudio() *TranscriptionAudio {
@@ -672,7 +828,7 @@ type TranscribeResponse struct {
 
 func (x *TranscribeResponse) Reset() {
 	*x = TranscribeResponse{}
-	mi := &file_api_ai_service_proto_msgTypes[11]
+	mi := &file_api_ai_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -684,7 +840,7 @@ func (x *TranscribeResponse) String() string {
 func (*TranscribeResponse) ProtoMessage() {}
 
 func (x *TranscribeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ai_service_proto_msgTypes[11]
+	mi := &file_api_ai_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -697,7 +853,7 @@ func (x *TranscribeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TranscribeResponse.ProtoReflect.Descriptor instead.
 func (*TranscribeResponse) Descriptor() ([]byte, []int) {
-	return file_api_ai_service_proto_rawDescGZIP(), []int{11}
+	return file_api_ai_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *TranscribeResponse) GetText() string {
@@ -727,7 +883,7 @@ type TranscriptionAudio struct {
 
 func (x *TranscriptionAudio) Reset() {
 	*x = TranscriptionAudio{}
-	mi := &file_api_ai_service_proto_msgTypes[12]
+	mi := &file_api_ai_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -739,7 +895,7 @@ func (x *TranscriptionAudio) String() string {
 func (*TranscriptionAudio) ProtoMessage() {}
 
 func (x *TranscriptionAudio) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ai_service_proto_msgTypes[12]
+	mi := &file_api_ai_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -752,7 +908,7 @@ func (x *TranscriptionAudio) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TranscriptionAudio.ProtoReflect.Descriptor instead.
 func (*TranscriptionAudio) Descriptor() ([]byte, []int) {
-	return file_api_ai_service_proto_rawDescGZIP(), []int{12}
+	return file_api_ai_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *TranscriptionAudio) GetSource() isTranscriptionAudio_Source {
@@ -846,7 +1002,15 @@ const file_api_ai_service_proto_rawDesc = "" +
 	"\acontent\x18\x01 \x01(\tB\x03\xe0A\x02R\acontent\x12*\n" +
 	"\x0ecandidate_tags\x18\x02 \x03(\tB\x03\xe0A\x01R\rcandidateTags\")\n" +
 	"\x13SuggestTagsResponse\x12\x12\n" +
-	"\x04tags\x18\x01 \x03(\tR\x04tags\"M\n" +
+	"\x04tags\x18\x01 \x03(\tR\x04tags\"2\n" +
+	"\x17SuggestTagStylesRequest\x12\x17\n" +
+	"\x04tags\x18\x01 \x03(\tB\x03\xe0A\x02R\x04tags\"R\n" +
+	"\x12TagStyleSuggestion\x12\x10\n" +
+	"\x03tag\x18\x01 \x01(\tR\x03tag\x12\x14\n" +
+	"\x05color\x18\x02 \x01(\tR\x05color\x12\x14\n" +
+	"\x05emoji\x18\x03 \x01(\tR\x05emoji\"Q\n" +
+	"\x18SuggestTagStylesResponse\x125\n" +
+	"\x06styles\x18\x01 \x03(\v2\x1d.memos.api.TagStyleSuggestionR\x06styles\"M\n" +
 	"\x11TranscribeRequest\x128\n" +
 	"\x05audio\x18\x01 \x01(\v2\x1d.memos.api.TranscriptionAudioB\x03\xe0A\x02R\x05audio\"(\n" +
 	"\x12TranscribeResponse\x12\x12\n" +
@@ -861,11 +1025,12 @@ const file_api_ai_service_proto_rawDesc = "" +
 	"\x1eAI_CAPABILITY_KIND_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fTEXT_GENERATION\x10\x01\x12\x11\n" +
 	"\rTRANSCRIPTION\x10\x02\x12\r\n" +
-	"\tEMBEDDING\x10\x032\xcb\x05\n" +
+	"\tEMBEDDING\x10\x032\xd5\x06\n" +
 	"\tAIService\x12p\n" +
 	"\n" +
 	"Transcribe\x12\x1c.memos.api.TranscribeRequest\x1a\x1d.memos.api.TranscribeResponse\"%\xdaA\x05audio\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/api/ai:transcribe\x12\x8f\x01\n" +
-	"\vSuggestTags\x12\x1d.memos.api.SuggestTagsRequest\x1a\x1e.memos.api.SuggestTagsResponse\"A\xdaA\x16content,candidate_tags\xdaA\acontent\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/ai:suggestTags\x12\x83\x01\n" +
+	"\vSuggestTags\x12\x1d.memos.api.SuggestTagsRequest\x1a\x1e.memos.api.SuggestTagsResponse\"A\xdaA\x16content,candidate_tags\xdaA\acontent\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/ai:suggestTags\x12\x87\x01\n" +
+	"\x10SuggestTagStyles\x12\".memos.api.SuggestTagStylesRequest\x1a#.memos.api.SuggestTagStylesResponse\"*\xdaA\x04tags\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/ai:suggestTagStyles\x12\x83\x01\n" +
 	"\x13ListAIProviderTypes\x12%.memos.api.ListAIProviderTypesRequest\x1a&.memos.api.ListAIProviderTypesResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/api/ai/providerTypes\x12\xa5\x01\n" +
 	"\x14ListAIProviderModels\x12&.memos.api.ListAIProviderModelsRequest\x1a'.memos.api.ListAIProviderModelsResponse\"<\xdaA\vprovider_id\x82\xd3\xe4\x93\x02(\x12&/api/ai/providers/{provider_id}/models\x12\x8b\x01\n" +
 	"\x17GetEmbeddingIndexStatus\x12).memos.api.GetEmbeddingIndexStatusRequest\x1a\x1f.memos.api.EmbeddingIndexStatus\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/ai/embeddingIndexStatusB\x8d\x01\n" +
@@ -885,7 +1050,7 @@ func file_api_ai_service_proto_rawDescGZIP() []byte {
 }
 
 var file_api_ai_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_api_ai_service_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_api_ai_service_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_api_ai_service_proto_goTypes = []any{
 	(AICapabilityKind)(0),                  // 0: memos.api.AICapabilityKind
 	(*ListAIProviderTypesRequest)(nil),     // 1: memos.api.ListAIProviderTypesRequest
@@ -898,34 +1063,40 @@ var file_api_ai_service_proto_goTypes = []any{
 	(*EmbeddingIndexStatus)(nil),           // 8: memos.api.EmbeddingIndexStatus
 	(*SuggestTagsRequest)(nil),             // 9: memos.api.SuggestTagsRequest
 	(*SuggestTagsResponse)(nil),            // 10: memos.api.SuggestTagsResponse
-	(*TranscribeRequest)(nil),              // 11: memos.api.TranscribeRequest
-	(*TranscribeResponse)(nil),             // 12: memos.api.TranscribeResponse
-	(*TranscriptionAudio)(nil),             // 13: memos.api.TranscriptionAudio
-	(InstanceSetting_AIProviderType)(0),    // 14: memos.api.InstanceSetting.AIProviderType
-	(*timestamppb.Timestamp)(nil),          // 15: google.protobuf.Timestamp
+	(*SuggestTagStylesRequest)(nil),        // 11: memos.api.SuggestTagStylesRequest
+	(*TagStyleSuggestion)(nil),             // 12: memos.api.TagStyleSuggestion
+	(*SuggestTagStylesResponse)(nil),       // 13: memos.api.SuggestTagStylesResponse
+	(*TranscribeRequest)(nil),              // 14: memos.api.TranscribeRequest
+	(*TranscribeResponse)(nil),             // 15: memos.api.TranscribeResponse
+	(*TranscriptionAudio)(nil),             // 16: memos.api.TranscriptionAudio
+	(InstanceSetting_AIProviderType)(0),    // 17: memos.api.InstanceSetting.AIProviderType
+	(*timestamppb.Timestamp)(nil),          // 18: google.protobuf.Timestamp
 }
 var file_api_ai_service_proto_depIdxs = []int32{
 	3,  // 0: memos.api.ListAIProviderTypesResponse.provider_types:type_name -> memos.api.AIProviderTypeInfo
-	14, // 1: memos.api.AIProviderTypeInfo.type:type_name -> memos.api.InstanceSetting.AIProviderType
+	17, // 1: memos.api.AIProviderTypeInfo.type:type_name -> memos.api.InstanceSetting.AIProviderType
 	4,  // 2: memos.api.AIProviderTypeInfo.capabilities:type_name -> memos.api.AICapability
 	0,  // 3: memos.api.AICapability.kind:type_name -> memos.api.AICapabilityKind
-	15, // 4: memos.api.EmbeddingIndexStatus.last_failure_time:type_name -> google.protobuf.Timestamp
-	13, // 5: memos.api.TranscribeRequest.audio:type_name -> memos.api.TranscriptionAudio
-	11, // 6: memos.api.AIService.Transcribe:input_type -> memos.api.TranscribeRequest
-	9,  // 7: memos.api.AIService.SuggestTags:input_type -> memos.api.SuggestTagsRequest
-	1,  // 8: memos.api.AIService.ListAIProviderTypes:input_type -> memos.api.ListAIProviderTypesRequest
-	5,  // 9: memos.api.AIService.ListAIProviderModels:input_type -> memos.api.ListAIProviderModelsRequest
-	7,  // 10: memos.api.AIService.GetEmbeddingIndexStatus:input_type -> memos.api.GetEmbeddingIndexStatusRequest
-	12, // 11: memos.api.AIService.Transcribe:output_type -> memos.api.TranscribeResponse
-	10, // 12: memos.api.AIService.SuggestTags:output_type -> memos.api.SuggestTagsResponse
-	2,  // 13: memos.api.AIService.ListAIProviderTypes:output_type -> memos.api.ListAIProviderTypesResponse
-	6,  // 14: memos.api.AIService.ListAIProviderModels:output_type -> memos.api.ListAIProviderModelsResponse
-	8,  // 15: memos.api.AIService.GetEmbeddingIndexStatus:output_type -> memos.api.EmbeddingIndexStatus
-	11, // [11:16] is the sub-list for method output_type
-	6,  // [6:11] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	18, // 4: memos.api.EmbeddingIndexStatus.last_failure_time:type_name -> google.protobuf.Timestamp
+	12, // 5: memos.api.SuggestTagStylesResponse.styles:type_name -> memos.api.TagStyleSuggestion
+	16, // 6: memos.api.TranscribeRequest.audio:type_name -> memos.api.TranscriptionAudio
+	14, // 7: memos.api.AIService.Transcribe:input_type -> memos.api.TranscribeRequest
+	9,  // 8: memos.api.AIService.SuggestTags:input_type -> memos.api.SuggestTagsRequest
+	11, // 9: memos.api.AIService.SuggestTagStyles:input_type -> memos.api.SuggestTagStylesRequest
+	1,  // 10: memos.api.AIService.ListAIProviderTypes:input_type -> memos.api.ListAIProviderTypesRequest
+	5,  // 11: memos.api.AIService.ListAIProviderModels:input_type -> memos.api.ListAIProviderModelsRequest
+	7,  // 12: memos.api.AIService.GetEmbeddingIndexStatus:input_type -> memos.api.GetEmbeddingIndexStatusRequest
+	15, // 13: memos.api.AIService.Transcribe:output_type -> memos.api.TranscribeResponse
+	10, // 14: memos.api.AIService.SuggestTags:output_type -> memos.api.SuggestTagsResponse
+	13, // 15: memos.api.AIService.SuggestTagStyles:output_type -> memos.api.SuggestTagStylesResponse
+	2,  // 16: memos.api.AIService.ListAIProviderTypes:output_type -> memos.api.ListAIProviderTypesResponse
+	6,  // 17: memos.api.AIService.ListAIProviderModels:output_type -> memos.api.ListAIProviderModelsResponse
+	8,  // 18: memos.api.AIService.GetEmbeddingIndexStatus:output_type -> memos.api.EmbeddingIndexStatus
+	13, // [13:19] is the sub-list for method output_type
+	7,  // [7:13] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_api_ai_service_proto_init() }
@@ -934,7 +1105,7 @@ func file_api_ai_service_proto_init() {
 		return
 	}
 	file_api_instance_service_proto_init()
-	file_api_ai_service_proto_msgTypes[12].OneofWrappers = []any{
+	file_api_ai_service_proto_msgTypes[15].OneofWrappers = []any{
 		(*TranscriptionAudio_Content)(nil),
 		(*TranscriptionAudio_Uri)(nil),
 	}
@@ -944,7 +1115,7 @@ func file_api_ai_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_ai_service_proto_rawDesc), len(file_api_ai_service_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   13,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -1,3 +1,6 @@
+import { create } from "@bufbuild/protobuf";
+import { ColorSchema } from "@/types/proto/google/type/color_pb";
+
 /**
  * Converts a google.type.Color (r/g/b as 0–1 floats) to a CSS hex string (#rrggbb).
  * Returns undefined when no color is provided.
@@ -19,3 +22,11 @@ export const colorToHex = (color?: { red?: number; green?: number; blue?: number
     .padStart(2, "0");
   return `#${r}${g}${b}`;
 };
+
+/** Converts a #rrggbb hex color to a google.type.Color. */
+export const hexToColor = (hex: string) =>
+  create(ColorSchema, {
+    red: parseInt(hex.slice(1, 3), 16) / 255,
+    green: parseInt(hex.slice(3, 5), 16) / 255,
+    blue: parseInt(hex.slice(5, 7), 16) / 255,
+  });

@@ -1032,7 +1032,16 @@
       "blur-inheritance": "O desenfoque tamén se aplica ás subetiquetas.",
       "tag-already-exists": "A etiqueta xa existe.",
       "default-color": "Por defecto",
-      "used-count": "Memos coincidentes ({{count}})"
+      "used-count": "Memos coincidentes ({{count}})",
+      "emoji": "Emoji",
+      "ai-suggest": "AI suggest",
+      "ai-suggest-failed": "AI suggested no style for this tag.",
+      "ai-auto-assign": "AI auto-assign",
+      "ai-assign-unstyled": "Assign unstyled tags",
+      "ai-optimize-all": "Optimize all tags",
+      "ai-assign-success": "Updated tag styles for {{count}} tags",
+      "ai-assign-empty": "There are no tags waiting for a style.",
+      "ai-assign-failed": "AI could not suggest tag styles."
     },
     "ai": {
       "key-reentry": "Se cambias o tipo de provedor ou o punto final, introduce de novo a túa clave API.",

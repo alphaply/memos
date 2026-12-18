@@ -30,6 +30,14 @@ service AIService {
     option (google.api.method_signature) = "content,candidate_tags";
     option (google.api.method_signature) = "content";
   }
+  // SuggestTagStyles recommends a tag color and emoji for each tag the caller lists.
+  rpc SuggestTagStyles(SuggestTagStylesRequest) returns (SuggestTagStylesResponse) {
+    option (google.api.http) = {
+      post: "/api/ai:suggestTagStyles"
+      body: "*"
+    };
+    option (google.api.method_signature) = "tags";
+  }
   // ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
   // key rules and capabilities. The caller must be an administrator.
   rpc ListAIProviderTypes(ListAIProviderTypesRequest) returns (ListAIProviderTypesResponse) {
@@ -144,6 +152,28 @@ message SuggestTagsResponse {
   // Up to three matching candidates, most relevant first. If none fit, this may contain one new tag.
   // Values omit the leading hash and exclude tags already in the draft. The list may be empty.
   repeated string tags = 1;
+}
+
+// Request message for AIService.SuggestTagStyles.
+message SuggestTagStylesRequest {
+  // Up to 64 tag names without leading #.
+  repeated string tags = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+// TagStyleSuggestion is one tag's suggested visual style.
+message TagStyleSuggestion {
+  // The tag name, without a leading #.
+  string tag = 1;
+  // Hex color string like "#448bed".
+  string color = 2;
+  // A single fitting Unicode emoji like "📚".
+  string emoji = 3;
+}
+
+// Response message for AIService.SuggestTagStyles.
+message SuggestTagStylesResponse {
+  // Suggested styles, one per recognized tag.
+  repeated TagStyleSuggestion styles = 1;
 }
 
 // Request message for AIService.Transcribe.
